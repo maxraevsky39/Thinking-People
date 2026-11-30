@@ -148,7 +148,6 @@ export type PlasmicHomepage__OverridesType = {
   point?: Flex__<"div">;
   optimizedImage?: Flex__<typeof OptimizedImage>;
   leadershipSection2?: Flex__<"div">;
-  link?: Flex__<"a"> & Partial<LinkProps>;
   btnSecond?: Flex__<typeof BtnSecond>;
   about13?: Flex__<typeof About13>;
   basicCardSection?: Flex__<"div">;
@@ -387,7 +386,6 @@ function PlasmicHomepage__RenderFunc(props: {
                       "lv"
                     )
                   })}
-                  contentEditable={"true"}
                 >
                   {hasVariant(globalVariants, "language", "lv")
                     ? "Butika tipa apm\u0101c\u012bbu uz\u0146\u0113mums"
@@ -402,29 +400,36 @@ function PlasmicHomepage__RenderFunc(props: {
                     "lv"
                   )
                 })}
-                contentEditable={"true"}
               >
                 {hasVariant(globalVariants, "language", "lv")
                   ? "Individu\u0101li risin\u0101jumi j\u016bsu komandu un vad\u012bt\u0101ju att\u012bst\u012bbai"
                   : "Bespoke leadership development, built around your business goal"}
               </div>
-              <BtnPrime
-                data-plasmic-name={"btnPrime"}
-                data-plasmic-override={overrides.btnPrime}
-                className={classNames("__wab_instance", sty.btnPrime, {
-                  [sty.btnPrimeglobal_language_lv]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                link={"#form"}
-                text={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Sa\u0146emt konsult\u0101ciju"
-                    : undefined
-                }
-              />
+              <PlasmicLink__
+                className={classNames("all", "a", "a__5CArW", sty.link__dqG5S)}
+                component={Link}
+                href={"#form"}
+                legacyBehavior={false}
+                platform={"nextjs"}
+              >
+                <BtnPrime
+                  data-plasmic-name={"btnPrime"}
+                  data-plasmic-override={overrides.btnPrime}
+                  className={classNames("__wab_instance", sty.btnPrime, {
+                    [sty.btnPrimeglobal_language_lv]: hasVariant(
+                      globalVariants,
+                      "language",
+                      "lv"
+                    )
+                  })}
+                  link={"#form"}
+                  text={
+                    hasVariant(globalVariants, "language", "lv")
+                      ? "Sa\u0146emt konsult\u0101ciju"
+                      : undefined
+                  }
+                />
+              </PlasmicLink__>
             </div>
           </div>
           <HowWeWorkSection
@@ -909,10 +914,8 @@ function PlasmicHomepage__RenderFunc(props: {
               />
 
               <PlasmicLink__
-                data-plasmic-name={"link"}
-                data-plasmic-override={overrides.link}
-                className={classNames("all", "a", "a__5CArW", sty.link, {
-                  [sty.linkglobal_language_lv]: hasVariant(
+                className={classNames("all", "a", "a__5CArW", sty.link__kmdTn, {
+                  [sty.linkglobal_language_lv__kmdTnK8AD2]: hasVariant(
                     globalVariants,
                     "language",
                     "lv"
@@ -1216,7 +1219,6 @@ const PlasmicDescendants = {
     "point",
     "optimizedImage",
     "leadershipSection2",
-    "link",
     "btnSecond",
     "about13",
     "basicCardSection",
@@ -1255,8 +1257,7 @@ const PlasmicDescendants = {
   card2: ["card2", "point", "optimizedImage"],
   point: ["point", "optimizedImage"],
   optimizedImage: ["optimizedImage"],
-  leadershipSection2: ["leadershipSection2", "link", "btnSecond", "about13"],
-  link: ["link", "btnSecond"],
+  leadershipSection2: ["leadershipSection2", "btnSecond", "about13"],
   btnSecond: ["btnSecond"],
   about13: ["about13"],
   basicCardSection: ["basicCardSection", "cardWrapper", "basicCard"],
@@ -1283,7 +1284,6 @@ type NodeDefaultElementType = {
   point: "div";
   optimizedImage: typeof OptimizedImage;
   leadershipSection2: "div";
-  link: "a";
   btnSecond: typeof BtnSecond;
   about13: typeof About13;
   basicCardSection: "div";
@@ -1368,7 +1368,6 @@ export const PlasmicHomepage = Object.assign(
     point: makeNodeComponent("point"),
     optimizedImage: makeNodeComponent("optimizedImage"),
     leadershipSection2: makeNodeComponent("leadershipSection2"),
-    link: makeNodeComponent("link"),
     btnSecond: makeNodeComponent("btnSecond"),
     about13: makeNodeComponent("about13"),
     basicCardSection: makeNodeComponent("basicCardSection"),

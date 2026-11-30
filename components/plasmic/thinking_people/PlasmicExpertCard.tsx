@@ -192,7 +192,21 @@ function PlasmicExpertCard__RenderFunc(props: {
         "plasmic_mixins",
         styleTokensClassNames,
         sty.expertCard,
-        "card-basic card-link",
+        (() => {
+          try {
+            return $props.expert?.hasProfilePage && $props.expert?.slug
+              ? "card-basic card-link"
+              : "card-link";
+          } catch (e) {
+            if (
+              e instanceof TypeError ||
+              e?.plasmicType === "PlasmicUndefinedDataError"
+            ) {
+              return undefined;
+            }
+            throw e;
+          }
+        })(),
         { [sty.expertCardwide]: hasVariant($state, "wide", "wide") }
       )}
       component={Link}

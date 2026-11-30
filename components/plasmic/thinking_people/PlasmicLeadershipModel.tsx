@@ -60,6 +60,7 @@ import {
 } from "@plasmicapp/react-web/lib/host";
 
 import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import BtnPrime from "../../BtnPrime"; // plasmic-import: lXQZo507qQoe/component
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
 import BasicCard from "../../BasicCard"; // plasmic-import: h1uZWvI2U-SZ/component
@@ -131,7 +132,8 @@ export type PlasmicLeadershipModel__OverridesType = {
   leadershipNavbar?: Flex__<typeof Navbar>;
   main?: Flex__<"main">;
   h1?: Flex__<"h1">;
-  button?: Flex__<"button">;
+  link?: Flex__<"a"> & Partial<LinkProps>;
+  btnPrime?: Flex__<typeof BtnPrime>;
   problemHeading?: Flex__<typeof H2>;
   leadershipChallenges?: Flex__<typeof AnimatedFilterGrid>;
   challenge1?: Flex__<typeof BasicCard>;
@@ -347,86 +349,32 @@ function PlasmicLeadershipModel__RenderFunc(props: {
                       ? "Univers\u0101la kompeten\u010du kopuma viet\u0101 \u2014 eso\u0161o prasmju nov\u0113rt\u0113\u0161ana un m\u0113r\u0137tiec\u012bgas m\u0101c\u012bbas, kas pal\u012bdz vad\u012bt\u0101jiem sasniegt uz\u0146\u0113muma m\u0113r\u0137us."
                       : "We assess current capabilities and focus training on the skills leaders need to achieve your business goals."}
                   </p>
-                  <button
-                    data-plasmic-name={"button"}
-                    data-plasmic-override={overrides.button}
-                    className={classNames(
-                      "all",
-                      "button",
-                      "button__5CArW",
-                      sty.button,
-                      {
-                        [sty.buttonglobal_language_lv]: hasVariant(
+                  <PlasmicLink__
+                    data-plasmic-name={"link"}
+                    data-plasmic-override={overrides.link}
+                    className={classNames("all", "a", "a__5CArW", sty.link)}
+                    component={Link}
+                    href={"#form"}
+                    legacyBehavior={false}
+                    platform={"nextjs"}
+                  >
+                    <BtnPrime
+                      data-plasmic-name={"btnPrime"}
+                      data-plasmic-override={overrides.btnPrime}
+                      className={classNames("__wab_instance", sty.btnPrime, {
+                        [sty.btnPrimeglobal_language_lv]: hasVariant(
                           globalVariants,
                           "language",
                           "lv"
                         )
+                      })}
+                      text={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Apspriest programmu"
+                          : "Discuss the programme"
                       }
-                    )}
-                    onClick={async event => {
-                      const $steps = {};
-
-                      $steps["scrollToProgrammeForm"] = true
-                        ? (() => {
-                            const actionArgs = {
-                              customFunction: async () => {
-                                return (() => {
-                                  const formSection =
-                                    document.getElementById(
-                                      "leadership-contact"
-                                    );
-                                  if (formSection) {
-                                    formSection.focus({ preventScroll: true });
-                                    return formSection.scrollIntoView({
-                                      block: "start",
-                                      behavior: window.matchMedia(
-                                        "(prefers-reduced-motion: reduce)"
-                                      ).matches
-                                        ? "auto"
-                                        : "smooth"
-                                    });
-                                  }
-                                })();
-                              }
-                            };
-                            return (({ customFunction }) => {
-                              return customFunction();
-                            })?.apply(null, [actionArgs]);
-                          })()
-                        : undefined;
-                      if (
-                        $steps["scrollToProgrammeForm"] != null &&
-                        typeof $steps["scrollToProgrammeForm"] === "object" &&
-                        typeof $steps["scrollToProgrammeForm"].then ===
-                          "function"
-                      ) {
-                        $steps["scrollToProgrammeForm"] =
-                          await $steps["scrollToProgrammeForm"];
-                      }
-                    }}
-                    type={"button"}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__h6JEm,
-                        {
-                          [sty.spanglobal_language_lv__h6JEmK8AD2]: hasVariant(
-                            globalVariants,
-                            "language",
-                            "lv"
-                          )
-                        }
-                      )}
-                    >
-                      {hasVariant(globalVariants, "language", "lv")
-                        ? "Apspriest programmu"
-                        : "Discuss the programme"}
-                    </span>
-                  </button>
+                    />
+                  </PlasmicLink__>
                 </div>
                 <div className={classNames("all", sty.freeBox___5Axvq)}>
                   <p
@@ -1967,7 +1915,8 @@ const PlasmicDescendants = {
     "leadershipNavbar",
     "main",
     "h1",
-    "button",
+    "link",
+    "btnPrime",
     "problemHeading",
     "leadershipChallenges",
     "challenge1",
@@ -1990,7 +1939,8 @@ const PlasmicDescendants = {
   main: [
     "main",
     "h1",
-    "button",
+    "link",
+    "btnPrime",
     "problemHeading",
     "leadershipChallenges",
     "challenge1",
@@ -2009,7 +1959,8 @@ const PlasmicDescendants = {
     "leadershipForm"
   ],
   h1: ["h1"],
-  button: ["button"],
+  link: ["link", "btnPrime"],
+  btnPrime: ["btnPrime"],
   problemHeading: ["problemHeading"],
   leadershipChallenges: [
     "leadershipChallenges",
@@ -2041,7 +1992,8 @@ type NodeDefaultElementType = {
   leadershipNavbar: typeof Navbar;
   main: "main";
   h1: "h1";
-  button: "button";
+  link: "a";
+  btnPrime: typeof BtnPrime;
   problemHeading: typeof H2;
   leadershipChallenges: typeof AnimatedFilterGrid;
   challenge1: typeof BasicCard;
@@ -2126,7 +2078,8 @@ export const PlasmicLeadershipModel = Object.assign(
     leadershipNavbar: makeNodeComponent("leadershipNavbar"),
     main: makeNodeComponent("main"),
     h1: makeNodeComponent("h1"),
-    button: makeNodeComponent("button"),
+    link: makeNodeComponent("link"),
+    btnPrime: makeNodeComponent("btnPrime"),
     problemHeading: makeNodeComponent("problemHeading"),
     leadershipChallenges: makeNodeComponent("leadershipChallenges"),
     challenge1: makeNodeComponent("challenge1"),

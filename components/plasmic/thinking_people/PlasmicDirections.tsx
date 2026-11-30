@@ -152,7 +152,6 @@ export type PlasmicDirections__OverridesType = {
   h1?: Flex__<"h1">;
   btnPrime?: Flex__<typeof BtnPrime>;
   optimizedImage?: Flex__<typeof OptimizedImage>;
-  link?: Flex__<"a"> & Partial<LinkProps>;
   challenges?: Flex__<"section">;
   challengeTabs?: Flex__<typeof Features4>;
   howWeWorkSection?: Flex__<typeof HowWeWorkSection>;
@@ -379,16 +378,29 @@ function PlasmicDirections__RenderFunc(props: {
                         ?.description ?? ""}
                     </React.Fragment>
                   </p>
-                  <BtnPrime
-                    data-plasmic-name={"btnPrime"}
-                    data-plasmic-override={overrides.btnPrime}
-                    className={classNames("__wab_instance", sty.btnPrime)}
-                    link={"#form"}
-                    text={
-                      $q.programs.data?.body?.data?.directions?.[0]?.hero?.link
-                        ?.label ?? ""
-                    }
-                  />
+                  <PlasmicLink__
+                    className={classNames(
+                      "all",
+                      "a",
+                      "a__5CArW",
+                      sty.link__ivhQ6
+                    )}
+                    component={Link}
+                    href={"#form"}
+                    legacyBehavior={false}
+                    platform={"nextjs"}
+                  >
+                    <BtnPrime
+                      data-plasmic-name={"btnPrime"}
+                      data-plasmic-override={overrides.btnPrime}
+                      className={classNames("__wab_instance", sty.btnPrime)}
+                      link={"#form"}
+                      text={
+                        $q.programs.data?.body?.data?.directions?.[0]?.hero
+                          ?.link?.label ?? ""
+                      }
+                    />
+                  </PlasmicLink__>
                 </div>
                 <div
                   aria-hidden={"true"}
@@ -465,14 +477,12 @@ function PlasmicDirections__RenderFunc(props: {
                   const heroIndex = __plasmic_idx_0;
                   return (
                     <PlasmicLink__
-                      data-plasmic-name={"link"}
-                      data-plasmic-override={overrides.link}
                       className={classNames(
                         "all",
                         "a",
                         "a__5CArW",
                         "__wab_text",
-                        sty.link
+                        sty.link__rxNxG
                       )}
                       component={Link}
                       href={
@@ -1888,7 +1898,6 @@ const PlasmicDescendants = {
     "h1",
     "btnPrime",
     "optimizedImage",
-    "link",
     "challenges",
     "challengeTabs",
     "howWeWorkSection",
@@ -1912,11 +1921,10 @@ const PlasmicDescendants = {
     "footerSection"
   ],
   navbar: ["navbar"],
-  communication: ["communication", "h1", "btnPrime", "optimizedImage", "link"],
+  communication: ["communication", "h1", "btnPrime", "optimizedImage"],
   h1: ["h1"],
   btnPrime: ["btnPrime"],
   optimizedImage: ["optimizedImage"],
-  link: ["link"],
   challenges: ["challenges", "challengeTabs"],
   challengeTabs: ["challengeTabs"],
   howWeWorkSection: ["howWeWorkSection"],
@@ -1960,7 +1968,6 @@ type NodeDefaultElementType = {
   h1: "h1";
   btnPrime: typeof BtnPrime;
   optimizedImage: typeof OptimizedImage;
-  link: "a";
   challenges: "section";
   challengeTabs: typeof Features4;
   howWeWorkSection: typeof HowWeWorkSection;
@@ -2051,7 +2058,6 @@ export const PlasmicDirections = Object.assign(
     h1: makeNodeComponent("h1"),
     btnPrime: makeNodeComponent("btnPrime"),
     optimizedImage: makeNodeComponent("optimizedImage"),
-    link: makeNodeComponent("link"),
     challenges: makeNodeComponent("challenges"),
     challengeTabs: makeNodeComponent("challengeTabs"),
     howWeWorkSection: makeNodeComponent("howWeWorkSection"),

@@ -122,25 +122,25 @@
   font-family: var(--token-NyfZrcORdatl);
   margin: 0;
 }
-.button {
-  font-size: var(--token-k-28lmZ1lA1A);
-  font-weight: 700;
-  line-height: var(--token-vTnE8Xa437lb);
-  letter-spacing: 0;
-  font-style: normal;
-  text-transform: none;
-  color: var(--token-EiQM1bzsOe9e);
-  font-family: var(--token-NyfZrcORdatl);
+.link {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin-top: 6px;
-  cursor: pointer;
-  background: var(--token-Bosj2MGV4qhO);
-  border-radius: var(--token-uhrGNl5KkUTa);
-  padding: 14px 22px;
-  border-width: 0px;
+  width: auto;
+}
+@media (max-width: 511px) {
+  .link {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.btnPrime:global(.__wab_instance) {
+  max-width: 100%;
+  width: auto;
+}
+@media (max-width: 511px) {
+  .btnPrime:global(.__wab_instance) {
+    width: 100%;
+    min-width: 0;
+  }
 }
 .freeBox___5Axvq {
   display: flex;

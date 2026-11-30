@@ -68,6 +68,8 @@
   background: none;
   aspect-ratio: 1/1;
   flex-grow: 0;
+  overflow: hidden;
+  border-radius: var(--token-mp7K1CYWDyjO);
 }
 .caseCover:global(.__wab_instance) {
   max-width: 100%;

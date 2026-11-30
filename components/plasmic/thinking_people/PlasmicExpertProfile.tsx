@@ -743,9 +743,21 @@ function PlasmicExpertProfile__RenderFunc(props: {
                 className={classNames("all", sty.expertNode42)}
               >
                 {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  ($q.experts.data?.body?.data?.otherExperts ?? []).filter(
-                    e => e.hasProfilePage
-                  )
+                  (() => {
+                    try {
+                      return ($q.experts.data?.body?.data?.otherExperts ?? [])
+                        .filter(e => e.hasProfilePage)
+                        .slice(0, 3);
+                    } catch (e) {
+                      if (
+                        e instanceof TypeError ||
+                        e?.plasmicType === "PlasmicUndefinedDataError"
+                      ) {
+                        return [];
+                      }
+                      throw e;
+                    }
+                  })()
                 ).map((__plasmic_item_0, __plasmic_idx_0) => {
                   const expertItem = __plasmic_item_0;
                   const caseIndex = __plasmic_idx_0;

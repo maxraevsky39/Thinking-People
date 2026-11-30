@@ -165,7 +165,7 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
     $refs
   });
 
-  const [isN113929191FocusVisible, triggerN113929191FocusVisibleProps] =
+  const [isN145408297FocusVisible, triggerN145408297FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
@@ -175,14 +175,14 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
       isTextInput: false
     }
   );
-  const [isN113929205FocusVisible, triggerN113929205FocusVisibleProps] =
+  const [isN145408311FocusVisible, triggerN145408311FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
   const triggers = {
-    focusVisible_113929191: isN113929191FocusVisible,
+    focusVisible_145408297: isN145408297FocusVisible,
     focusVisible_button: isButtonFocusVisible,
-    focusVisible_113929205: isN113929205FocusVisible
+    focusVisible_145408311: isN145408311FocusVisible
   };
 
   const styleTokensClassNames = _useStyleTokens();
@@ -207,7 +207,7 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
           <PlasmicLink__
             className={classNames("all", "a", "a__5CArW", sty.link__iBrfk, {
               [sty.link___focusVisible__iBrfkqn2F6]:
-                triggers.focusVisible_113929191
+                triggers.focusVisible_145408297
             })}
             component={Link}
             href={$props.href}
@@ -237,11 +237,11 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
             }}
             platform={"nextjs"}
             style={
-              triggers.focusVisible_113929191
+              triggers.focusVisible_145408297
                 ? { outlineOffset: "-2px" }
                 : undefined
             }
-            data-plasmic-trigger-props={[triggerN113929191FocusVisibleProps]}
+            data-plasmic-trigger-props={[triggerN145408297FocusVisibleProps]}
           >
             <span
               className={classNames(
@@ -387,7 +387,7 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
                       sty.link__pnQa7,
                       {
                         [sty.link___focusVisible__pnQa7Q8Yhx]:
-                          triggers.focusVisible_113929205
+                          triggers.focusVisible_145408311
                       }
                     )}
                     component={Link}
@@ -420,12 +420,12 @@ function PlasmicMobileMenuPoint__RenderFunc(props: {
                     }}
                     platform={"nextjs"}
                     style={
-                      triggers.focusVisible_113929205
+                      triggers.focusVisible_145408311
                         ? { outlineOffset: "-2px" }
                         : undefined
                     }
                     data-plasmic-trigger-props={[
-                      triggerN113929205FocusVisibleProps
+                      triggerN145408311FocusVisibleProps
                     ]}
                   >
                     <span
