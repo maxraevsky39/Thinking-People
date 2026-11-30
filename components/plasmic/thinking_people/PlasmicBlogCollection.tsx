@@ -250,28 +250,22 @@ function PlasmicBlogCollection__RenderFunc(props: {
     $ctx as PageCtx
   );
 
-  const [isN7241531FocusVisible, triggerN7241531FocusVisibleProps] = useTrigger(
-    "useFocusVisible",
-    {
+  const [isN113928890FocusVisible, triggerN113928890FocusVisibleProps] =
+    useTrigger("useFocusVisible", {
       isTextInput: false
-    }
-  );
-  const [isN7241554FocusVisible, triggerN7241554FocusVisibleProps] = useTrigger(
-    "useFocusVisible",
-    {
+    });
+  const [isN113928913FocusVisible, triggerN113928913FocusVisibleProps] =
+    useTrigger("useFocusVisible", {
       isTextInput: false
-    }
-  );
-  const [isN7241557FocusVisible, triggerN7241557FocusVisibleProps] = useTrigger(
-    "useFocusVisible",
-    {
+    });
+  const [isN113928916FocusVisible, triggerN113928916FocusVisibleProps] =
+    useTrigger("useFocusVisible", {
       isTextInput: false
-    }
-  );
+    });
   const triggers = {
-    focusVisible_7241531: isN7241531FocusVisible,
-    focusVisible_7241554: isN7241554FocusVisible,
-    focusVisible_7241557: isN7241557FocusVisible
+    focusVisible_113928890: isN113928890FocusVisible,
+    focusVisible_113928913: isN113928913FocusVisible,
+    focusVisible_113928916: isN113928916FocusVisible
   };
 
   const styleTokensClassNames = _useStyleTokens();
@@ -597,7 +591,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           sty.link__lnjrR,
                           {
                             [sty.link___focusVisible__lnjrR4EoIf]:
-                              triggers.focusVisible_7241531
+                              triggers.focusVisible_113928890
                           }
                         )}
                         component={Link}
@@ -607,7 +601,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                         legacyBehavior={false}
                         platform={"nextjs"}
                         data-plasmic-trigger-props={[
-                          triggerN7241531FocusVisibleProps
+                          triggerN113928890FocusVisibleProps
                         ]}
                       >
                         <span
@@ -656,7 +650,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                             sty.link__zqkul,
                             {
                               [sty.link___focusVisible__zqkulmLx0G]:
-                                triggers.focusVisible_7241554
+                                triggers.focusVisible_113928913
                             }
                           )}
                           component={Link}
@@ -675,7 +669,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           legacyBehavior={false}
                           platform={"nextjs"}
                           data-plasmic-trigger-props={[
-                            triggerN7241554FocusVisibleProps
+                            triggerN113928913FocusVisibleProps
                           ]}
                         >
                           <span
@@ -726,7 +720,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                             sty.link__yxSf,
                             {
                               [sty.link___focusVisible__yxSFp0EXh]:
-                                triggers.focusVisible_7241557
+                                triggers.focusVisible_113928916
                             }
                           )}
                           component={Link}
@@ -742,7 +736,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           legacyBehavior={false}
                           platform={"nextjs"}
                           data-plasmic-trigger-props={[
-                            triggerN7241557FocusVisibleProps
+                            triggerN113928916FocusVisibleProps
                           ]}
                         >
                           <span

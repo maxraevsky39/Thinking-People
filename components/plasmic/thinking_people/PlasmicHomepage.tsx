@@ -148,6 +148,7 @@ export type PlasmicHomepage__OverridesType = {
   point?: Flex__<"div">;
   optimizedImage?: Flex__<typeof OptimizedImage>;
   leadershipSection2?: Flex__<"div">;
+  link?: Flex__<"a"> & Partial<LinkProps>;
   btnSecond?: Flex__<typeof BtnSecond>;
   about13?: Flex__<typeof About13>;
   basicCardSection?: Flex__<"div">;
@@ -907,22 +908,42 @@ function PlasmicHomepage__RenderFunc(props: {
                 white={true}
               />
 
-              <BtnSecond
-                data-plasmic-name={"btnSecond"}
-                data-plasmic-override={overrides.btnSecond}
-                className={classNames("__wab_instance", sty.btnSecond, {
-                  [sty.btnSecondglobal_language_lv]: hasVariant(
+              <PlasmicLink__
+                data-plasmic-name={"link"}
+                data-plasmic-override={overrides.link}
+                className={classNames("all", "a", "a__5CArW", sty.link, {
+                  [sty.linkglobal_language_lv]: hasVariant(
                     globalVariants,
                     "language",
                     "lv"
                   )
                 })}
-                text={
+                component={Link}
+                href={
                   hasVariant(globalVariants, "language", "lv")
-                    ? "Kā tas darbojas?"
-                    : "How it works?"
+                    ? `/${encodeURIComponent("lv")}/leadership-model`
+                    : `/${encodeURIComponent("en")}/leadership-model`
                 }
-              />
+                legacyBehavior={false}
+                platform={"nextjs"}
+              >
+                <BtnSecond
+                  data-plasmic-name={"btnSecond"}
+                  data-plasmic-override={overrides.btnSecond}
+                  className={classNames("__wab_instance", sty.btnSecond, {
+                    [sty.btnSecondglobal_language_lv]: hasVariant(
+                      globalVariants,
+                      "language",
+                      "lv"
+                    )
+                  })}
+                  text={
+                    hasVariant(globalVariants, "language", "lv")
+                      ? "Kā tas darbojas?"
+                      : "How it works?"
+                  }
+                />
+              </PlasmicLink__>
             </div>
             <div className={classNames("all", sty.freeBox__hAl2B)}>
               <div
@@ -1195,6 +1216,7 @@ const PlasmicDescendants = {
     "point",
     "optimizedImage",
     "leadershipSection2",
+    "link",
     "btnSecond",
     "about13",
     "basicCardSection",
@@ -1233,7 +1255,8 @@ const PlasmicDescendants = {
   card2: ["card2", "point", "optimizedImage"],
   point: ["point", "optimizedImage"],
   optimizedImage: ["optimizedImage"],
-  leadershipSection2: ["leadershipSection2", "btnSecond", "about13"],
+  leadershipSection2: ["leadershipSection2", "link", "btnSecond", "about13"],
+  link: ["link", "btnSecond"],
   btnSecond: ["btnSecond"],
   about13: ["about13"],
   basicCardSection: ["basicCardSection", "cardWrapper", "basicCard"],
@@ -1260,6 +1283,7 @@ type NodeDefaultElementType = {
   point: "div";
   optimizedImage: typeof OptimizedImage;
   leadershipSection2: "div";
+  link: "a";
   btnSecond: typeof BtnSecond;
   about13: typeof About13;
   basicCardSection: "div";
@@ -1344,6 +1368,7 @@ export const PlasmicHomepage = Object.assign(
     point: makeNodeComponent("point"),
     optimizedImage: makeNodeComponent("optimizedImage"),
     leadershipSection2: makeNodeComponent("leadershipSection2"),
+    link: makeNodeComponent("link"),
     btnSecond: makeNodeComponent("btnSecond"),
     about13: makeNodeComponent("about13"),
     basicCardSection: makeNodeComponent("basicCardSection"),

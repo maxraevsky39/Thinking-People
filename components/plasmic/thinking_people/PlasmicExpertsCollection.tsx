@@ -146,6 +146,7 @@ export type PlasmicExpertsCollection__OverridesType = {
   expertsMasonry?: Flex__<typeof AnimatedFilterGrid>;
   expertCard?: Flex__<typeof ExpertCard>;
   formSection?: Flex__<typeof FormSection>;
+  text?: Flex__<"div">;
   footerSection?: Flex__<typeof FooterSection>;
 };
 
@@ -401,8 +402,29 @@ function PlasmicExpertsCollection__RenderFunc(props: {
             className={classNames("__wab_instance", sty.formSection)}
             description={"Tell us about your business challenge."}
             title={"Contacts"}
-          />
-
+          >
+            <div
+              data-plasmic-name={"text"}
+              data-plasmic-override={overrides.text}
+              className={classNames("all", "__wab_text", sty.text)}
+            >
+              <React.Fragment>
+                {(() => {
+                  try {
+                    return $props.description;
+                  } catch (e) {
+                    if (
+                      e instanceof TypeError ||
+                      e?.plasmicType === "PlasmicUndefinedDataError"
+                    ) {
+                      return "welcome@thinking-people.eu";
+                    }
+                    throw e;
+                  }
+                })()}
+              </React.Fragment>
+            </div>
+          </FormSection>
           <FooterSection
             data-plasmic-name={"footerSection"}
             data-plasmic-override={overrides.footerSection}
@@ -425,6 +447,7 @@ const PlasmicDescendants = {
     "expertsMasonry",
     "expertCard",
     "formSection",
+    "text",
     "footerSection"
   ],
   navbar: ["navbar"],
@@ -434,7 +457,8 @@ const PlasmicDescendants = {
   expertsDirectory: ["expertsDirectory", "expertsMasonry", "expertCard"],
   expertsMasonry: ["expertsMasonry", "expertCard"],
   expertCard: ["expertCard"],
-  formSection: ["formSection"],
+  formSection: ["formSection", "text"],
+  text: ["text"],
   footerSection: ["footerSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
@@ -450,6 +474,7 @@ type NodeDefaultElementType = {
   expertsMasonry: typeof AnimatedFilterGrid;
   expertCard: typeof ExpertCard;
   formSection: typeof FormSection;
+  text: "div";
   footerSection: typeof FooterSection;
 };
 
@@ -523,6 +548,7 @@ export const PlasmicExpertsCollection = Object.assign(
     expertsMasonry: makeNodeComponent("expertsMasonry"),
     expertCard: makeNodeComponent("expertCard"),
     formSection: makeNodeComponent("formSection"),
+    text: makeNodeComponent("text"),
     footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicExpertsCollection

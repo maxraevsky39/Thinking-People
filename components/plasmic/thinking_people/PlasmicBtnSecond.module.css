@@ -15,6 +15,9 @@
   border-radius: var(--token-uhrGNl5KkUTa);
   padding: var(--token-sI9gwleT_mai) var(--token-OZAZD-l-J3s2);
 }
+.btnSecond:hover:hover {
+  background: var(--token-Ji6KJ35C0nYH);
+}
 .text {
   font-size: var(--token-k-28lmZ1lA1A);
   font-weight: 700;

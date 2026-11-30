@@ -215,27 +215,7 @@ function PlasmicFormSection__RenderFunc(props: {
 
           <div className={classNames("all", sty.freeBox__r0Xum)}>
             {renderPlasmicSlot({
-              defaultContents: (
-                <div
-                  className={classNames("all", "__wab_text", sty.text__z5FPr)}
-                >
-                  <React.Fragment>
-                    {(() => {
-                      try {
-                        return $props.description;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return "welcome@thinking-people.eu";
-                        }
-                        throw e;
-                      }
-                    })()}
-                  </React.Fragment>
-                </div>
-              ),
+              defaultContents: null,
               value: args.children
             })}
           </div>

@@ -153,32 +153,52 @@ function PlasmicFooterSection__RenderFunc(props: {
             {"\u00a9 2023 \u2014 2025, Thinking People"}
           </div>
           <div className={classNames("all", sty.freeBox__um6Bp)}>
-            <div
-              className={classNames("all", "__wab_text", sty.text__nbv2G, {
-                [sty.textglobal_language_lv__nbv2GK8AD2]: hasVariant(
-                  globalVariants,
-                  "language",
-                  "lv"
-                )
-              })}
+            <PlasmicLink__
+              className={classNames("all", "a", "a__5CArW", sty.link__tzxSo)}
+              component={Link}
+              href={
+                ($ctx.params?.locale === "lv" ? "/lv" : "/en") +
+                "/terms-conditions"
+              }
+              legacyBehavior={false}
+              platform={"nextjs"}
             >
-              {hasVariant(globalVariants, "language", "lv")
-                ? "Lieto\u0161anas noteikumi"
-                : "Terms & Conditions"}
-            </div>
-            <div
-              className={classNames("all", "__wab_text", sty.text__fwACd, {
-                [sty.textglobal_language_lv__fwACdK8AD2]: hasVariant(
-                  globalVariants,
-                  "language",
-                  "lv"
-                )
-              })}
+              <div
+                className={classNames("all", "__wab_text", sty.text__nbv2G, {
+                  [sty.textglobal_language_lv__nbv2GK8AD2]: hasVariant(
+                    globalVariants,
+                    "language",
+                    "lv"
+                  )
+                })}
+              >
+                {hasVariant(globalVariants, "language", "lv")
+                  ? "Lieto\u0161anas noteikumi"
+                  : "Terms & Conditions"}
+              </div>
+            </PlasmicLink__>
+            <PlasmicLink__
+              className={classNames("all", "a", "a__5CArW", sty.link__x4Wax)}
+              component={Link}
+              href={($ctx.params?.locale === "lv" ? "/lv" : "/en") + "/policy"}
+              legacyBehavior={false}
+              platform={"nextjs"}
+              style={{ textUnderlineOffset: "3px" }}
             >
-              {hasVariant(globalVariants, "language", "lv")
-                ? "Priv\u0101tuma politika"
-                : "Privacy Policy"}
-            </div>
+              <div
+                className={classNames("all", "__wab_text", sty.text__fwACd, {
+                  [sty.textglobal_language_lv__fwACdK8AD2]: hasVariant(
+                    globalVariants,
+                    "language",
+                    "lv"
+                  )
+                })}
+              >
+                {hasVariant(globalVariants, "language", "lv")
+                  ? "Priv\u0101tuma politika"
+                  : "Privacy Policy"}
+              </div>
+            </PlasmicLink__>
           </div>
         </div>
         <div className={classNames("all", sty.freeBox__ysoH8)}>
@@ -196,78 +216,105 @@ function PlasmicFooterSection__RenderFunc(props: {
               : "Follow us:"}
           </div>
           <div className={classNames("all", sty.freeBox__bdQOq)}>
-            <div
-              data-plasmic-name={"fb"}
-              data-plasmic-override={overrides.fb}
-              className={classNames("all", sty.fb)}
+            <PlasmicLink__
+              aria-label={"Facebook"}
+              className={classNames("all", "a", "a__5CArW", sty.link__vtmZ9)}
+              component={Link}
+              href={"https://www.facebook.com/profile.php?id=61575602318485"}
+              legacyBehavior={false}
+              platform={"nextjs"}
             >
-              <OptimizedImage
-                alt={""}
-                className={classNames(
-                  "__wab_instance",
-                  sty.optimizedImage__rdRp8
-                )}
-                fill={true}
-                format={"auto"}
-                height={215}
-                loading={"lazy"}
-                objectFit={"contain"}
-                objectPosition={"center"}
-                placeholder={"blur"}
-                quality={75}
-                sizes={"(max-width: 768px) 100vw, 50vw"}
-                src={"/plasmic/thinking_people/images/facebookWhitePng.png"}
-                width={215}
-              />
-            </div>
-            <div
-              data-plasmic-name={"ig"}
-              data-plasmic-override={overrides.ig}
-              className={classNames("all", sty.ig)}
+              <div
+                data-plasmic-name={"fb"}
+                data-plasmic-override={overrides.fb}
+                className={classNames("all", sty.fb)}
+              >
+                <OptimizedImage
+                  alt={""}
+                  className={classNames(
+                    "__wab_instance",
+                    sty.optimizedImage__rdRp8
+                  )}
+                  fill={true}
+                  format={"auto"}
+                  height={215}
+                  loading={"lazy"}
+                  objectFit={"contain"}
+                  objectPosition={"center"}
+                  placeholder={"blur"}
+                  quality={75}
+                  sizes={"(max-width: 768px) 100vw, 50vw"}
+                  src={"/plasmic/thinking_people/images/facebookWhitePng.png"}
+                  width={215}
+                />
+              </div>
+            </PlasmicLink__>
+            <PlasmicLink__
+              aria-label={"Instagram"}
+              className={classNames("all", "a", "a__5CArW", sty.link__dWSqv)}
+              component={Link}
+              href={"https://www.instagram.com/thinkingpeople_eu/"}
+              legacyBehavior={false}
+              platform={"nextjs"}
             >
-              <OptimizedImage
-                alt={""}
-                className={classNames(
-                  "__wab_instance",
-                  sty.optimizedImage__bcCwh
-                )}
-                fill={true}
-                format={"auto"}
-                height={215}
-                loading={"lazy"}
-                objectFit={"contain"}
-                objectPosition={"center"}
-                placeholder={"blur"}
-                quality={75}
-                sizes={"(max-width: 768px) 100vw, 50vw"}
-                src={"/plasmic/thinking_people/images/instagramWhitePng.png"}
-                width={215}
-              />
-            </div>
-            <div
-              data-plasmic-name={"ld"}
-              data-plasmic-override={overrides.ld}
-              className={classNames("all", sty.ld)}
+              <div
+                data-plasmic-name={"ig"}
+                data-plasmic-override={overrides.ig}
+                className={classNames("all", sty.ig)}
+              >
+                <OptimizedImage
+                  alt={""}
+                  className={classNames(
+                    "__wab_instance",
+                    sty.optimizedImage__bcCwh
+                  )}
+                  fill={true}
+                  format={"auto"}
+                  height={215}
+                  loading={"lazy"}
+                  objectFit={"contain"}
+                  objectPosition={"center"}
+                  placeholder={"blur"}
+                  quality={75}
+                  sizes={"(max-width: 768px) 100vw, 50vw"}
+                  src={"/plasmic/thinking_people/images/instagramWhitePng.png"}
+                  width={215}
+                />
+              </div>
+            </PlasmicLink__>
+            <PlasmicLink__
+              aria-label={"LinkedIn"}
+              className={classNames("all", "a", "a__5CArW", sty.link__kBr8A)}
+              component={Link}
+              href={"https://www.linkedin.com/company/thinking-people-eu"}
+              legacyBehavior={false}
+              platform={"nextjs"}
             >
-              <OptimizedImage
-                alt={""}
-                className={classNames(
-                  "__wab_instance",
-                  sty.optimizedImage__uJfkI
-                )}
-                fill={true}
-                format={"auto"}
-                height={215}
-                loading={"lazy"}
-                objectFit={"contain"}
-                objectPosition={"center"}
-                placeholder={"blur"}
-                quality={75}
-                sizes={"(max-width: 768px) 100vw, 50vw"}
-                src={"/plasmic/thinking_people/images/linkedInWhitePng.png"}
-                width={215}
-              />
-            </div>
+              <div
+                data-plasmic-name={"ld"}
+                data-plasmic-override={overrides.ld}
+                className={classNames("all", sty.ld)}
+              >
+                <OptimizedImage
+                  alt={""}
+                  className={classNames(
+                    "__wab_instance",
+                    sty.optimizedImage__uJfkI
+                  )}
+                  fill={true}
+                  format={"auto"}
+                  height={215}
+                  loading={"lazy"}
+                  objectFit={"contain"}
+                  objectPosition={"center"}
+                  placeholder={"blur"}
+                  quality={75}
+                  sizes={"(max-width: 768px) 100vw, 50vw"}
+                  src={"/plasmic/thinking_people/images/linkedInWhitePng.png"}
+                  width={215}
+                />
+              </div>
+            </PlasmicLink__>
           </div>
         </div>
       </div>

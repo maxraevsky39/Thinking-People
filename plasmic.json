@@ -647,6 +647,34 @@
           "cssFilePath": "plasmic/thinking_people/PlasmicMobileMenu.module.css",
           "scheme": "blackbox",
           "componentType": "component"
+        },
+        {
+          "id": "3asH3yROgU2W",
+          "name": "TermsAndConditions",
+          "type": "managed",
+          "projectId": "5CArWwg3qxRa1A2Avpz5j5",
+          "renderModuleFilePath": "plasmic/thinking_people/PlasmicTermsAndConditions.tsx",
+          "importSpec": {
+            "modulePath": "../pages/[locale]/terms-conditions.tsx"
+          },
+          "cssFilePath": "plasmic/thinking_people/PlasmicTermsAndConditions.module.css",
+          "scheme": "blackbox",
+          "componentType": "page",
+          "path": "/[locale]/terms-conditions"
+        },
+        {
+          "id": "_Y0DUYi9mp1U",
+          "name": "PrivacyPolicy",
+          "type": "managed",
+          "projectId": "5CArWwg3qxRa1A2Avpz5j5",
+          "renderModuleFilePath": "plasmic/thinking_people/PlasmicPrivacyPolicy.tsx",
+          "importSpec": {
+            "modulePath": "../pages/[locale]/policy.tsx"
+          },
+          "cssFilePath": "plasmic/thinking_people/PlasmicPrivacyPolicy.module.css",
+          "scheme": "blackbox",
+          "componentType": "page",
+          "path": "/[locale]/policy"
         }
       ],
       "icons": [
