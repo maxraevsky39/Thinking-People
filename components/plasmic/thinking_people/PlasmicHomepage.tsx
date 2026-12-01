@@ -115,9 +115,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    openGraph: {},
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Vadības un komunikācijas mācības uzņēmumiem — Thinking People"
+        : "Business training in leadership and communication — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Attīstiet vadības, komunikācijas un domāšanas prasmes ar pētījumos balstītām mācībām, diagnostiku un fasilitāciju jūsu uzņēmumam."
+        : "Develop leadership, communication and thinking skills with research-based training, diagnostics and facilitation tailored to your organisation."
+    ),
+    openGraph: {
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadības un komunikācijas mācības uzņēmumiem — Thinking People"
+          : "Business training in leadership and communication — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Attīstiet vadības, komunikācijas un domāšanas prasmes ar pētījumos balstītām mācībām, diagnostiku un fasilitāciju jūsu uzņēmumam."
+          : "Develop leadership, communication and thinking skills with research-based training, diagnostics and facilitation tailored to your organisation."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
+    },
     twitter: {
-      card: "summary" as const
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadības un komunikācijas mācības uzņēmumiem — Thinking People"
+          : "Business training in leadership and communication — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Attīstiet vadības, komunikācijas un domāšanas prasmes ar pētījumos balstītām mācībām, diagnostiku un fasilitāciju jūsu uzņēmumam."
+          : "Develop leadership, communication and thinking skills with research-based training, diagnostics and facilitation tailored to your organisation."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -279,7 +316,41 @@ function PlasmicHomepage__RenderFunc(props: {
 
   return (
     <React.Fragment>
-      <Head></Head>
+      <Head>
+        <meta name="twitter:card" content="summary_large_image" />
+        <title key="title">{pageMetadata.title}</title>
+        <meta key="og:title" property="og:title" content={pageMetadata.title} />
+        <meta
+          key="twitter:title"
+          property="twitter:title"
+          content={pageMetadata.title}
+        />
+        <meta
+          key="description"
+          property="description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:description"
+          property="og:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="twitter:description"
+          property="twitter:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
+        />
+      </Head>
 
       <style>{`
         body {

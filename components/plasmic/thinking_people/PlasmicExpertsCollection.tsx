@@ -107,19 +107,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Our experts — Thinking People",
-    description:
-      "Meet the Thinking People experts in leadership, communication and team development.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Mūsu eksperti — Thinking People"
+        : "Our experts — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Iepazīstiet Thinking People pasniedzējus un fasilitatorus, kuri palīdz uzņēmumiem attīstīt vadības un komunikācijas prasmes un pilnveidot komandas."
+        : "Meet the Thinking People trainers and facilitators who work with organisations on leadership, communication and team development."
+    ),
     openGraph: {
-      title: "Our experts — Thinking People",
-      description:
-        "Meet the Thinking People experts in leadership, communication and team development."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Mūsu eksperti — Thinking People"
+          : "Our experts — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Iepazīstiet Thinking People pasniedzējus un fasilitatorus, kuri palīdz uzņēmumiem attīstīt vadības un komunikācijas prasmes un pilnveidot komandas."
+          : "Meet the Thinking People trainers and facilitators who work with organisations on leadership, communication and team development."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Our experts — Thinking People",
-      description:
-        "Meet the Thinking People experts in leadership, communication and team development."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Mūsu eksperti — Thinking People"
+          : "Our experts — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Iepazīstiet Thinking People pasniedzējus un fasilitatorus, kuri palīdz uzņēmumiem attīstīt vadības un komunikācijas prasmes un pilnveidot komandas."
+          : "Meet the Thinking People trainers and facilitators who work with organisations on leadership, communication and team development."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -241,7 +268,7 @@ function PlasmicExpertsCollection__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -263,6 +290,16 @@ function PlasmicExpertsCollection__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

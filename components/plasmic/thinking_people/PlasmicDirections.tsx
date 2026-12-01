@@ -117,19 +117,100 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Communication programs — Thinking People",
-    description:
-      "Communication programs built around your business tasks: assertiveness, negotiation, persuasion, pitching and public speaking.",
+    title: String(
+      (String(
+        $q?.programs?.data?.body?.data?.directions?.[0]?.hero?.title ?? ""
+      )
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim() ||
+        ($ctx?.params?.locale === "lv"
+          ? "Mācību programmas"
+          : "Training programmes")) + " — Thinking People"
+    ),
+    description: String(
+      (text =>
+        text.length > 160
+          ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+          : text)(
+        String(
+          $q?.programs?.data?.body?.data?.directions?.[0]?.hero?.description ??
+            ""
+        )
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Iepazīstiet Thinking People mācības un praktiskās darbnīcas līderības, domāšanas un komunikācijas prasmju attīstīšanai."
+            : "Explore training and practical workshops by Thinking People for leadership, thinking and communication at work.")
+      )
+    ),
     openGraph: {
-      title: "Communication programs — Thinking People",
-      description:
-        "Communication programs built around your business tasks: assertiveness, negotiation, persuasion, pitching and public speaking."
+      title: String(
+        (String(
+          $q?.programs?.data?.body?.data?.directions?.[0]?.hero?.title ?? ""
+        )
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Mācību programmas"
+            : "Training programmes")) + " — Thinking People"
+      ),
+      description: String(
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String(
+            $q?.programs?.data?.body?.data?.directions?.[0]?.hero
+              ?.description ?? ""
+          )
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Iepazīstiet Thinking People mācības un praktiskās darbnīcas līderības, domāšanas un komunikācijas prasmju attīstīšanai."
+              : "Explore training and practical workshops by Thinking People for leadership, thinking and communication at work.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Communication programs — Thinking People",
-      description:
-        "Communication programs built around your business tasks: assertiveness, negotiation, persuasion, pitching and public speaking."
+      card: "summary_large_image" as const,
+      title: String(
+        (String(
+          $q?.programs?.data?.body?.data?.directions?.[0]?.hero?.title ?? ""
+        )
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Mācību programmas"
+            : "Training programmes")) + " — Thinking People"
+      ),
+      description: String(
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String(
+            $q?.programs?.data?.body?.data?.directions?.[0]?.hero
+              ?.description ?? ""
+          )
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Iepazīstiet Thinking People mācības un praktiskās darbnīcas līderības, domāšanas un komunikācijas prasmju attīstīšanai."
+              : "Explore training and practical workshops by Thinking People for leadership, thinking and communication at work.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -271,7 +352,7 @@ function PlasmicDirections__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -293,6 +374,16 @@ function PlasmicDirections__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

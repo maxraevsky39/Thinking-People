@@ -774,6 +774,11 @@
           "id": "A9a-LlY2A2f5",
           "name": "icon-8.png",
           "filePath": "../public/plasmic/thinking_people/images/icon8Png.png"
+        },
+        {
+          "id": "bti8VDR0on04",
+          "name": "Thinking People - Social preview.png",
+          "filePath": "../public/plasmic/thinking_people/images/thinkingPeopleSocialPreviewPng.png"
         }
       ],
       "indirect": false,

@@ -92,14 +92,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Terms & Conditions | Thinking People",
-
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Lietošanas noteikumi — Thinking People"
+        : "Terms & Conditions — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Lasiet Thinking People vietnes lietošanas noteikumus angļu valodā par vietnes izmantošanu, intelektuālo īpašumu, privātumu un sīkdatnēm."
+        : "Read the Thinking People website terms for acceptable use, intellectual property, privacy, cookies and third-party links."
+    ),
     openGraph: {
-      title: "Terms & Conditions | Thinking People"
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lietošanas noteikumi — Thinking People"
+          : "Terms & Conditions — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lasiet Thinking People vietnes lietošanas noteikumus angļu valodā par vietnes izmantošanu, intelektuālo īpašumu, privātumu un sīkdatnēm."
+          : "Read the Thinking People website terms for acceptable use, intellectual property, privacy, cookies and third-party links."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Terms & Conditions | Thinking People"
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lietošanas noteikumi — Thinking People"
+          : "Terms & Conditions — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lasiet Thinking People vietnes lietošanas noteikumus angļu valodā par vietnes izmantošanu, intelektuālo īpašumu, privātumu un sīkdatnēm."
+          : "Read the Thinking People website terms for acceptable use, intellectual property, privacy, cookies and third-party links."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -181,13 +213,38 @@ function PlasmicTermsAndConditions__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
           property="twitter:title"
           content={pageMetadata.title}
+        />
+        <meta
+          key="description"
+          property="description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:description"
+          property="og:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="twitter:description"
+          property="twitter:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

@@ -92,14 +92,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Privacy Policy | Thinking People",
-
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Privātuma politika — Thinking People"
+        : "Privacy Policy — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Uzziniet, kā Thinking People SIA vāc, izmanto un aizsargā personas datus un kā varat tiem piekļūt, tos labot vai dzēst. Politika angļu valodā."
+        : "See how Thinking People SIA collects, uses and protects personal data, and how to access, correct or delete your information."
+    ),
     openGraph: {
-      title: "Privacy Policy | Thinking People"
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Privātuma politika — Thinking People"
+          : "Privacy Policy — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Uzziniet, kā Thinking People SIA vāc, izmanto un aizsargā personas datus un kā varat tiem piekļūt, tos labot vai dzēst. Politika angļu valodā."
+          : "See how Thinking People SIA collects, uses and protects personal data, and how to access, correct or delete your information."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Privacy Policy | Thinking People"
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Privātuma politika — Thinking People"
+          : "Privacy Policy — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Uzziniet, kā Thinking People SIA vāc, izmanto un aizsargā personas datus un kā varat tiem piekļūt, tos labot vai dzēst. Politika angļu valodā."
+          : "See how Thinking People SIA collects, uses and protects personal data, and how to access, correct or delete your information."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -179,13 +211,38 @@ function PlasmicPrivacyPolicy__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
           property="twitter:title"
           content={pageMetadata.title}
+        />
+        <meta
+          key="description"
+          property="description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:description"
+          property="og:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="twitter:description"
+          property="twitter:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

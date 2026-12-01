@@ -105,19 +105,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Blog — Thinking People",
-    description:
-      "Articles on leadership, thinking and communication from Thinking People.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Blogs par līderību, komunikāciju un domāšanu — Thinking People"
+        : "Blog: leadership, communication and thinking — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Lasiet Thinking People rakstus par līderību, komunikāciju un domāšanas prasmēm, kuros atradīsiet pētījumu atziņas un praktiskus piemērus."
+        : "Read Thinking People articles on leadership, communication and thinking skills, with research findings and practical examples for work."
+    ),
     openGraph: {
-      title: "Blog — Thinking People",
-      description:
-        "Articles on leadership, thinking and communication from Thinking People."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Blogs par līderību, komunikāciju un domāšanu — Thinking People"
+          : "Blog: leadership, communication and thinking — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lasiet Thinking People rakstus par līderību, komunikāciju un domāšanas prasmēm, kuros atradīsiet pētījumu atziņas un praktiskus piemērus."
+          : "Read Thinking People articles on leadership, communication and thinking skills, with research findings and practical examples for work."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Blog — Thinking People",
-      description:
-        "Articles on leadership, thinking and communication from Thinking People."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Blogs par līderību, komunikāciju un domāšanu — Thinking People"
+          : "Blog: leadership, communication and thinking — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Lasiet Thinking People rakstus par līderību, komunikāciju un domāšanas prasmēm, kuros atradīsiet pētījumu atziņas un praktiskus piemērus."
+          : "Read Thinking People articles on leadership, communication and thinking skills, with research findings and practical examples for work."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -250,22 +277,22 @@ function PlasmicBlogCollection__RenderFunc(props: {
     $ctx as PageCtx
   );
 
-  const [isN145407996FocusVisible, triggerN145407996FocusVisibleProps] =
+  const [isN64747358FocusVisible, triggerN64747358FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
-  const [isN145408019FocusVisible, triggerN145408019FocusVisibleProps] =
+  const [isN64747381FocusVisible, triggerN64747381FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
-  const [isN145408022FocusVisible, triggerN145408022FocusVisibleProps] =
+  const [isN64747384FocusVisible, triggerN64747384FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
   const triggers = {
-    focusVisible_145407996: isN145407996FocusVisible,
-    focusVisible_145408019: isN145408019FocusVisible,
-    focusVisible_145408022: isN145408022FocusVisible
+    focusVisible_64747358: isN64747358FocusVisible,
+    focusVisible_64747381: isN64747381FocusVisible,
+    focusVisible_64747384: isN64747384FocusVisible
   };
 
   const styleTokensClassNames = _useStyleTokens();
@@ -273,7 +300,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -295,6 +322,16 @@ function PlasmicBlogCollection__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 
@@ -591,7 +628,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           sty.link__lnjrR,
                           {
                             [sty.link___focusVisible__lnjrR4EoIf]:
-                              triggers.focusVisible_145407996
+                              triggers.focusVisible_64747358
                           }
                         )}
                         component={Link}
@@ -601,7 +638,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                         legacyBehavior={false}
                         platform={"nextjs"}
                         data-plasmic-trigger-props={[
-                          triggerN145407996FocusVisibleProps
+                          triggerN64747358FocusVisibleProps
                         ]}
                       >
                         <span
@@ -650,7 +687,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                             sty.link__zqkul,
                             {
                               [sty.link___focusVisible__zqkulmLx0G]:
-                                triggers.focusVisible_145408019
+                                triggers.focusVisible_64747381
                             }
                           )}
                           component={Link}
@@ -669,7 +706,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           legacyBehavior={false}
                           platform={"nextjs"}
                           data-plasmic-trigger-props={[
-                            triggerN145408019FocusVisibleProps
+                            triggerN64747381FocusVisibleProps
                           ]}
                         >
                           <span
@@ -720,7 +757,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                             sty.link__yxSf,
                             {
                               [sty.link___focusVisible__yxSFp0EXh]:
-                                triggers.focusVisible_145408022
+                                triggers.focusVisible_64747384
                             }
                           )}
                           component={Link}
@@ -736,7 +773,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
                           legacyBehavior={false}
                           platform={"nextjs"}
                           data-plasmic-trigger-props={[
-                            triggerN145408022FocusVisibleProps
+                            triggerN64747384FocusVisibleProps
                           ]}
                         >
                           <span

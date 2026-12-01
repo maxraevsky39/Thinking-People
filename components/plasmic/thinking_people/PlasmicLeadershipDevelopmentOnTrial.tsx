@@ -98,14 +98,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Leadership Development on Trial — November 26, 2026",
-
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Vadītāju attīstība uz apsūdzēto sola — 2026. gada 26. novembris — Thinking People"
+        : "Leadership Development on Trial — 26 November 2026 — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Divi eksperti diskutē par to, kas darbojas vadītāju attīstībā, apšauba ierastās pieejas un dalās praktiskās atziņās. Tiešsaistes pasākums 2026. gada 26. novembrī."
+        : "Two experts debate what works in leadership development, challenge conventional approaches and share practical insights. Online event on 26 November 2026."
+    ),
     openGraph: {
-      title: "Leadership Development on Trial — November 26, 2026"
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadītāju attīstība uz apsūdzēto sola — 2026. gada 26. novembris — Thinking People"
+          : "Leadership Development on Trial — 26 November 2026 — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Divi eksperti diskutē par to, kas darbojas vadītāju attīstībā, apšauba ierastās pieejas un dalās praktiskās atziņās. Tiešsaistes pasākums 2026. gada 26. novembrī."
+          : "Two experts debate what works in leadership development, challenge conventional approaches and share practical insights. Online event on 26 November 2026."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e54e7ce19df4f4de3939c431cca7b1dd.jpg"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Leadership Development on Trial — November 26, 2026"
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadītāju attīstība uz apsūdzēto sola — 2026. gada 26. novembris — Thinking People"
+          : "Leadership Development on Trial — 26 November 2026 — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Divi eksperti diskutē par to, kas darbojas vadītāju attīstībā, apšauba ierastās pieejas un dalās praktiskās atziņās. Tiešsaistes pasākums 2026. gada 26. novembrī."
+          : "Two experts debate what works in leadership development, challenge conventional approaches and share practical insights. Online event on 26 November 2026."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e54e7ce19df4f4de3939c431cca7b1dd.jpg"
+      ]
     }
   };
 }
@@ -189,13 +221,38 @@ function PlasmicLeadershipDevelopmentOnTrial__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
           key="twitter:title"
           property="twitter:title"
           content={pageMetadata.title}
+        />
+        <meta
+          key="description"
+          property="description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:description"
+          property="og:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="twitter:description"
+          property="twitter:description"
+          content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

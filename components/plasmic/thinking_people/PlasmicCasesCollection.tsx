@@ -108,19 +108,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Our cases — Thinking People",
-    description:
-      "Explore Thinking People case studies in communication, leadership and team development.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Gadījumu izpēte — Thinking People"
+        : "Case studies — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Uzziniet, kā Thinking People palīdz uzņēmumiem risināt komunikācijas, vadības un komandu attīstības izaicinājumus."
+        : "Explore how Thinking People has helped organisations address real challenges in communication, leadership and team development."
+    ),
     openGraph: {
-      title: "Our cases — Thinking People",
-      description:
-        "Explore Thinking People case studies in communication, leadership and team development."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Gadījumu izpēte — Thinking People"
+          : "Case studies — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Uzziniet, kā Thinking People palīdz uzņēmumiem risināt komunikācijas, vadības un komandu attīstības izaicinājumus."
+          : "Explore how Thinking People has helped organisations address real challenges in communication, leadership and team development."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Our cases — Thinking People",
-      description:
-        "Explore Thinking People case studies in communication, leadership and team development."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Gadījumu izpēte — Thinking People"
+          : "Case studies — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Uzziniet, kā Thinking People palīdz uzņēmumiem risināt komunikācijas, vadības un komandu attīstības izaicinājumus."
+          : "Explore how Thinking People has helped organisations address real challenges in communication, leadership and team development."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -241,7 +268,7 @@ function PlasmicCasesCollection__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -263,6 +290,16 @@ function PlasmicCasesCollection__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

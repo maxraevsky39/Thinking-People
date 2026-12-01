@@ -111,30 +111,96 @@ export type PageCtx = {
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
     title: String(
-      ($q.experts.data?.body?.data?.experts?.[0]?.name ?? "Expert") +
-        " — Thinking People"
+      (String($q?.experts?.data?.body?.data?.experts?.[0]?.name ?? "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim() ||
+        ($ctx?.params?.locale === "lv"
+          ? "Eksperta profils"
+          : "Expert profile")) + " — Thinking People"
     ),
     description: String(
-      $q.experts.data?.body?.data?.experts?.[0]?.shortDescription ?? ""
+      (text =>
+        text.length > 160
+          ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+          : text)(
+        String(
+          ($q?.experts?.data?.body?.data?.experts?.[0]?.shortDescription ||
+            $q?.experts?.data?.body?.data?.experts?.[0]?.role) ??
+            ""
+        )
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Iepazīstiet Thinking People ekspertu un viņa profesionālo pieredzi."
+            : "Get to know a Thinking People expert and their professional background.")
+      )
     ),
     openGraph: {
       title: String(
-        ($q.experts.data?.body?.data?.experts?.[0]?.name ?? "Expert") +
-          " — Thinking People"
+        (String($q?.experts?.data?.body?.data?.experts?.[0]?.name ?? "")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Eksperta profils"
+            : "Expert profile")) + " — Thinking People"
       ),
       description: String(
-        $q.experts.data?.body?.data?.experts?.[0]?.shortDescription ?? ""
-      )
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String(
+            ($q?.experts?.data?.body?.data?.experts?.[0]?.shortDescription ||
+              $q?.experts?.data?.body?.data?.experts?.[0]?.role) ??
+              ""
+          )
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Iepazīstiet Thinking People ekspertu un viņa profesionālo pieredzi."
+              : "Get to know a Thinking People expert and their professional background.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
+      card: "summary_large_image" as const,
       title: String(
-        ($q.experts.data?.body?.data?.experts?.[0]?.name ?? "Expert") +
-          " — Thinking People"
+        (String($q?.experts?.data?.body?.data?.experts?.[0]?.name ?? "")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Eksperta profils"
+            : "Expert profile")) + " — Thinking People"
       ),
       description: String(
-        $q.experts.data?.body?.data?.experts?.[0]?.shortDescription ?? ""
-      )
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String(
+            ($q?.experts?.data?.body?.data?.experts?.[0]?.shortDescription ||
+              $q?.experts?.data?.body?.data?.experts?.[0]?.role) ??
+              ""
+          )
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Iepazīstiet Thinking People ekspertu un viņa profesionālo pieredzi."
+              : "Get to know a Thinking People expert and their professional background.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -292,7 +358,7 @@ function PlasmicExpertProfile__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -314,6 +380,16 @@ function PlasmicExpertProfile__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

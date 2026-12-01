@@ -98,19 +98,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "The Leadership Path — Thinking People",
-    description:
-      "A leadership development programme tailored to your business objectives, managers’ responsibilities and working environment.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Vadītāja attīstības ceļš: līderības modelis — Thinking People"
+        : "The Leadership Path: leadership development — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Iepazīstiet vadītāju attīstības modeli, kas pielāgots uzņēmuma mērķiem, vadītāju pienākumiem un darba videi."
+        : "Explore a leadership development model tailored to your business objectives, your managers’ responsibilities and their working environment."
+    ),
     openGraph: {
-      title: "The Leadership Path — Thinking People",
-      description:
-        "A leadership development programme tailored to your business objectives, managers’ responsibilities and working environment."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadītāja attīstības ceļš: līderības modelis — Thinking People"
+          : "The Leadership Path: leadership development — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Iepazīstiet vadītāju attīstības modeli, kas pielāgots uzņēmuma mērķiem, vadītāju pienākumiem un darba videi."
+          : "Explore a leadership development model tailored to your business objectives, your managers’ responsibilities and their working environment."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "The Leadership Path — Thinking People",
-      description:
-        "A leadership development programme tailored to your business objectives, managers’ responsibilities and working environment."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Vadītāja attīstības ceļš: līderības modelis — Thinking People"
+          : "The Leadership Path: leadership development — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Iepazīstiet vadītāju attīstības modeli, kas pielāgots uzņēmuma mērķiem, vadītāju pienākumiem un darba videi."
+          : "Explore a leadership development model tailored to your business objectives, your managers’ responsibilities and their working environment."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -206,7 +233,7 @@ function PlasmicLeadershipModel__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -228,6 +255,16 @@ function PlasmicLeadershipModel__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

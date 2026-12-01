@@ -99,19 +99,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Diagnostics: three ways of thinking — Thinking People",
-    description:
-      "Assess how your team thinks to improve decisions and business performance.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Diagnostika: trīs domāšanas veidi — Thinking People"
+        : "Diagnostics: three ways of thinking — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Novērtējiet, kā jūsu komanda domā, identificē riskus un pieņem lēmumus. Izmantojiet rezultātus komandas attīstībai un darba snieguma uzlabošanai."
+        : "Assess how your team thinks, identifies risks and makes decisions. Use the results to guide team development and improve performance."
+    ),
     openGraph: {
-      title: "Diagnostics: three ways of thinking — Thinking People",
-      description:
-        "Assess how your team thinks to improve decisions and business performance."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Diagnostika: trīs domāšanas veidi — Thinking People"
+          : "Diagnostics: three ways of thinking — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Novērtējiet, kā jūsu komanda domā, identificē riskus un pieņem lēmumus. Izmantojiet rezultātus komandas attīstībai un darba snieguma uzlabošanai."
+          : "Assess how your team thinks, identifies risks and makes decisions. Use the results to guide team development and improve performance."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Diagnostics: three ways of thinking — Thinking People",
-      description:
-        "Assess how your team thinks to improve decisions and business performance."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Diagnostika: trīs domāšanas veidi — Thinking People"
+          : "Diagnostics: three ways of thinking — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Novērtējiet, kā jūsu komanda domā, identificē riskus un pieņem lēmumus. Izmantojiet rezultātus komandas attīstībai un darba snieguma uzlabošanai."
+          : "Assess how your team thinks, identifies risks and makes decisions. Use the results to guide team development and improve performance."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -219,7 +246,7 @@ function PlasmicDiagnostics__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -241,6 +268,16 @@ function PlasmicDiagnostics__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

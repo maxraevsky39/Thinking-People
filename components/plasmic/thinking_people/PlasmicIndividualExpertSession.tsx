@@ -97,19 +97,46 @@ export type PageCtx = {
 
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
-    title: "Individual Expert Session — Thinking People",
-    description:
-      "Get one-to-one support with a business challenge or a skill you want to develop.",
+    title: String(
+      $ctx?.params?.locale === "lv"
+        ? "Individuāla sesija ar ekspertu — Thinking People"
+        : "Individual expert session — Thinking People"
+    ),
+    description: String(
+      $ctx?.params?.locale === "lv"
+        ? "Individuālā sesijā ar Thinking People ekspertu risiniet konkrētu darba izaicinājumu vai attīstiet vadības, komunikācijas vai domāšanas prasmes."
+        : "Work one to one with a Thinking People expert on a specific business challenge or a leadership, communication or thinking skill you want to develop."
+    ),
     openGraph: {
-      title: "Individual Expert Session — Thinking People",
-      description:
-        "Get one-to-one support with a business challenge or a skill you want to develop."
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Individuāla sesija ar ekspertu — Thinking People"
+          : "Individual expert session — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Individuālā sesijā ar Thinking People ekspertu risiniet konkrētu darba izaicinājumu vai attīstiet vadības, komunikācijas vai domāšanas prasmes."
+          : "Work one to one with a Thinking People expert on a specific business challenge or a leadership, communication or thinking skill you want to develop."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
-      title: "Individual Expert Session — Thinking People",
-      description:
-        "Get one-to-one support with a business challenge or a skill you want to develop."
+      card: "summary_large_image" as const,
+      title: String(
+        $ctx?.params?.locale === "lv"
+          ? "Individuāla sesija ar ekspertu — Thinking People"
+          : "Individual expert session — Thinking People"
+      ),
+      description: String(
+        $ctx?.params?.locale === "lv"
+          ? "Individuālā sesijā ar Thinking People ekspertu risiniet konkrētu darba izaicinājumu vai attīstiet vadības, komunikācijas vai domāšanas prasmes."
+          : "Work one to one with a Thinking People expert on a specific business challenge or a leadership, communication or thinking skill you want to develop."
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -189,7 +216,7 @@ function PlasmicIndividualExpertSession__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -211,6 +238,16 @@ function PlasmicIndividualExpertSession__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 

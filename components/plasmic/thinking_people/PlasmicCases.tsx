@@ -112,30 +112,81 @@ export type PageCtx = {
 export function generateDynamicMetadata($q: any, $ctx: PageCtx) {
   return {
     title: String(
-      ($q.cases.data?.body?.data?.caseStudies?.[0]?.title ?? "Case study") +
+      (String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.title ?? "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim() ||
+        ($ctx?.params?.locale === "lv" ? "Gadījuma izpēte" : "Case study")) +
         " — Thinking People"
     ),
     description: String(
-      $q.cases.data?.body?.data?.caseStudies?.[0]?.summary ?? ""
+      (text =>
+        text.length > 160
+          ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+          : text)(
+        String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.summary ?? "")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv"
+            ? "Uzziniet, kā Thinking People palīdz risināt konkrētu uzņēmuma izaicinājumu."
+            : "Read how Thinking People approaches a real organisational challenge.")
+      )
     ),
     openGraph: {
       title: String(
-        ($q.cases.data?.body?.data?.caseStudies?.[0]?.title ?? "Case study") +
+        (String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.title ?? "")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv" ? "Gadījuma izpēte" : "Case study")) +
           " — Thinking People"
       ),
       description: String(
-        $q.cases.data?.body?.data?.caseStudies?.[0]?.summary ?? ""
-      )
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.summary ?? "")
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Uzziniet, kā Thinking People palīdz risināt konkrētu uzņēmuma izaicinājumu."
+              : "Read how Thinking People approaches a real organisational challenge.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     },
     twitter: {
-      card: "summary" as const,
+      card: "summary_large_image" as const,
       title: String(
-        ($q.cases.data?.body?.data?.caseStudies?.[0]?.title ?? "Case study") +
+        (String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.title ?? "")
+          .replace(/<[^>]*>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim() ||
+          ($ctx?.params?.locale === "lv" ? "Gadījuma izpēte" : "Case study")) +
           " — Thinking People"
       ),
       description: String(
-        $q.cases.data?.body?.data?.caseStudies?.[0]?.summary ?? ""
-      )
+        (text =>
+          text.length > 160
+            ? text.slice(0, 157).replace(/\s+\S*$/, "") + "…"
+            : text)(
+          String($q?.cases?.data?.body?.data?.caseStudies?.[0]?.summary ?? "")
+            .replace(/<[^>]*>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim() ||
+            ($ctx?.params?.locale === "lv"
+              ? "Uzziniet, kā Thinking People palīdz risināt konkrētu uzņēmuma izaicinājumu."
+              : "Read how Thinking People approaches a real organisational challenge.")
+        )
+      ),
+      images: [
+        "https://site-assets.plasmic.app/e442aa1427c286e7e9cf7e569c07eb47.png"
+      ]
     }
   };
 }
@@ -266,7 +317,7 @@ function PlasmicCases__RenderFunc(props: {
   return (
     <React.Fragment>
       <Head>
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title key="title">{pageMetadata.title}</title>
         <meta key="og:title" property="og:title" content={pageMetadata.title} />
         <meta
@@ -288,6 +339,16 @@ function PlasmicCases__RenderFunc(props: {
           key="twitter:description"
           property="twitter:description"
           content={pageMetadata.description}
+        />
+        <meta
+          key="og:image"
+          property="og:image"
+          content={pageMetadata.ogImageSrc}
+        />
+        <meta
+          key="twitter:image"
+          property="twitter:image"
+          content={pageMetadata.ogImageSrc}
         />
       </Head>
 
