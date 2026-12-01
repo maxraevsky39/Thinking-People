@@ -68,7 +68,7 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import BasicCard from "../../BasicCard"; // plasmic-import: h1uZWvI2U-SZ/component
@@ -76,7 +76,6 @@ import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import
 import CaseCard from "../../CaseCard"; // plasmic-import: aNWZrHM0kBmf/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 import { strapiUrl as $dataTokens_5CArW_strapiUrl } from "./plasmic-data-tokens"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/dataTokens
@@ -204,7 +203,7 @@ export const PlasmicCases__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicCases__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   heroSection?: Flex__<"section">;
   h1?: Flex__<"h1">;
   optimizedImage?: Flex__<typeof OptimizedImage>;
@@ -215,7 +214,6 @@ export type PlasmicCases__OverridesType = {
   otherCaseCard?: Flex__<typeof CaseCard>;
   allCasesButton?: Flex__<"a"> & Partial<LinkProps>;
   formSection?: Flex__<typeof FormSection>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultCasesProps {}
@@ -373,525 +371,546 @@ function PlasmicCases__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <section
-            data-plasmic-name={"heroSection"}
-            data-plasmic-override={overrides.heroSection}
-            className={classNames("all", sty.heroSection)}
-          >
-            <div className={classNames("all", sty.freeBox__sGiSf)}>
-              <PlasmicLink__
-                className={classNames(
-                  "all",
-                  "a",
-                  "a__5CArW",
-                  "__wab_text",
-                  sty.link__xi1Z
-                )}
-                component={Link}
-                href={"/" + $ctx.params.locale + "/cases"}
-                legacyBehavior={false}
-                platform={"nextjs"}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__fkgR6)}
+                label={"pageContent"}
               >
-                {"\u2190 All cases"}
-              </PlasmicLink__>
-              <div className={classNames("all", sty.freeBox__s0HG0)}>
-                <div className={classNames("all", sty.freeBox__rqXzp)}>
-                  <h1
-                    data-plasmic-name={"h1"}
-                    data-plasmic-override={overrides.h1}
-                    className={classNames(
-                      "all",
-                      "h1",
-                      "h1__5CArW",
-                      "__wab_text",
-                      sty.h1
-                    )}
-                  >
-                    <React.Fragment>
-                      {$q.cases.data?.body?.data?.caseStudies?.[0]?.title ?? ""}
-                    </React.Fragment>
-                  </h1>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___8Ea0O
-                    )}
-                  >
-                    <React.Fragment>
-                      {$q.cases.data?.body?.data?.caseStudies?.[0]?.summary ??
-                        ""}
-                    </React.Fragment>
-                  </p>
-                  {false ? (
-                    <div className={classNames("all", sty.freeBox__lnyeb)}>
-                      <span
-                        className={classNames(
-                          "all",
-                          "span",
-                          "span__5CArW",
-                          "__wab_text",
-                          sty.span__dVg0A
-                        )}
-                      >
-                        {"C-level leaders"}
-                      </span>
-                      <span
-                        className={classNames(
-                          "all",
-                          "span",
-                          "span__5CArW",
-                          "__wab_text",
-                          sty.span__x8Fiv
-                        )}
-                      >
-                        {"4 online modules"}
-                      </span>
-                      <span
-                        className={classNames(
-                          "all",
-                          "span",
-                          "span__5CArW",
-                          "__wab_text",
-                          sty.span___0T6KZ
-                        )}
-                      >
-                        {"Cross-cultural communication"}
-                      </span>
-                    </div>
-                  ) : null}
-                </div>
-                {!!$q.cases.data?.body?.data?.caseStudies?.[0]?.cover?.url ? (
-                  <div
-                    className={classNames("all", sty.freeBox__unbNt)}
-                    style={
-                      hasVariant(globalVariants, "screen", "mobile")
-                        ? { aspectRatio: "1/1" }
-                        : { aspectRatio: "1/1" }
-                    }
-                  >
-                    <OptimizedImage
-                      data-plasmic-name={"optimizedImage"}
-                      data-plasmic-override={overrides.optimizedImage}
-                      alt={
-                        $q.cases.data?.body?.data?.caseStudies?.[0]?.title ?? ""
-                      }
-                      className={classNames(
-                        "__wab_instance",
-                        sty.optimizedImage
-                      )}
-                      fill={true}
-                      format={"auto"}
-                      height={
-                        $q.cases.data?.body?.data?.caseStudies?.[0]?.cover
-                          ?.height ?? 800
-                      }
-                      loading={"eager"}
-                      objectFit={"contain"}
-                      objectPosition={"center"}
-                      placeholder={"blur"}
-                      quality={75}
-                      sizes={"(max-width: 768px) 100vw, 50vw"}
-                      src={
-                        (
-                          $q.cases.data?.body?.data?.caseStudies?.[0]?.cover
-                            ?.url ?? ""
-                        ).startsWith("/")
-                          ? $dataTokens_5CArW_strapiUrl +
-                            $q.cases.data.body.data.caseStudies[0].cover.url
-                          : ($q.cases.data?.body?.data?.caseStudies?.[0]?.cover
-                              ?.url ?? "")
-                      }
-                      width={
-                        $q.cases.data?.body?.data?.caseStudies?.[0]?.cover
-                          ?.width ?? 800
-                      }
-                    />
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"problemAndSolution"}
-            data-plasmic-override={overrides.problemAndSolution}
-            className={classNames("all", sty.problemAndSolution)}
-          >
-            <div
-              data-plasmic-name={"problemSolutionLayout"}
-              data-plasmic-override={overrides.problemSolutionLayout}
-              className={classNames("all", sty.problemSolutionLayout)}
-            >
-              <div className={classNames("all", sty.freeBox__wpqmO)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2__allLf)}
-                  left={true}
-                  title={
-                    $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                      s => s.key === "problem"
-                    )?.title ?? ""
-                  }
-                />
-
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__sjKTk
-                  )}
+                <section
+                  data-plasmic-name={"heroSection"}
+                  data-plasmic-override={overrides.heroSection}
+                  className={classNames("all", sty.heroSection)}
                 >
-                  <React.Fragment>
-                    {$q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                      s => s.key === "problem"
-                    )?.description ?? ""}
-                  </React.Fragment>
-                </p>
-              </div>
-              <div className={classNames("all", sty.freeBox__f9KPy)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2__hMd1V)}
-                  left={true}
-                  title={
-                    $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                      s => s.key === "solution"
-                    )?.title ?? ""
-                  }
-                />
-
-                <div className={classNames("all", sty.freeBox___8Xuj9)}>
-                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                    $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                      s => s.key === "solution"
-                    )?.cards ?? []
-                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                    const caseCard = __plasmic_item_0;
-                    const caseCardIndex = __plasmic_idx_0;
-                    return (
-                      <div
-                        className={classNames("all", sty.freeBox__pvevy)}
-                        key={caseCardIndex}
-                      >
-                        <BasicCard
-                          data-plasmic-name={"basicCard"}
-                          data-plasmic-override={overrides.basicCard}
-                          className={classNames(
-                            "__wab_instance",
-                            sty.basicCard
-                          )}
-                          icon={(() => {
-                            try {
-                              return "icon-" + (caseCardIndex + 1);
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return "icon-1";
-                              }
-                              throw e;
-                            }
-                          })()}
-                          subtitle={(() => {
-                            try {
-                              return caseCard.description ?? "";
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return undefined;
-                              }
-                              throw e;
-                            }
-                          })()}
-                          title={(() => {
-                            try {
-                              return caseCard.title ?? "";
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return undefined;
-                              }
-                              throw e;
-                            }
-                          })()}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__aduMr)}>
-            <div className={classNames("all", sty.freeBox__spQpV)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__b55Mx)}
-                title={
-                  $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                    s => s.key === "results"
-                  )?.title ?? ""
-                }
-                white={true}
-              />
-
-              <div className={classNames("all", sty.freeBox___8G8Zi)}>
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
-                    s => s.key === "results"
-                  )?.cards ?? []
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const caseCard = __plasmic_item_0;
-                  const caseCardIndex = __plasmic_idx_0;
-                  return (
-                    <div
-                      className={classNames("all", sty.freeBox__ei2Vo)}
-                      key={caseCardIndex}
+                  <div className={classNames("all", sty.freeBox__sGiSf)}>
+                    <PlasmicLink__
+                      className={classNames(
+                        "all",
+                        "a",
+                        "a__5CArW",
+                        "__wab_text",
+                        sty.link__xi1Z
+                      )}
+                      component={Link}
+                      href={"/" + $ctx.params.locale + "/cases"}
+                      legacyBehavior={false}
+                      platform={"nextjs"}
                     >
-                      <span
-                        className={classNames(
-                          "all",
-                          "span",
-                          "span__5CArW",
-                          "__wab_text",
-                          sty.span__dnub5
-                        )}
-                      >
-                        <React.Fragment>
-                          {String(caseCardIndex + 1).padStart(2, "0")}
-                        </React.Fragment>
-                      </span>
-                      {!!caseCard.title ? (
-                        <h3
+                      {"\u2190 All cases"}
+                    </PlasmicLink__>
+                    <div className={classNames("all", sty.freeBox__s0HG0)}>
+                      <div className={classNames("all", sty.freeBox__rqXzp)}>
+                        <h1
+                          data-plasmic-name={"h1"}
+                          data-plasmic-override={overrides.h1}
                           className={classNames(
                             "all",
-                            "h3",
-                            "h3__5CArW",
+                            "h1",
+                            "h1__5CArW",
                             "__wab_text",
-                            sty.h3__e6Vv
+                            sty.h1
                           )}
                         >
                           <React.Fragment>
-                            {caseCard.title ?? ""}
+                            {$q.cases.data?.body?.data?.caseStudies?.[0]
+                              ?.title ?? ""}
                           </React.Fragment>
-                        </h3>
+                        </h1>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___8Ea0O
+                          )}
+                        >
+                          <React.Fragment>
+                            {$q.cases.data?.body?.data?.caseStudies?.[0]
+                              ?.summary ?? ""}
+                          </React.Fragment>
+                        </p>
+                        {false ? (
+                          <div
+                            className={classNames("all", sty.freeBox__lnyeb)}
+                          >
+                            <span
+                              className={classNames(
+                                "all",
+                                "span",
+                                "span__5CArW",
+                                "__wab_text",
+                                sty.span__dVg0A
+                              )}
+                            >
+                              {"C-level leaders"}
+                            </span>
+                            <span
+                              className={classNames(
+                                "all",
+                                "span",
+                                "span__5CArW",
+                                "__wab_text",
+                                sty.span__x8Fiv
+                              )}
+                            >
+                              {"4 online modules"}
+                            </span>
+                            <span
+                              className={classNames(
+                                "all",
+                                "span",
+                                "span__5CArW",
+                                "__wab_text",
+                                sty.span___0T6KZ
+                              )}
+                            >
+                              {"Cross-cultural communication"}
+                            </span>
+                          </div>
+                        ) : null}
+                      </div>
+                      {!!$q.cases.data?.body?.data?.caseStudies?.[0]?.cover
+                        ?.url ? (
+                        <div
+                          className={classNames("all", sty.freeBox__unbNt)}
+                          style={
+                            hasVariant(globalVariants, "screen", "mobile")
+                              ? { aspectRatio: "1/1" }
+                              : { aspectRatio: "1/1" }
+                          }
+                        >
+                          <OptimizedImage
+                            data-plasmic-name={"optimizedImage"}
+                            data-plasmic-override={overrides.optimizedImage}
+                            alt={
+                              $q.cases.data?.body?.data?.caseStudies?.[0]
+                                ?.title ?? ""
+                            }
+                            className={classNames(
+                              "__wab_instance",
+                              sty.optimizedImage
+                            )}
+                            fill={true}
+                            format={"auto"}
+                            height={
+                              $q.cases.data?.body?.data?.caseStudies?.[0]?.cover
+                                ?.height ?? 800
+                            }
+                            loading={"eager"}
+                            objectFit={"contain"}
+                            objectPosition={"center"}
+                            placeholder={"blur"}
+                            quality={75}
+                            sizes={"(max-width: 768px) 100vw, 50vw"}
+                            src={
+                              (
+                                $q.cases.data?.body?.data?.caseStudies?.[0]
+                                  ?.cover?.url ?? ""
+                              ).startsWith("/")
+                                ? $dataTokens_5CArW_strapiUrl +
+                                  $q.cases.data.body.data.caseStudies[0].cover
+                                    .url
+                                : ($q.cases.data?.body?.data?.caseStudies?.[0]
+                                    ?.cover?.url ?? "")
+                            }
+                            width={
+                              $q.cases.data?.body?.data?.caseStudies?.[0]?.cover
+                                ?.width ?? 800
+                            }
+                          />
+                        </div>
                       ) : null}
+                    </div>
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"problemAndSolution"}
+                  data-plasmic-override={overrides.problemAndSolution}
+                  className={classNames("all", sty.problemAndSolution)}
+                >
+                  <div
+                    data-plasmic-name={"problemSolutionLayout"}
+                    data-plasmic-override={overrides.problemSolutionLayout}
+                    className={classNames("all", sty.problemSolutionLayout)}
+                  >
+                    <div className={classNames("all", sty.freeBox__wpqmO)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2__allLf)}
+                        left={true}
+                        title={
+                          $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                            s => s.key === "problem"
+                          )?.title ?? ""
+                        }
+                      />
+
                       <p
                         className={classNames(
                           "all",
                           "p",
                           "p__5CArW",
                           "__wab_text",
-                          sty.p__ebDrv
+                          sty.p__sjKTk
                         )}
                       >
                         <React.Fragment>
-                          {caseCard.description ?? ""}
+                          {$q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                            s => s.key === "problem"
+                          )?.description ?? ""}
                         </React.Fragment>
                       </p>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__cvAw1)}>
-            <div className={classNames("all", sty.freeBox___5Sk7D)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__g2U1)}
-                title={"Solve a similar challenge"}
-              />
+                    <div className={classNames("all", sty.freeBox__f9KPy)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2__hMd1V)}
+                        left={true}
+                        title={
+                          $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                            s => s.key === "solution"
+                          )?.title ?? ""
+                        }
+                      />
 
-              <div className={classNames("all", sty.freeBox__jyP5)}>
-                <PlasmicLink__
-                  className={classNames("all", "a", "a__5CArW", sty.link__nm5V)}
-                  component={Link}
-                  href={"https://thinking-people.eu/fedor-vasilyev"}
-                  legacyBehavior={false}
-                  platform={"nextjs"}
-                >
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span___52DuA
-                    )}
-                  >
-                    {"The expert"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__lDnXt
-                    )}
-                  >
-                    {"Fedor Vasilyev"}
-                  </h3>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__rqxLj
-                    )}
-                  >
-                    {"Meet the expert \u2197"}
-                  </span>
-                </PlasmicLink__>
-                <PlasmicLink__
-                  className={classNames(
-                    "all",
-                    "a",
-                    "a__5CArW",
-                    sty.link__ep3Oh
-                  )}
-                  component={Link}
-                  href={
-                    "https://thinking-people.eu/cross-cultural-communication"
-                  }
-                  legacyBehavior={false}
-                  platform={"nextjs"}
-                >
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span___55MR3
-                    )}
-                  >
-                    {"The program"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__ell0I
-                    )}
-                  >
-                    {"Cross-cultural communication"}
-                  </h3>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__cz6Z4
-                    )}
-                  >
-                    {"Explore the program \u2197"}
-                  </span>
-                </PlasmicLink__>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__is8My)}>
-            <div className={classNames("all", sty.freeBox__mjIma)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__ynnLb)}
-                title={"Other cases"}
-              />
+                      <div className={classNames("all", sty.freeBox___8Xuj9)}>
+                        {(_par =>
+                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                          $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                            s => s.key === "solution"
+                          )?.cards ?? []
+                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                          const caseCard = __plasmic_item_0;
+                          const caseCardIndex = __plasmic_idx_0;
+                          return (
+                            <div
+                              className={classNames("all", sty.freeBox__pvevy)}
+                              key={caseCardIndex}
+                            >
+                              <BasicCard
+                                data-plasmic-name={"basicCard"}
+                                data-plasmic-override={overrides.basicCard}
+                                className={classNames(
+                                  "__wab_instance",
+                                  sty.basicCard
+                                )}
+                                icon={(() => {
+                                  try {
+                                    return "icon-" + (caseCardIndex + 1);
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return "icon-1";
+                                    }
+                                    throw e;
+                                  }
+                                })()}
+                                subtitle={(() => {
+                                  try {
+                                    return caseCard.description ?? "";
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return undefined;
+                                    }
+                                    throw e;
+                                  }
+                                })()}
+                                title={(() => {
+                                  try {
+                                    return caseCard.title ?? "";
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return undefined;
+                                    }
+                                    throw e;
+                                  }
+                                })()}
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__aduMr)}>
+                  <div className={classNames("all", sty.freeBox__spQpV)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__b55Mx)}
+                      title={
+                        $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                          s => s.key === "results"
+                        )?.title ?? ""
+                      }
+                      white={true}
+                    />
 
-              <AnimatedFilterGrid
-                data-plasmic-name={"otherCasesMasonry"}
-                data-plasmic-override={overrides.otherCasesMasonry}
-                className={classNames("__wab_instance", sty.otherCasesMasonry)}
-                columns={3}
-                duration={0.22}
-                gap={24}
-                layout={"masonry"}
-                mobileColumns={1}
-                offsetY={8}
-                tabletColumns={2}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  ($q.cases.data?.body?.data?.otherCases ?? [])
-                    .filter(item => item.slug && item.slug !== $ctx.params.slug)
-                    .slice(0, 3)
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const caseItem = __plasmic_item_0;
-                  const caseIndex = __plasmic_idx_0;
-                  return (
-                    <CaseCard
-                      data-plasmic-name={"otherCaseCard"}
-                      data-plasmic-override={overrides.otherCaseCard}
-                      caseData={caseItem}
+                    <div className={classNames("all", sty.freeBox___8G8Zi)}>
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        $q.cases.data?.body?.data?.caseStudies?.[0]?.sections?.find(
+                          s => s.key === "results"
+                        )?.cards ?? []
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const caseCard = __plasmic_item_0;
+                        const caseCardIndex = __plasmic_idx_0;
+                        return (
+                          <div
+                            className={classNames("all", sty.freeBox__ei2Vo)}
+                            key={caseCardIndex}
+                          >
+                            <span
+                              className={classNames(
+                                "all",
+                                "span",
+                                "span__5CArW",
+                                "__wab_text",
+                                sty.span__dnub5
+                              )}
+                            >
+                              <React.Fragment>
+                                {String(caseCardIndex + 1).padStart(2, "0")}
+                              </React.Fragment>
+                            </span>
+                            {!!caseCard.title ? (
+                              <h3
+                                className={classNames(
+                                  "all",
+                                  "h3",
+                                  "h3__5CArW",
+                                  "__wab_text",
+                                  sty.h3__e6Vv
+                                )}
+                              >
+                                <React.Fragment>
+                                  {caseCard.title ?? ""}
+                                </React.Fragment>
+                              </h3>
+                            ) : null}
+                            <p
+                              className={classNames(
+                                "all",
+                                "p",
+                                "p__5CArW",
+                                "__wab_text",
+                                sty.p__ebDrv
+                              )}
+                            >
+                              <React.Fragment>
+                                {caseCard.description ?? ""}
+                              </React.Fragment>
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__cvAw1)}>
+                  <div className={classNames("all", sty.freeBox___5Sk7D)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__g2U1)}
+                      title={"Solve a similar challenge"}
+                    />
+
+                    <div className={classNames("all", sty.freeBox__jyP5)}>
+                      <PlasmicLink__
+                        className={classNames(
+                          "all",
+                          "a",
+                          "a__5CArW",
+                          sty.link__nm5V
+                        )}
+                        component={Link}
+                        href={"https://thinking-people.eu/fedor-vasilyev"}
+                        legacyBehavior={false}
+                        platform={"nextjs"}
+                      >
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span___52DuA
+                          )}
+                        >
+                          {"The expert"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__lDnXt
+                          )}
+                        >
+                          {"Fedor Vasilyev"}
+                        </h3>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__rqxLj
+                          )}
+                        >
+                          {"Meet the expert \u2197"}
+                        </span>
+                      </PlasmicLink__>
+                      <PlasmicLink__
+                        className={classNames(
+                          "all",
+                          "a",
+                          "a__5CArW",
+                          sty.link__ep3Oh
+                        )}
+                        component={Link}
+                        href={
+                          "https://thinking-people.eu/cross-cultural-communication"
+                        }
+                        legacyBehavior={false}
+                        platform={"nextjs"}
+                      >
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span___55MR3
+                          )}
+                        >
+                          {"The program"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__ell0I
+                          )}
+                        >
+                          {"Cross-cultural communication"}
+                        </h3>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__cz6Z4
+                          )}
+                        >
+                          {"Explore the program \u2197"}
+                        </span>
+                      </PlasmicLink__>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__is8My)}>
+                  <div className={classNames("all", sty.freeBox__mjIma)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__ynnLb)}
+                      title={"Other cases"}
+                    />
+
+                    <AnimatedFilterGrid
+                      data-plasmic-name={"otherCasesMasonry"}
+                      data-plasmic-override={overrides.otherCasesMasonry}
                       className={classNames(
                         "__wab_instance",
-                        sty.otherCaseCard
+                        sty.otherCasesMasonry
                       )}
-                      key={caseIndex}
-                      odd={(() => {
-                        try {
-                          return caseIndex % 2 === 0;
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return [];
-                          }
-                          throw e;
-                        }
-                      })()}
-                    />
-                  );
-                })}
-              </AnimatedFilterGrid>
-              <PlasmicLink__
-                data-plasmic-name={"allCasesButton"}
-                data-plasmic-override={overrides.allCasesButton}
-                className={classNames(
-                  "all",
-                  "a",
-                  "a__5CArW",
-                  "__wab_text",
-                  sty.allCasesButton
-                )}
-                component={Link}
-                href={"/" + ($ctx.params.locale || "en") + "/cases"}
-                legacyBehavior={false}
-                platform={"nextjs"}
-              >
-                {"Explore all cases \u2192"}
-              </PlasmicLink__>
-            </div>
-          </section>
-          <FormSection
-            data-plasmic-name={"formSection"}
-            data-plasmic-override={overrides.formSection}
-            className={classNames("__wab_instance", sty.formSection)}
-            description={"Tell us about your business challenge."}
-            title={"Contacts"}
-          />
-
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+                      columns={3}
+                      duration={0.22}
+                      gap={24}
+                      layout={"masonry"}
+                      mobileColumns={1}
+                      offsetY={8}
+                      tabletColumns={2}
+                    >
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        ($q.cases.data?.body?.data?.otherCases ?? [])
+                          .filter(
+                            item => item.slug && item.slug !== $ctx.params.slug
+                          )
+                          .slice(0, 3)
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const caseItem = __plasmic_item_0;
+                        const caseIndex = __plasmic_idx_0;
+                        return (
+                          <CaseCard
+                            data-plasmic-name={"otherCaseCard"}
+                            data-plasmic-override={overrides.otherCaseCard}
+                            caseData={caseItem}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.otherCaseCard
+                            )}
+                            key={caseIndex}
+                            odd={(() => {
+                              try {
+                                return caseIndex % 2 === 0;
+                              } catch (e) {
+                                if (
+                                  e instanceof TypeError ||
+                                  e?.plasmicType === "PlasmicUndefinedDataError"
+                                ) {
+                                  return [];
+                                }
+                                throw e;
+                              }
+                            })()}
+                          />
+                        );
+                      })}
+                    </AnimatedFilterGrid>
+                    <PlasmicLink__
+                      data-plasmic-name={"allCasesButton"}
+                      data-plasmic-override={overrides.allCasesButton}
+                      className={classNames(
+                        "all",
+                        "a",
+                        "a__5CArW",
+                        "__wab_text",
+                        sty.allCasesButton
+                      )}
+                      component={Link}
+                      href={"/" + ($ctx.params.locale || "en") + "/cases"}
+                      legacyBehavior={false}
+                      platform={"nextjs"}
+                    >
+                      {"Explore all cases \u2192"}
+                    </PlasmicLink__>
+                  </div>
+                </section>
+                <FormSection
+                  data-plasmic-name={"formSection"}
+                  data-plasmic-override={overrides.formSection}
+                  className={classNames("__wab_instance", sty.formSection)}
+                  description={"Tell us about your business challenge."}
+                  title={"Contacts"}
+                />
+              </div>
+            }
           />
         </div>
       </div>
@@ -902,7 +921,7 @@ function PlasmicCases__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "heroSection",
     "h1",
     "optimizedImage",
@@ -912,10 +931,21 @@ const PlasmicDescendants = {
     "otherCasesMasonry",
     "otherCaseCard",
     "allCasesButton",
-    "formSection",
-    "footerSection"
+    "formSection"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "heroSection",
+    "h1",
+    "optimizedImage",
+    "problemAndSolution",
+    "problemSolutionLayout",
+    "basicCard",
+    "otherCasesMasonry",
+    "otherCaseCard",
+    "allCasesButton",
+    "formSection"
+  ],
   heroSection: ["heroSection", "h1", "optimizedImage"],
   h1: ["h1"],
   optimizedImage: ["optimizedImage"],
@@ -929,15 +959,14 @@ const PlasmicDescendants = {
   otherCasesMasonry: ["otherCasesMasonry", "otherCaseCard"],
   otherCaseCard: ["otherCaseCard"],
   allCasesButton: ["allCasesButton"],
-  formSection: ["formSection"],
-  footerSection: ["footerSection"]
+  formSection: ["formSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   heroSection: "section";
   h1: "h1";
   optimizedImage: typeof OptimizedImage;
@@ -948,7 +977,6 @@ type NodeDefaultElementType = {
   otherCaseCard: typeof CaseCard;
   allCasesButton: "a";
   formSection: typeof FormSection;
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1013,7 +1041,7 @@ export const PlasmicCases = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     heroSection: makeNodeComponent("heroSection"),
     h1: makeNodeComponent("h1"),
     optimizedImage: makeNodeComponent("optimizedImage"),
@@ -1024,7 +1052,6 @@ export const PlasmicCases = Object.assign(
     otherCaseCard: makeNodeComponent("otherCaseCard"),
     allCasesButton: makeNodeComponent("allCasesButton"),
     formSection: makeNodeComponent("formSection"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicCases
     internalVariantProps: PlasmicCases__VariantProps,

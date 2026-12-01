@@ -68,10 +68,9 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -162,7 +161,7 @@ export const PlasmicBlogCollection__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicBlogCollection__OverridesType = {
   root?: Flex__<"div">;
-  blogNavbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   main?: Flex__<"main">;
   header?: Flex__<"header">;
   h1?: Flex__<"h1">;
@@ -171,7 +170,6 @@ export type PlasmicBlogCollection__OverridesType = {
   cardCover?: Flex__<typeof OptimizedImage>;
   h2?: Flex__<"h2">;
   nav?: Flex__<"nav">;
-  blogFooter?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultBlogCollectionProps {}
@@ -277,22 +275,22 @@ function PlasmicBlogCollection__RenderFunc(props: {
     $ctx as PageCtx
   );
 
-  const [isN64747358FocusVisible, triggerN64747358FocusVisibleProps] =
+  const [isN97507744FocusVisible, triggerN97507744FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
-  const [isN64747381FocusVisible, triggerN64747381FocusVisibleProps] =
+  const [isN97507767FocusVisible, triggerN97507767FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
-  const [isN64747384FocusVisible, triggerN64747384FocusVisibleProps] =
+  const [isN97507770FocusVisible, triggerN97507770FocusVisibleProps] =
     useTrigger("useFocusVisible", {
       isTextInput: false
     });
   const triggers = {
-    focusVisible_64747358: isN64747358FocusVisible,
-    focusVisible_64747381: isN64747381FocusVisible,
-    focusVisible_64747384: isN64747384FocusVisible
+    focusVisible_97507744: isN97507744FocusVisible,
+    focusVisible_97507767: isN97507767FocusVisible,
+    focusVisible_97507770: isN97507770FocusVisible
   };
 
   const styleTokensClassNames = _useStyleTokens();
@@ -356,453 +354,485 @@ function PlasmicBlogCollection__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"blogNavbar"}
-            data-plasmic-override={overrides.blogNavbar}
-            className={classNames("__wab_instance", sty.blogNavbar)}
-            noAnimation={true}
-          />
-
-          <main
-            data-plasmic-name={"main"}
-            data-plasmic-override={overrides.main}
-            className={classNames("all", sty.main)}
-          >
-            <header
-              data-plasmic-name={"header"}
-              data-plasmic-override={overrides.header}
-              className={classNames("all", sty.header)}
-            >
-              <div className={classNames("all", sty.freeBox__qqLck)}>
-                <h1
-                  data-plasmic-name={"h1"}
-                  data-plasmic-override={overrides.h1}
-                  className={classNames(
-                    "all",
-                    "h1",
-                    "h1__5CArW",
-                    "__wab_text",
-                    sty.h1
-                  )}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__x5WMr)}
+                label={"pageContent"}
+              >
+                <main
+                  data-plasmic-name={"main"}
+                  data-plasmic-override={overrides.main}
+                  className={classNames("all", sty.main)}
                 >
-                  <React.Fragment>
-                    {$ctx.params.locale === "lv" ? "Blogs" : "Blog"}
-                  </React.Fragment>
-                </h1>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__fCekZ
-                  )}
-                >
-                  <React.Fragment>
-                    {$ctx.params.locale === "lv"
-                      ? "Raksti par līderību, domāšanu un komunikāciju."
-                      : "Articles on leadership, thinking and communication."}
-                  </React.Fragment>
-                </p>
-              </div>
-            </header>
-            <section
-              data-plasmic-name={"section"}
-              data-plasmic-override={overrides.section}
-              className={classNames("all", sty.section)}
-              id={"blog-collection-articles"}
-            >
-              <div className={classNames("all", sty.freeBox__o1NpV)}>
-                <AnimatedFilterGrid
-                  data-plasmic-name={"blogArticlesGrid"}
-                  data-plasmic-override={overrides.blogArticlesGrid}
-                  className={classNames("__wab_instance", sty.blogArticlesGrid)}
-                  columns={3}
-                  duration={0.22}
-                  gap={24}
-                  layout={"masonry"}
-                  mobileColumns={1}
-                  offsetY={8}
-                  tabletColumns={2}
-                >
-                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                    (
-                      $q.blogArticles.data?.body?.data?.articles_connection
-                        ?.nodes ?? []
-                    ).filter(item => item?.slug && item?.title)
-                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                    const currentItem = __plasmic_item_0;
-                    const currentIndex = __plasmic_idx_0;
-                    return (
-                      <PlasmicLink__
+                  <header
+                    data-plasmic-name={"header"}
+                    data-plasmic-override={overrides.header}
+                    className={classNames("all", sty.header)}
+                  >
+                    <div className={classNames("all", sty.freeBox__qqLck)}>
+                      <h1
+                        data-plasmic-name={"h1"}
+                        data-plasmic-override={overrides.h1}
                         className={classNames(
                           "all",
-                          "a",
-                          "a__5CArW",
-                          sty.link__ndYyY,
-                          "card-basic  card-link"
+                          "h1",
+                          "h1__5CArW",
+                          "__wab_text",
+                          sty.h1
                         )}
-                        component={Link}
-                        href={
-                          ($ctx.params.locale === "lv"
-                            ? "/lv/blog"
-                            : "/en/blog") +
-                          "/" +
-                          encodeURIComponent(currentItem.slug)
-                        }
-                        key={currentIndex}
-                        legacyBehavior={false}
-                        platform={"nextjs"}
                       >
-                        {Boolean(currentItem.cover?.url) ? (
-                          <div
-                            className={classNames("all", sty.freeBox___8Or9A)}
-                          >
-                            <OptimizedImage
-                              data-plasmic-name={"cardCover"}
-                              data-plasmic-override={overrides.cardCover}
-                              alt={""}
-                              className={classNames(
-                                "__wab_instance",
-                                sty.cardCover
-                              )}
-                              fill={true}
-                              format={"auto"}
-                              height={600}
-                              loading={"lazy"}
-                              objectFit={"cover"}
-                              objectPosition={"center"}
-                              placeholder={"empty"}
-                              quality={75}
-                              sizes={
-                                "(max-width: 511px) 100vw, (max-width: 1023px) 50vw, 380px"
-                              }
-                              src={
-                                (currentItem.cover?.url ?? "").startsWith("/")
-                                  ? "https://staging-strapi-tp.brainfitness.info" +
-                                    currentItem.cover.url
-                                  : (currentItem.cover?.url ?? "")
-                              }
-                              width={800}
-                            />
-                          </div>
-                        ) : null}
-                        <div className={classNames("all", sty.freeBox__tapy8)}>
-                          {Boolean(currentItem.publicationDate) &&
-                          Number.isFinite(
-                            new Date(currentItem.publicationDate).getTime()
-                          ) ? (
-                            <p
+                        <React.Fragment>
+                          {$ctx.params.locale === "lv" ? "Blogs" : "Blog"}
+                        </React.Fragment>
+                      </h1>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__fCekZ
+                        )}
+                      >
+                        <React.Fragment>
+                          {$ctx.params.locale === "lv"
+                            ? "Raksti par līderību, domāšanu un komunikāciju."
+                            : "Articles on leadership, thinking and communication."}
+                        </React.Fragment>
+                      </p>
+                    </div>
+                  </header>
+                  <section
+                    data-plasmic-name={"section"}
+                    data-plasmic-override={overrides.section}
+                    className={classNames("all", sty.section)}
+                    id={"blog-collection-articles"}
+                  >
+                    <div className={classNames("all", sty.freeBox__o1NpV)}>
+                      <AnimatedFilterGrid
+                        data-plasmic-name={"blogArticlesGrid"}
+                        data-plasmic-override={overrides.blogArticlesGrid}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.blogArticlesGrid
+                        )}
+                        columns={3}
+                        duration={0.22}
+                        gap={24}
+                        layout={"masonry"}
+                        mobileColumns={1}
+                        offsetY={8}
+                        tabletColumns={2}
+                      >
+                        {(_par =>
+                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                          (
+                            $q.blogArticles.data?.body?.data
+                              ?.articles_connection?.nodes ?? []
+                          ).filter(item => item?.slug && item?.title)
+                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                          const currentItem = __plasmic_item_0;
+                          const currentIndex = __plasmic_idx_0;
+                          return (
+                            <PlasmicLink__
                               className={classNames(
                                 "all",
-                                "p",
-                                "p__5CArW",
-                                "__wab_text",
-                                sty.p__i1OzP
+                                "a",
+                                "a__5CArW",
+                                sty.link__ndYyY,
+                                "card-basic  card-link"
                               )}
+                              component={Link}
+                              href={
+                                ($ctx.params.locale === "lv"
+                                  ? "/lv/blog"
+                                  : "/en/blog") +
+                                "/" +
+                                encodeURIComponent(currentItem.slug)
+                              }
+                              key={currentIndex}
+                              legacyBehavior={false}
+                              platform={"nextjs"}
                             >
-                              <React.Fragment>
+                              {Boolean(currentItem.cover?.url) ? (
+                                <div
+                                  className={classNames(
+                                    "all",
+                                    sty.freeBox___8Or9A
+                                  )}
+                                >
+                                  <OptimizedImage
+                                    data-plasmic-name={"cardCover"}
+                                    data-plasmic-override={overrides.cardCover}
+                                    alt={""}
+                                    className={classNames(
+                                      "__wab_instance",
+                                      sty.cardCover
+                                    )}
+                                    fill={true}
+                                    format={"auto"}
+                                    height={600}
+                                    loading={"lazy"}
+                                    objectFit={"cover"}
+                                    objectPosition={"center"}
+                                    placeholder={"empty"}
+                                    quality={75}
+                                    sizes={
+                                      "(max-width: 511px) 100vw, (max-width: 1023px) 50vw, 380px"
+                                    }
+                                    src={
+                                      (currentItem.cover?.url ?? "").startsWith(
+                                        "/"
+                                      )
+                                        ? "https://staging-strapi-tp.brainfitness.info" +
+                                          currentItem.cover.url
+                                        : (currentItem.cover?.url ?? "")
+                                    }
+                                    width={800}
+                                  />
+                                </div>
+                              ) : null}
+                              <div
+                                className={classNames(
+                                  "all",
+                                  sty.freeBox__tapy8
+                                )}
+                              >
                                 {Boolean(currentItem.publicationDate) &&
                                 Number.isFinite(
                                   new Date(
                                     currentItem.publicationDate
                                   ).getTime()
-                                )
-                                  ? new Intl.DateTimeFormat(
-                                      $ctx.params.locale === "lv"
-                                        ? "lv-LV"
-                                        : "en-GB",
-                                      {
-                                        day: "numeric",
-                                        month: "long",
-                                        year: "numeric",
-                                        timeZone: "UTC"
-                                      }
-                                    ).format(
-                                      new Date(currentItem.publicationDate)
-                                    )
-                                  : ""}
-                              </React.Fragment>
-                            </p>
-                          ) : null}
-                          <h2
-                            data-plasmic-name={"h2"}
-                            data-plasmic-override={overrides.h2}
+                                ) ? (
+                                  <p
+                                    className={classNames(
+                                      "all",
+                                      "p",
+                                      "p__5CArW",
+                                      "__wab_text",
+                                      sty.p__i1OzP
+                                    )}
+                                  >
+                                    <React.Fragment>
+                                      {Boolean(currentItem.publicationDate) &&
+                                      Number.isFinite(
+                                        new Date(
+                                          currentItem.publicationDate
+                                        ).getTime()
+                                      )
+                                        ? new Intl.DateTimeFormat(
+                                            $ctx.params.locale === "lv"
+                                              ? "lv-LV"
+                                              : "en-GB",
+                                            {
+                                              day: "numeric",
+                                              month: "long",
+                                              year: "numeric",
+                                              timeZone: "UTC"
+                                            }
+                                          ).format(
+                                            new Date(
+                                              currentItem.publicationDate
+                                            )
+                                          )
+                                        : ""}
+                                    </React.Fragment>
+                                  </p>
+                                ) : null}
+                                <h2
+                                  data-plasmic-name={"h2"}
+                                  data-plasmic-override={overrides.h2}
+                                  className={classNames(
+                                    "all",
+                                    "h2",
+                                    "h2__5CArW",
+                                    "__wab_text",
+                                    sty.h2
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {currentItem.title}
+                                  </React.Fragment>
+                                </h2>
+                                {Boolean(currentItem.excerpt) ? (
+                                  <p
+                                    className={classNames(
+                                      "all",
+                                      "p",
+                                      "p__5CArW",
+                                      "__wab_text",
+                                      sty.p___9GzwW
+                                    )}
+                                  >
+                                    <React.Fragment>
+                                      {currentItem.excerpt ?? ""}
+                                    </React.Fragment>
+                                  </p>
+                                ) : null}
+                                <span
+                                  aria-hidden={"true"}
+                                  className={classNames(
+                                    "all",
+                                    "span",
+                                    "span__5CArW",
+                                    "__wab_text",
+                                    sty.span__nOw8W
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {$ctx.params.locale === "lv"
+                                      ? "Lasīt rakstu →"
+                                      : "Read article →"}
+                                  </React.Fragment>
+                                </span>
+                              </div>
+                            </PlasmicLink__>
+                          );
+                        })}
+                      </AnimatedFilterGrid>
+                      {!(
+                        $q.blogArticles.data?.body?.data?.articles_connection
+                          ?.nodes ?? []
+                      ).filter(item => item?.slug && item?.title).length ? (
+                        <div
+                          className={classNames("all", sty.freeBox__huvKw)}
+                          role={"status"}
+                        >
+                          <p
                             className={classNames(
                               "all",
-                              "h2",
-                              "h2__5CArW",
+                              "p",
+                              "p__5CArW",
                               "__wab_text",
-                              sty.h2
+                              sty.p__psBv
                             )}
                           >
-                            <React.Fragment>{currentItem.title}</React.Fragment>
-                          </h2>
-                          {Boolean(currentItem.excerpt) ? (
-                            <p
+                            <React.Fragment>
+                              {$q.blogArticles.isLoading
+                                ? $ctx.params.locale === "lv"
+                                  ? "Raksti tiek ielādēti…"
+                                  : "Loading articles…"
+                                : Boolean($q.blogArticles.error) ||
+                                    !$q.blogArticles.data?.body?.data
+                                      ?.articles_connection
+                                  ? $ctx.params.locale === "lv"
+                                    ? "Rakstus neizdevās ielādēt. Lūdzu, atsvaidziniet lapu."
+                                    : "Could not load the articles. Please refresh the page."
+                                  : $ctx.params.locale === "lv"
+                                    ? "Šajā lapā vēl nav rakstu."
+                                    : "No articles on this page yet."}
+                            </React.Fragment>
+                          </p>
+                          {(/^[1-9][0-9]{0,5}$/.test(
+                            String(
+                              (Array.isArray($ctx.query?.page)
+                                ? $ctx.query.page[0]
+                                : $ctx.query?.page) ?? ""
+                            )
+                          )
+                            ? Number(
+                                Array.isArray($ctx.query?.page)
+                                  ? $ctx.query.page[0]
+                                  : $ctx.query?.page
+                              )
+                            : 1) > 1 && !$q.blogArticles.isLoading ? (
+                            <PlasmicLink__
                               className={classNames(
                                 "all",
-                                "p",
-                                "p__5CArW",
-                                "__wab_text",
-                                sty.p___9GzwW
+                                "a",
+                                "a__5CArW",
+                                sty.link__lnjrR,
+                                {
+                                  [sty.link___focusVisible__lnjrR4EoIf]:
+                                    triggers.focusVisible_97507744
+                                }
                               )}
+                              component={Link}
+                              href={
+                                $ctx.params.locale === "lv"
+                                  ? "/lv/blog"
+                                  : "/en/blog"
+                              }
+                              legacyBehavior={false}
+                              platform={"nextjs"}
+                              data-plasmic-trigger-props={[
+                                triggerN97507744FocusVisibleProps
+                              ]}
                             >
-                              <React.Fragment>
-                                {currentItem.excerpt ?? ""}
-                              </React.Fragment>
-                            </p>
+                              <span
+                                className={classNames(
+                                  "all",
+                                  "span",
+                                  "span__5CArW",
+                                  "__wab_text",
+                                  sty.span__ngfVt
+                                )}
+                              >
+                                <React.Fragment>
+                                  {$ctx.params.locale === "lv"
+                                    ? "← Atpakaļ pie rakstiem"
+                                    : "← Back to articles"}
+                                </React.Fragment>
+                              </span>
+                            </PlasmicLink__>
                           ) : null}
-                          <span
-                            aria-hidden={"true"}
-                            className={classNames(
-                              "all",
-                              "span",
-                              "span__5CArW",
-                              "__wab_text",
-                              sty.span__nOw8W
-                            )}
-                          >
-                            <React.Fragment>
-                              {$ctx.params.locale === "lv"
-                                ? "Lasīt rakstu →"
-                                : "Read article →"}
-                            </React.Fragment>
-                          </span>
                         </div>
-                      </PlasmicLink__>
-                    );
-                  })}
-                </AnimatedFilterGrid>
-                {!(
-                  $q.blogArticles.data?.body?.data?.articles_connection
-                    ?.nodes ?? []
-                ).filter(item => item?.slug && item?.title).length ? (
-                  <div
-                    className={classNames("all", sty.freeBox__huvKw)}
-                    role={"status"}
-                  >
-                    <p
-                      className={classNames(
-                        "all",
-                        "p",
-                        "p__5CArW",
-                        "__wab_text",
-                        sty.p__psBv
-                      )}
-                    >
-                      <React.Fragment>
-                        {$q.blogArticles.isLoading
-                          ? $ctx.params.locale === "lv"
-                            ? "Raksti tiek ielādēti…"
-                            : "Loading articles…"
-                          : Boolean($q.blogArticles.error) ||
-                              !$q.blogArticles.data?.body?.data
-                                ?.articles_connection
-                            ? $ctx.params.locale === "lv"
-                              ? "Rakstus neizdevās ielādēt. Lūdzu, atsvaidziniet lapu."
-                              : "Could not load the articles. Please refresh the page."
-                            : $ctx.params.locale === "lv"
-                              ? "Šajā lapā vēl nav rakstu."
-                              : "No articles on this page yet."}
-                      </React.Fragment>
-                    </p>
-                    {(/^[1-9][0-9]{0,5}$/.test(
-                      String(
-                        (Array.isArray($ctx.query?.page)
-                          ? $ctx.query.page[0]
-                          : $ctx.query?.page) ?? ""
-                      )
-                    )
-                      ? Number(
-                          Array.isArray($ctx.query?.page)
-                            ? $ctx.query.page[0]
-                            : $ctx.query?.page
-                        )
-                      : 1) > 1 && !$q.blogArticles.isLoading ? (
-                      <PlasmicLink__
-                        className={classNames(
-                          "all",
-                          "a",
-                          "a__5CArW",
-                          sty.link__lnjrR,
-                          {
-                            [sty.link___focusVisible__lnjrR4EoIf]:
-                              triggers.focusVisible_64747358
-                          }
-                        )}
-                        component={Link}
-                        href={
-                          $ctx.params.locale === "lv" ? "/lv/blog" : "/en/blog"
-                        }
-                        legacyBehavior={false}
-                        platform={"nextjs"}
-                        data-plasmic-trigger-props={[
-                          triggerN64747358FocusVisibleProps
-                        ]}
-                      >
-                        <span
-                          className={classNames(
-                            "all",
-                            "span",
-                            "span__5CArW",
-                            "__wab_text",
-                            sty.span__ngfVt
-                          )}
-                        >
-                          <React.Fragment>
-                            {$ctx.params.locale === "lv"
-                              ? "← Atpakaļ pie rakstiem"
-                              : "← Back to articles"}
-                          </React.Fragment>
-                        </span>
-                      </PlasmicLink__>
-                    ) : null}
-                  </div>
-                ) : null}
-                {($q.blogArticles.data?.body?.data?.articles_connection
-                  ?.pageInfo?.pageCount ?? 1) > 1 &&
-                Boolean(
-                  (
-                    $q.blogArticles.data?.body?.data?.articles_connection
-                      ?.nodes ?? []
-                  ).filter(item => item?.slug && item?.title).length
-                ) ? (
-                  <nav
-                    data-plasmic-name={"nav"}
-                    data-plasmic-override={overrides.nav}
-                    aria-label={
-                      $ctx.params.locale === "lv" ? "Bloga lapas" : "Blog pages"
-                    }
-                    className={classNames("all", sty.nav)}
-                  >
-                    <div className={classNames("all", sty.freeBox__sq2MW)}>
+                      ) : null}
                       {($q.blogArticles.data?.body?.data?.articles_connection
-                        ?.pageInfo?.page ?? 1) > 1 ? (
-                        <PlasmicLink__
-                          className={classNames(
-                            "all",
-                            "a",
-                            "a__5CArW",
-                            sty.link__zqkul,
-                            {
-                              [sty.link___focusVisible__zqkulmLx0G]:
-                                triggers.focusVisible_64747381
-                            }
-                          )}
-                          component={Link}
-                          href={
-                            ($ctx.params.locale === "lv"
-                              ? "/lv/blog"
-                              : "/en/blog") +
-                            (($q.blogArticles.data?.body?.data
-                              ?.articles_connection?.pageInfo?.page ?? 1) > 2
-                              ? "?page=" +
-                                (($q.blogArticles.data?.body?.data
-                                  ?.articles_connection?.pageInfo?.page ?? 1) -
-                                  1)
-                              : "")
+                        ?.pageInfo?.pageCount ?? 1) > 1 &&
+                      Boolean(
+                        (
+                          $q.blogArticles.data?.body?.data?.articles_connection
+                            ?.nodes ?? []
+                        ).filter(item => item?.slug && item?.title).length
+                      ) ? (
+                        <nav
+                          data-plasmic-name={"nav"}
+                          data-plasmic-override={overrides.nav}
+                          aria-label={
+                            $ctx.params.locale === "lv"
+                              ? "Bloga lapas"
+                              : "Blog pages"
                           }
-                          legacyBehavior={false}
-                          platform={"nextjs"}
-                          data-plasmic-trigger-props={[
-                            triggerN64747381FocusVisibleProps
-                          ]}
+                          className={classNames("all", sty.nav)}
                         >
-                          <span
+                          <div
+                            className={classNames("all", sty.freeBox__sq2MW)}
+                          >
+                            {($q.blogArticles.data?.body?.data
+                              ?.articles_connection?.pageInfo?.page ?? 1) >
+                            1 ? (
+                              <PlasmicLink__
+                                className={classNames(
+                                  "all",
+                                  "a",
+                                  "a__5CArW",
+                                  sty.link__zqkul,
+                                  {
+                                    [sty.link___focusVisible__zqkulmLx0G]:
+                                      triggers.focusVisible_97507767
+                                  }
+                                )}
+                                component={Link}
+                                href={
+                                  ($ctx.params.locale === "lv"
+                                    ? "/lv/blog"
+                                    : "/en/blog") +
+                                  (($q.blogArticles.data?.body?.data
+                                    ?.articles_connection?.pageInfo?.page ??
+                                    1) > 2
+                                    ? "?page=" +
+                                      (($q.blogArticles.data?.body?.data
+                                        ?.articles_connection?.pageInfo?.page ??
+                                        1) -
+                                        1)
+                                    : "")
+                                }
+                                legacyBehavior={false}
+                                platform={"nextjs"}
+                                data-plasmic-trigger-props={[
+                                  triggerN97507767FocusVisibleProps
+                                ]}
+                              >
+                                <span
+                                  className={classNames(
+                                    "all",
+                                    "span",
+                                    "span__5CArW",
+                                    "__wab_text",
+                                    sty.span__sq4B
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {$ctx.params.locale === "lv"
+                                      ? "← Iepriekšējā"
+                                      : "← Previous"}
+                                  </React.Fragment>
+                                </span>
+                              </PlasmicLink__>
+                            ) : null}
+                          </div>
+                          <p
                             className={classNames(
                               "all",
-                              "span",
-                              "span__5CArW",
+                              "p",
+                              "p__5CArW",
                               "__wab_text",
-                              sty.span__sq4B
+                              sty.p__ctfuo
                             )}
                           >
                             <React.Fragment>
-                              {$ctx.params.locale === "lv"
-                                ? "← Iepriekšējā"
-                                : "← Previous"}
+                              {($q.blogArticles.data?.body?.data
+                                ?.articles_connection?.pageInfo?.page ?? 1) +
+                                " / " +
+                                ($q.blogArticles.data?.body?.data
+                                  ?.articles_connection?.pageInfo?.pageCount ??
+                                  1)}
                             </React.Fragment>
-                          </span>
-                        </PlasmicLink__>
+                          </p>
+                          <div className={classNames("all", sty.freeBox__lLo9)}>
+                            {($q.blogArticles.data?.body?.data
+                              ?.articles_connection?.pageInfo?.page ?? 1) <
+                            ($q.blogArticles.data?.body?.data
+                              ?.articles_connection?.pageInfo?.pageCount ??
+                              1) ? (
+                              <PlasmicLink__
+                                className={classNames(
+                                  "all",
+                                  "a",
+                                  "a__5CArW",
+                                  sty.link__yxSf,
+                                  {
+                                    [sty.link___focusVisible__yxSFp0EXh]:
+                                      triggers.focusVisible_97507770
+                                  }
+                                )}
+                                component={Link}
+                                href={
+                                  ($ctx.params.locale === "lv"
+                                    ? "/lv/blog"
+                                    : "/en/blog") +
+                                  "?page=" +
+                                  (($q.blogArticles.data?.body?.data
+                                    ?.articles_connection?.pageInfo?.page ??
+                                    1) +
+                                    1)
+                                }
+                                legacyBehavior={false}
+                                platform={"nextjs"}
+                                data-plasmic-trigger-props={[
+                                  triggerN97507770FocusVisibleProps
+                                ]}
+                              >
+                                <span
+                                  className={classNames(
+                                    "all",
+                                    "span",
+                                    "span__5CArW",
+                                    "__wab_text",
+                                    sty.span__ir2PC
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {$ctx.params.locale === "lv"
+                                      ? "Nākamā →"
+                                      : "Next →"}
+                                  </React.Fragment>
+                                </span>
+                              </PlasmicLink__>
+                            ) : null}
+                          </div>
+                        </nav>
                       ) : null}
                     </div>
-                    <p
-                      className={classNames(
-                        "all",
-                        "p",
-                        "p__5CArW",
-                        "__wab_text",
-                        sty.p__ctfuo
-                      )}
-                    >
-                      <React.Fragment>
-                        {($q.blogArticles.data?.body?.data?.articles_connection
-                          ?.pageInfo?.page ?? 1) +
-                          " / " +
-                          ($q.blogArticles.data?.body?.data?.articles_connection
-                            ?.pageInfo?.pageCount ?? 1)}
-                      </React.Fragment>
-                    </p>
-                    <div className={classNames("all", sty.freeBox__lLo9)}>
-                      {($q.blogArticles.data?.body?.data?.articles_connection
-                        ?.pageInfo?.page ?? 1) <
-                      ($q.blogArticles.data?.body?.data?.articles_connection
-                        ?.pageInfo?.pageCount ?? 1) ? (
-                        <PlasmicLink__
-                          className={classNames(
-                            "all",
-                            "a",
-                            "a__5CArW",
-                            sty.link__yxSf,
-                            {
-                              [sty.link___focusVisible__yxSFp0EXh]:
-                                triggers.focusVisible_64747384
-                            }
-                          )}
-                          component={Link}
-                          href={
-                            ($ctx.params.locale === "lv"
-                              ? "/lv/blog"
-                              : "/en/blog") +
-                            "?page=" +
-                            (($q.blogArticles.data?.body?.data
-                              ?.articles_connection?.pageInfo?.page ?? 1) +
-                              1)
-                          }
-                          legacyBehavior={false}
-                          platform={"nextjs"}
-                          data-plasmic-trigger-props={[
-                            triggerN64747384FocusVisibleProps
-                          ]}
-                        >
-                          <span
-                            className={classNames(
-                              "all",
-                              "span",
-                              "span__5CArW",
-                              "__wab_text",
-                              sty.span__ir2PC
-                            )}
-                          >
-                            <React.Fragment>
-                              {$ctx.params.locale === "lv"
-                                ? "Nākamā →"
-                                : "Next →"}
-                            </React.Fragment>
-                          </span>
-                        </PlasmicLink__>
-                      ) : null}
-                    </div>
-                  </nav>
-                ) : null}
+                  </section>
+                </main>
               </div>
-            </section>
-          </main>
-          <FooterSection
-            data-plasmic-name={"blogFooter"}
-            data-plasmic-override={overrides.blogFooter}
-            className={classNames("__wab_instance", sty.blogFooter)}
+            }
           />
         </div>
       </div>
@@ -813,7 +843,7 @@ function PlasmicBlogCollection__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "blogNavbar",
+    "pageLayout",
     "main",
     "header",
     "h1",
@@ -821,10 +851,19 @@ const PlasmicDescendants = {
     "blogArticlesGrid",
     "cardCover",
     "h2",
-    "nav",
-    "blogFooter"
+    "nav"
   ],
-  blogNavbar: ["blogNavbar"],
+  pageLayout: [
+    "pageLayout",
+    "main",
+    "header",
+    "h1",
+    "section",
+    "blogArticlesGrid",
+    "cardCover",
+    "h2",
+    "nav"
+  ],
   main: [
     "main",
     "header",
@@ -841,15 +880,14 @@ const PlasmicDescendants = {
   blogArticlesGrid: ["blogArticlesGrid", "cardCover", "h2"],
   cardCover: ["cardCover"],
   h2: ["h2"],
-  nav: ["nav"],
-  blogFooter: ["blogFooter"]
+  nav: ["nav"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  blogNavbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   main: "main";
   header: "header";
   h1: "h1";
@@ -858,7 +896,6 @@ type NodeDefaultElementType = {
   cardCover: typeof OptimizedImage;
   h2: "h2";
   nav: "nav";
-  blogFooter: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -923,7 +960,7 @@ export const PlasmicBlogCollection = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    blogNavbar: makeNodeComponent("blogNavbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     main: makeNodeComponent("main"),
     header: makeNodeComponent("header"),
     h1: makeNodeComponent("h1"),
@@ -932,7 +969,6 @@ export const PlasmicBlogCollection = Object.assign(
     cardCover: makeNodeComponent("cardCover"),
     h2: makeNodeComponent("h2"),
     nav: makeNodeComponent("nav"),
-    blogFooter: makeNodeComponent("blogFooter"),
 
     // Metadata about props expected for PlasmicBlogCollection
     internalVariantProps: PlasmicBlogCollection__VariantProps,

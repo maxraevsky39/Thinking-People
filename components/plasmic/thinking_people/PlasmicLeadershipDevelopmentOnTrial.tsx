@@ -59,14 +59,13 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
 import ExpertCard from "../../ExpertCard"; // plasmic-import: 2XBnoyv77lv3/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -157,7 +156,7 @@ export const PlasmicLeadershipDevelopmentOnTrial__ArgProps =
 
 export type PlasmicLeadershipDevelopmentOnTrial__OverridesType = {
   page?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   h1?: Flex__<"h1">;
   img?: Flex__<typeof PlasmicImg__>;
   eventSpeakers?: Flex__<"section">;
@@ -165,7 +164,6 @@ export type PlasmicLeadershipDevelopmentOnTrial__OverridesType = {
   fedorSpeakerCard?: Flex__<typeof ExpertCard>;
   romanSpeakerCard?: Flex__<typeof ExpertCard>;
   formSection?: Flex__<typeof FormSection>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultLeadershipDevelopmentOnTrialProps {}
@@ -277,399 +275,361 @@ function PlasmicLeadershipDevelopmentOnTrial__RenderFunc(props: {
             sty.page
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__i7Mxn)}
+                label={"pageContent"}
+              >
+                <section className={classNames("all", sty.section___7VRiP)}>
+                  <div className={classNames("all", sty.freeBox__uGs5O)}>
+                    <div className={classNames("all", sty.freeBox__zybs8)}>
+                      <h1
+                        data-plasmic-name={"h1"}
+                        data-plasmic-override={overrides.h1}
+                        className={classNames(
+                          "all",
+                          "h1",
+                          "h1__5CArW",
+                          "__wab_text",
+                          sty.h1
+                        )}
+                      >
+                        <React.Fragment>
+                          <span
+                            className={
+                              "plasmic_default__all plasmic_default__span plasmic_default__span__5CArW"
+                            }
+                            style={{ color: "var(--token-ojJ1CdgTqXk8)" }}
+                          >
+                            {"Leadership Development"}
+                          </span>
+                          <React.Fragment>{" on\u00a0Trial"}</React.Fragment>
+                        </React.Fragment>
+                      </h1>
+                      <div className={classNames("all", sty.freeBox__tAtMx)}>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__fR2BM
+                          )}
+                        >
+                          {"Are we actually developing better leaders?"}
+                        </h3>
+                        <div className={classNames("all", sty.freeBox__dpeFr)}>
+                          <p
+                            className={classNames(
+                              "all",
+                              "p",
+                              "p__5CArW",
+                              "__wab_text",
+                              sty.p__cmIBk
+                            )}
+                          >
+                            {
+                              "Companies invest heavily in leadership development. But how much of it actually changes the way people lead?"
+                            }
+                          </p>
+                          <p
+                            className={classNames(
+                              "all",
+                              "p",
+                              "p__5CArW",
+                              "__wab_text",
+                              sty.p__e4Xg
+                            )}
+                          >
+                            {
+                              "Join two experts with different perspectives for a provocative debate on what works, what doesn't, and what leadership development should look like today."
+                            }
+                          </p>
+                        </div>
+                      </div>
+                      <PlasmicLink__
+                        className={classNames(
+                          "all",
+                          "a",
+                          "a__5CArW",
+                          sty.link__j2Jb
+                        )}
+                        component={Link}
+                        href={"#registration"}
+                        legacyBehavior={false}
+                        platform={"nextjs"}
+                      >
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__fZmc2
+                          )}
+                        >
+                          {"REGISTER FOR THE WEBINAR \u2192"}
+                        </span>
+                      </PlasmicLink__>
+                    </div>
+                    <div className={classNames("all", sty.freeBox__fBp4R)}>
+                      <PlasmicImg__
+                        data-plasmic-name={"img"}
+                        data-plasmic-override={overrides.img}
+                        alt={
+                          "Two speakers in a warm studio, seated at microphones"
+                        }
+                        className={classNames(sty.img)}
+                        displayHeight={"auto"}
+                        displayMaxHeight={"none"}
+                        displayMaxWidth={"100%"}
+                        displayMinHeight={"0"}
+                        displayMinWidth={"0"}
+                        displayWidth={"100%"}
+                        loading={"lazy"}
+                        src={{
+                          src: "/plasmic/thinking_people/images/image.jpg",
+                          fullWidth: 1448,
+                          fullHeight: 1086,
+                          aspectRatio: undefined
+                        }}
+                        style={{ aspectRatio: "4/3" }}
+                      />
 
-          <section className={classNames("all", sty.section___7VRiP)}>
-            <div className={classNames("all", sty.freeBox__uGs5O)}>
-              <div className={classNames("all", sty.freeBox__zybs8)}>
-                <h1
-                  data-plasmic-name={"h1"}
-                  data-plasmic-override={overrides.h1}
-                  className={classNames(
-                    "all",
-                    "h1",
-                    "h1__5CArW",
-                    "__wab_text",
-                    sty.h1
-                  )}
-                >
-                  <React.Fragment>
+                      <div className={classNames("all", sty.freeBox__qwNcS)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__t3FGp
+                          )}
+                        >
+                          {"TWO PERSPECTIVES. ONE LIVE DEBATE."}
+                        </span>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__giOaV
+                          )}
+                        >
+                          {"26 November \u00b7 15:00 Riga time"}
+                        </span>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__hthkX
+                          )}
+                        >
+                          {"2026 \u00b7 LIVE ON ZOOM"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__mj2W)}>
+                  <span
+                    className={classNames(
+                      "all",
+                      "span",
+                      "span__5CArW",
+                      "__wab_text",
+                      sty.span__nfpk
+                    )}
+                  >
+                    {" WHY ATTEND"}
+                  </span>
+                  <h2
+                    className={classNames(
+                      "all",
+                      "h2",
+                      "h2__5CArW",
+                      "__wab_text",
+                      sty.h2__buF3M
+                    )}
+                  >
+                    {"Is it time to rethink leadership development?"}
+                  </h2>
+                  <p
+                    className={classNames(
+                      "all",
+                      "p",
+                      "p__5CArW",
+                      "__wab_text",
+                      sty.p__dPidR
+                    )}
+                  >
+                    {
+                      "Leadership programs promise transformation. But good intentions, positive feedback, and completed training don't always translate into better leadership."
+                    }
+                  </p>
+                  <p
+                    className={classNames(
+                      "all",
+                      "p",
+                      "p__5CArW",
+                      "__wab_text",
+                      sty.p___7CfP1
+                    )}
+                  >
+                    {
+                      "Let's challenge the assumptions and explore what really makes a difference."
+                    }
+                  </p>
+                  <div className={classNames("all", sty.freeBox__udaV)}>
+                    <article className={classNames("all", sty.article__qKhYy)}>
+                      <h3
+                        className={classNames(
+                          "all",
+                          "h3",
+                          "h3__5CArW",
+                          "__wab_text",
+                          sty.h3__hxyhu
+                        )}
+                      >
+                        {"Challenge your assumptions"}
+                      </h3>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__kFveh
+                        )}
+                      >
+                        {
+                          "Take a critical look at traditional leadership development approaches and question what actually works."
+                        }
+                      </p>
+                    </article>
+                    <article className={classNames("all", sty.article__rgq5I)}>
+                      <h3
+                        className={classNames(
+                          "all",
+                          "h3",
+                          "h3__5CArW",
+                          "__wab_text",
+                          sty.h3__zf1Pa
+                        )}
+                      >
+                        {"Get practical insights"}
+                      </h3>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p___4591H
+                        )}
+                      >
+                        {
+                          "Discover ideas you can apply to your own leadership development initiatives."
+                        }
+                      </p>
+                    </article>
+                    <article className={classNames("all", sty.article__x9Dzq)}>
+                      <h3
+                        className={classNames(
+                          "all",
+                          "h3",
+                          "h3__5CArW",
+                          "__wab_text",
+                          sty.h3__ecCq
+                        )}
+                      >
+                        {"See AI in action"}
+                      </h3>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__xKadD
+                        )}
+                      >
+                        {
+                          "Watch a live demonstration of AI-powered leadership practice and explore its potential."
+                        }
+                      </p>
+                    </article>
+                    <article className={classNames("all", sty.article___76QtH)}>
+                      <h3
+                        className={classNames(
+                          "all",
+                          "h3",
+                          "h3__5CArW",
+                          "__wab_text",
+                          sty.h3__m9FP3
+                        )}
+                      >
+                        {"Hear both sides"}
+                      </h3>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__mKgKb
+                        )}
+                      >
+                        {
+                          "Experience a debate that brings together research-based insights and real-world leadership experience."
+                        }
+                      </p>
+                    </article>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__hIeCk)}>
+                  <div className={classNames("all", sty.freeBox__iWAlh)}>
                     <span
-                      className={
-                        "plasmic_default__all plasmic_default__span plasmic_default__span__5CArW"
-                      }
-                      style={{ color: "var(--token-ojJ1CdgTqXk8)" }}
+                      className={classNames(
+                        "all",
+                        "span",
+                        "span__5CArW",
+                        "__wab_text",
+                        sty.span__yqinM
+                      )}
                     >
-                      {"Leadership Development"}
+                      {"WHAT TO EXPECT"}
                     </span>
-                    <React.Fragment>{" on\u00a0Trial"}</React.Fragment>
-                  </React.Fragment>
-                </h1>
-                <div className={classNames("all", sty.freeBox__tAtMx)}>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__fR2BM
-                    )}
-                  >
-                    {"Are we actually developing better leaders?"}
-                  </h3>
-                  <div className={classNames("all", sty.freeBox__dpeFr)}>
-                    <p
+                    <h2
                       className={classNames(
                         "all",
-                        "p",
-                        "p__5CArW",
+                        "h2",
+                        "h2__5CArW",
                         "__wab_text",
-                        sty.p__cmIBk
+                        sty.h2__ogZjO
                       )}
                     >
                       {
-                        "Companies invest heavily in leadership development. But how much of it actually changes the way people lead?"
+                        "Two experts. Two perspectives. \nOne important question."
                       }
-                    </p>
-                    <p
-                      className={classNames(
-                        "all",
-                        "p",
-                        "p__5CArW",
-                        "__wab_text",
-                        sty.p__e4Xg
-                      )}
-                    >
-                      {
-                        "Join two experts with different perspectives for a provocative debate on what works, what doesn't, and what leadership development should look like today."
-                      }
-                    </p>
-                  </div>
-                </div>
-                <PlasmicLink__
-                  className={classNames("all", "a", "a__5CArW", sty.link__j2Jb)}
-                  component={Link}
-                  href={"#registration"}
-                  legacyBehavior={false}
-                  platform={"nextjs"}
-                >
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__fZmc2
-                    )}
-                  >
-                    {"REGISTER FOR THE WEBINAR \u2192"}
-                  </span>
-                </PlasmicLink__>
-              </div>
-              <div className={classNames("all", sty.freeBox__fBp4R)}>
-                <PlasmicImg__
-                  data-plasmic-name={"img"}
-                  data-plasmic-override={overrides.img}
-                  alt={"Two speakers in a warm studio, seated at microphones"}
-                  className={classNames(sty.img)}
-                  displayHeight={"auto"}
-                  displayMaxHeight={"none"}
-                  displayMaxWidth={"100%"}
-                  displayMinHeight={"0"}
-                  displayMinWidth={"0"}
-                  displayWidth={"100%"}
-                  loading={"lazy"}
-                  src={{
-                    src: "/plasmic/thinking_people/images/image.jpg",
-                    fullWidth: 1448,
-                    fullHeight: 1086,
-                    aspectRatio: undefined
-                  }}
-                  style={{ aspectRatio: "4/3" }}
-                />
-
-                <div className={classNames("all", sty.freeBox__qwNcS)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__t3FGp
-                    )}
-                  >
-                    {"TWO PERSPECTIVES. ONE LIVE DEBATE."}
-                  </span>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__giOaV
-                    )}
-                  >
-                    {"26 November \u00b7 15:00 Riga time"}
-                  </span>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__hthkX
-                    )}
-                  >
-                    {"2026 \u00b7 LIVE ON ZOOM"}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__mj2W)}>
-            <span
-              className={classNames(
-                "all",
-                "span",
-                "span__5CArW",
-                "__wab_text",
-                sty.span__nfpk
-              )}
-            >
-              {" WHY ATTEND"}
-            </span>
-            <h2
-              className={classNames(
-                "all",
-                "h2",
-                "h2__5CArW",
-                "__wab_text",
-                sty.h2__buF3M
-              )}
-            >
-              {"Is it time to rethink leadership development?"}
-            </h2>
-            <p
-              className={classNames(
-                "all",
-                "p",
-                "p__5CArW",
-                "__wab_text",
-                sty.p__dPidR
-              )}
-            >
-              {
-                "Leadership programs promise transformation. But good intentions, positive feedback, and completed training don't always translate into better leadership."
-              }
-            </p>
-            <p
-              className={classNames(
-                "all",
-                "p",
-                "p__5CArW",
-                "__wab_text",
-                sty.p___7CfP1
-              )}
-            >
-              {
-                "Let's challenge the assumptions and explore what really makes a difference."
-              }
-            </p>
-            <div className={classNames("all", sty.freeBox__udaV)}>
-              <article className={classNames("all", sty.article__qKhYy)}>
-                <h3
-                  className={classNames(
-                    "all",
-                    "h3",
-                    "h3__5CArW",
-                    "__wab_text",
-                    sty.h3__hxyhu
-                  )}
-                >
-                  {"Challenge your assumptions"}
-                </h3>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__kFveh
-                  )}
-                >
-                  {
-                    "Take a critical look at traditional leadership development approaches and question what actually works."
-                  }
-                </p>
-              </article>
-              <article className={classNames("all", sty.article__rgq5I)}>
-                <h3
-                  className={classNames(
-                    "all",
-                    "h3",
-                    "h3__5CArW",
-                    "__wab_text",
-                    sty.h3__zf1Pa
-                  )}
-                >
-                  {"Get practical insights"}
-                </h3>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p___4591H
-                  )}
-                >
-                  {
-                    "Discover ideas you can apply to your own leadership development initiatives."
-                  }
-                </p>
-              </article>
-              <article className={classNames("all", sty.article__x9Dzq)}>
-                <h3
-                  className={classNames(
-                    "all",
-                    "h3",
-                    "h3__5CArW",
-                    "__wab_text",
-                    sty.h3__ecCq
-                  )}
-                >
-                  {"See AI in action"}
-                </h3>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__xKadD
-                  )}
-                >
-                  {
-                    "Watch a live demonstration of AI-powered leadership practice and explore its potential."
-                  }
-                </p>
-              </article>
-              <article className={classNames("all", sty.article___76QtH)}>
-                <h3
-                  className={classNames(
-                    "all",
-                    "h3",
-                    "h3__5CArW",
-                    "__wab_text",
-                    sty.h3__m9FP3
-                  )}
-                >
-                  {"Hear both sides"}
-                </h3>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__mKgKb
-                  )}
-                >
-                  {
-                    "Experience a debate that brings together research-based insights and real-world leadership experience."
-                  }
-                </p>
-              </article>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__hIeCk)}>
-            <div className={classNames("all", sty.freeBox__iWAlh)}>
-              <span
-                className={classNames(
-                  "all",
-                  "span",
-                  "span__5CArW",
-                  "__wab_text",
-                  sty.span__yqinM
-                )}
-              >
-                {"WHAT TO EXPECT"}
-              </span>
-              <h2
-                className={classNames(
-                  "all",
-                  "h2",
-                  "h2__5CArW",
-                  "__wab_text",
-                  sty.h2__ogZjO
-                )}
-              >
-                {"Two experts. Two perspectives. \nOne important question."}
-              </h2>
-              <h3
-                className={classNames(
-                  "all",
-                  "h3",
-                  "h3__5CArW",
-                  "__wab_text",
-                  sty.h3__jpOtl
-                )}
-              >
-                {"How do we develop leaders who actually lead better?"}
-              </h3>
-              <p
-                className={classNames(
-                  "all",
-                  "p",
-                  "p__5CArW",
-                  "__wab_text",
-                  sty.p___6AOxr
-                )}
-              >
-                {
-                  "Not another presentation filled with slides and familiar theories. An open debate where different perspectives meet, assumptions are challenged, and practical answers matter."
-                }
-              </p>
-              <div className={classNames("all", sty.freeBox__fAk9X)}>
-                <div className={classNames("all", sty.freeBox__iLr)}>
-                  <div className={classNames("all", sty.freeBox___1WhBh)}>
-                    <OptimizedImage
-                      alt={""}
-                      className={classNames(
-                        "__wab_instance",
-                        sty.optimizedImage___6Pnsm
-                      )}
-                      fill={true}
-                      format={"auto"}
-                      height={484}
-                      loading={"lazy"}
-                      objectFit={"contain"}
-                      objectPosition={"center"}
-                      placeholder={"blur"}
-                      quality={75}
-                      sizes={"(max-width: 768px) 100vw, 50vw"}
-                      src={
-                        "https://staging-strapi-tp.brainfitness.info/uploads/icon_4_fa2fb3fe13.png"
-                      }
-                      width={484}
-                    />
-                  </div>
-                  <div className={classNames("all", sty.freeBox__byJsb)}>
+                    </h2>
                     <h3
                       className={classNames(
                         "all",
                         "h3",
                         "h3__5CArW",
                         "__wab_text",
-                        sty.h3__gB2L
+                        sty.h3__jpOtl
                       )}
                     >
-                      {"60 minutes of live debate"}
+                      {"How do we develop leaders who actually lead better?"}
                     </h3>
                     <p
                       className={classNames(
@@ -677,216 +637,279 @@ function PlasmicLeadershipDevelopmentOnTrial__RenderFunc(props: {
                         "p",
                         "p__5CArW",
                         "__wab_text",
-                        sty.p__dnYtr
+                        sty.p___6AOxr
                       )}
                     >
                       {
-                        "Two experts explore the effectiveness of leadership development, challenge conventional approaches, and share practical insights."
+                        "Not another presentation filled with slides and familiar theories. An open debate where different perspectives meet, assumptions are challenged, and practical answers matter."
                       }
                     </p>
+                    <div className={classNames("all", sty.freeBox__fAk9X)}>
+                      <div className={classNames("all", sty.freeBox__iLr)}>
+                        <div className={classNames("all", sty.freeBox___1WhBh)}>
+                          <OptimizedImage
+                            alt={""}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.optimizedImage___6Pnsm
+                            )}
+                            fill={true}
+                            format={"auto"}
+                            height={484}
+                            loading={"lazy"}
+                            objectFit={"contain"}
+                            objectPosition={"center"}
+                            placeholder={"blur"}
+                            quality={75}
+                            sizes={"(max-width: 768px) 100vw, 50vw"}
+                            src={
+                              "https://staging-strapi-tp.brainfitness.info/uploads/icon_4_fa2fb3fe13.png"
+                            }
+                            width={484}
+                          />
+                        </div>
+                        <div className={classNames("all", sty.freeBox__byJsb)}>
+                          <h3
+                            className={classNames(
+                              "all",
+                              "h3",
+                              "h3__5CArW",
+                              "__wab_text",
+                              sty.h3__gB2L
+                            )}
+                          >
+                            {"60 minutes of live debate"}
+                          </h3>
+                          <p
+                            className={classNames(
+                              "all",
+                              "p",
+                              "p__5CArW",
+                              "__wab_text",
+                              sty.p__dnYtr
+                            )}
+                          >
+                            {
+                              "Two experts explore the effectiveness of leadership development, challenge conventional approaches, and share practical insights."
+                            }
+                          </p>
+                        </div>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__t0Fpu)}>
+                        <div className={classNames("all", sty.freeBox__h6R8C)}>
+                          <OptimizedImage
+                            alt={""}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.optimizedImage__sgz5X
+                            )}
+                            fill={true}
+                            format={"auto"}
+                            height={484}
+                            loading={"lazy"}
+                            objectFit={"contain"}
+                            objectPosition={"center"}
+                            placeholder={"blur"}
+                            quality={75}
+                            sizes={"(max-width: 768px) 100vw, 50vw"}
+                            src={
+                              "https://staging-strapi-tp.brainfitness.info/uploads/icon_2_16740c0b61.png"
+                            }
+                            width={484}
+                          />
+                        </div>
+                        <div className={classNames("all", sty.freeBox__mv6Sv)}>
+                          <h3
+                            className={classNames(
+                              "all",
+                              "h3",
+                              "h3__5CArW",
+                              "__wab_text",
+                              sty.h3__kcWoD
+                            )}
+                          >
+                            {"15 minutes of live Q&A"}
+                          </h3>
+                          <p
+                            className={classNames(
+                              "all",
+                              "p",
+                              "p__5CArW",
+                              "__wab_text",
+                              sty.p__iFOt
+                            )}
+                          >
+                            {
+                              "Bring your questions, challenge the speakers, and join the conversation."
+                            }
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className={classNames("all", sty.freeBox__t0Fpu)}>
-                  <div className={classNames("all", sty.freeBox__h6R8C)}>
-                    <OptimizedImage
-                      alt={""}
+                </section>
+                <section
+                  data-plasmic-name={"eventSpeakers"}
+                  data-plasmic-override={overrides.eventSpeakers}
+                  className={classNames("all", sty.eventSpeakers)}
+                >
+                  <div className={classNames("all", sty.freeBox___6Ijcg)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__kAVaD)}
+                      left={true}
+                      title={"Meet the experts"}
+                    />
+
+                    <AnimatedFilterGrid
+                      data-plasmic-name={"speakersMasonry"}
+                      data-plasmic-override={overrides.speakersMasonry}
                       className={classNames(
                         "__wab_instance",
-                        sty.optimizedImage__sgz5X
+                        sty.speakersMasonry
                       )}
-                      fill={true}
-                      format={"auto"}
-                      height={484}
-                      loading={"lazy"}
-                      objectFit={"contain"}
-                      objectPosition={"center"}
-                      placeholder={"blur"}
-                      quality={75}
-                      sizes={"(max-width: 768px) 100vw, 50vw"}
-                      src={
-                        "https://staging-strapi-tp.brainfitness.info/uploads/icon_2_16740c0b61.png"
-                      }
-                      width={484}
-                    />
+                      columns={1}
+                      duration={0.22}
+                      gap={24}
+                      layout={"masonry"}
+                      mobileColumns={1}
+                      offsetY={8}
+                      tabletColumns={1}
+                    >
+                      <ExpertCard
+                        data-plasmic-name={"fedorSpeakerCard"}
+                        data-plasmic-override={overrides.fedorSpeakerCard}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.fedorSpeakerCard
+                        )}
+                        expert={{
+                          name: "Fedor Vassilyev",
+                          slug: "fedor-vasilyev",
+                          role: "Program Lead for Cross-Cultural Communication and Negotiations",
+                          shortDescription:
+                            "an international expert in cross-cultural and client-oriented communication, Orientalist and сertified business-trainer.",
+                          hasProfilePage: true,
+                          cardPhoto: {
+                            url: "/uploads/expert_fedor_vasilyev_card_067cf707_914c27c459.jpg",
+                            width: 944,
+                            height: 1416
+                          },
+                          photo: {
+                            url: "/uploads/expert_fedor_vasilyev_portrait_ba61311c_8b5c6575a8.jpg",
+                            width: 944,
+                            height: 1416
+                          }
+                        }}
+                        wide={true}
+                      />
+
+                      <ExpertCard
+                        data-plasmic-name={"romanSpeakerCard"}
+                        data-plasmic-override={overrides.romanSpeakerCard}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.romanSpeakerCard
+                        )}
+                        expert={{
+                          name: "Roman Simdeanov",
+                          slug: "roman-simdeanov",
+                          role: "Program Lead for Team Management",
+                          shortDescription:
+                            "An international expert in team building and development, business management and client centricity. Certified business trainer and facilitator.",
+                          hasProfilePage: true,
+                          cardPhoto: {
+                            url: "/uploads/expert_roman_simdeanov_card_cd38deb3_829ab1b615.jpg",
+                            width: 944,
+                            height: 1416
+                          },
+                          photo: {
+                            url: "/uploads/expert_roman_simdeanov_portrait_762c4246_b0e3ebb63c.jpg",
+                            width: 944,
+                            height: 1416
+                          }
+                        }}
+                        wide={true}
+                      />
+                    </AnimatedFilterGrid>
                   </div>
-                  <div className={classNames("all", sty.freeBox__mv6Sv)}>
-                    <h3
+                </section>
+                <section className={classNames("all", sty.section__tsiS)}>
+                  <h2
+                    className={classNames(
+                      "all",
+                      "h2",
+                      "h2__5CArW",
+                      "__wab_text",
+                      sty.h2__e3ScN
+                    )}
+                  >
+                    {"Ready to put leadership development to the test?"}
+                  </h2>
+                  <p
+                    className={classNames(
+                      "all",
+                      "p",
+                      "p__5CArW",
+                      "__wab_text",
+                      sty.p__kw2Y
+                    )}
+                  >
+                    {
+                      "Join the debate and discover a fresh perspective on developing better leaders."
+                    }
+                  </p>
+                  <PlasmicLink__
+                    className={classNames(
+                      "all",
+                      "a",
+                      "a__5CArW",
+                      sty.link__f6CJo
+                    )}
+                    component={Link}
+                    href={"#registration"}
+                    legacyBehavior={false}
+                    platform={"nextjs"}
+                  >
+                    <span
                       className={classNames(
                         "all",
-                        "h3",
-                        "h3__5CArW",
+                        "span",
+                        "span__5CArW",
                         "__wab_text",
-                        sty.h3__kcWoD
+                        sty.span__dxprj
                       )}
                     >
-                      {"15 minutes of live Q&A"}
-                    </h3>
-                    <p
-                      className={classNames(
-                        "all",
-                        "p",
-                        "p__5CArW",
-                        "__wab_text",
-                        sty.p__iFOt
-                      )}
-                    >
-                      {
-                        "Bring your questions, challenge the speakers, and join the conversation."
-                      }
-                    </p>
-                  </div>
+                      {"SAVE MY SEAT \u2192"}
+                    </span>
+                  </PlasmicLink__>
+                  <span
+                    className={classNames(
+                      "all",
+                      "span",
+                      "span__5CArW",
+                      "__wab_text",
+                      sty.span__cbchI
+                    )}
+                  >
+                    {"November 26 \u00b7 15:00 Riga time \u00b7 Live on Zoom"}
+                  </span>
+                </section>
+                <div
+                  className={classNames("all", sty.freeBox___07UMn)}
+                  id={"registration"}
+                >
+                  <FormSection
+                    data-plasmic-name={"formSection"}
+                    data-plasmic-override={overrides.formSection}
+                    className={classNames("__wab_instance", sty.formSection)}
+                    description={
+                      "Register to receive your Zoom access details."
+                    }
+                    title={"Join the debate"}
+                  />
                 </div>
               </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"eventSpeakers"}
-            data-plasmic-override={overrides.eventSpeakers}
-            className={classNames("all", sty.eventSpeakers)}
-          >
-            <div className={classNames("all", sty.freeBox___6Ijcg)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__kAVaD)}
-                left={true}
-                title={"Meet the experts"}
-              />
-
-              <AnimatedFilterGrid
-                data-plasmic-name={"speakersMasonry"}
-                data-plasmic-override={overrides.speakersMasonry}
-                className={classNames("__wab_instance", sty.speakersMasonry)}
-                columns={1}
-                duration={0.22}
-                gap={24}
-                layout={"masonry"}
-                mobileColumns={1}
-                offsetY={8}
-                tabletColumns={1}
-              >
-                <ExpertCard
-                  data-plasmic-name={"fedorSpeakerCard"}
-                  data-plasmic-override={overrides.fedorSpeakerCard}
-                  className={classNames("__wab_instance", sty.fedorSpeakerCard)}
-                  expert={{
-                    name: "Fedor Vassilyev",
-                    slug: "fedor-vasilyev",
-                    role: "Program Lead for Cross-Cultural Communication and Negotiations",
-                    shortDescription:
-                      "an international expert in cross-cultural and client-oriented communication, Orientalist and сertified business-trainer.",
-                    hasProfilePage: true,
-                    cardPhoto: {
-                      url: "/uploads/expert_fedor_vasilyev_card_067cf707_914c27c459.jpg",
-                      width: 944,
-                      height: 1416
-                    },
-                    photo: {
-                      url: "/uploads/expert_fedor_vasilyev_portrait_ba61311c_8b5c6575a8.jpg",
-                      width: 944,
-                      height: 1416
-                    }
-                  }}
-                  wide={true}
-                />
-
-                <ExpertCard
-                  data-plasmic-name={"romanSpeakerCard"}
-                  data-plasmic-override={overrides.romanSpeakerCard}
-                  className={classNames("__wab_instance", sty.romanSpeakerCard)}
-                  expert={{
-                    name: "Roman Simdeanov",
-                    slug: "roman-simdeanov",
-                    role: "Program Lead for Team Management",
-                    shortDescription:
-                      "An international expert in team building and development, business management and client centricity. Certified business trainer and facilitator.",
-                    hasProfilePage: true,
-                    cardPhoto: {
-                      url: "/uploads/expert_roman_simdeanov_card_cd38deb3_829ab1b615.jpg",
-                      width: 944,
-                      height: 1416
-                    },
-                    photo: {
-                      url: "/uploads/expert_roman_simdeanov_portrait_762c4246_b0e3ebb63c.jpg",
-                      width: 944,
-                      height: 1416
-                    }
-                  }}
-                  wide={true}
-                />
-              </AnimatedFilterGrid>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__tsiS)}>
-            <h2
-              className={classNames(
-                "all",
-                "h2",
-                "h2__5CArW",
-                "__wab_text",
-                sty.h2__e3ScN
-              )}
-            >
-              {"Ready to put leadership development to the test?"}
-            </h2>
-            <p
-              className={classNames(
-                "all",
-                "p",
-                "p__5CArW",
-                "__wab_text",
-                sty.p__kw2Y
-              )}
-            >
-              {
-                "Join the debate and discover a fresh perspective on developing better leaders."
-              }
-            </p>
-            <PlasmicLink__
-              className={classNames("all", "a", "a__5CArW", sty.link__f6CJo)}
-              component={Link}
-              href={"#registration"}
-              legacyBehavior={false}
-              platform={"nextjs"}
-            >
-              <span
-                className={classNames(
-                  "all",
-                  "span",
-                  "span__5CArW",
-                  "__wab_text",
-                  sty.span__dxprj
-                )}
-              >
-                {"SAVE MY SEAT \u2192"}
-              </span>
-            </PlasmicLink__>
-            <span
-              className={classNames(
-                "all",
-                "span",
-                "span__5CArW",
-                "__wab_text",
-                sty.span__cbchI
-              )}
-            >
-              {"November 26 \u00b7 15:00 Riga time \u00b7 Live on Zoom"}
-            </span>
-          </section>
-          <div
-            className={classNames("all", sty.freeBox___07UMn)}
-            id={"registration"}
-          >
-            <FormSection
-              data-plasmic-name={"formSection"}
-              data-plasmic-override={overrides.formSection}
-              className={classNames("__wab_instance", sty.formSection)}
-              description={"Register to receive your Zoom access details."}
-              title={"Join the debate"}
-            />
-          </div>
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+            }
           />
         </div>
       </div>
@@ -897,17 +920,25 @@ function PlasmicLeadershipDevelopmentOnTrial__RenderFunc(props: {
 const PlasmicDescendants = {
   page: [
     "page",
-    "navbar",
+    "pageLayout",
     "h1",
     "img",
     "eventSpeakers",
     "speakersMasonry",
     "fedorSpeakerCard",
     "romanSpeakerCard",
-    "formSection",
-    "footerSection"
+    "formSection"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "h1",
+    "img",
+    "eventSpeakers",
+    "speakersMasonry",
+    "fedorSpeakerCard",
+    "romanSpeakerCard",
+    "formSection"
+  ],
   h1: ["h1"],
   img: ["img"],
   eventSpeakers: [
@@ -919,15 +950,14 @@ const PlasmicDescendants = {
   speakersMasonry: ["speakersMasonry", "fedorSpeakerCard", "romanSpeakerCard"],
   fedorSpeakerCard: ["fedorSpeakerCard"],
   romanSpeakerCard: ["romanSpeakerCard"],
-  formSection: ["formSection"],
-  footerSection: ["footerSection"]
+  formSection: ["formSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   page: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   h1: "h1";
   img: typeof PlasmicImg__;
   eventSpeakers: "section";
@@ -935,7 +965,6 @@ type NodeDefaultElementType = {
   fedorSpeakerCard: typeof ExpertCard;
   romanSpeakerCard: typeof ExpertCard;
   formSection: typeof FormSection;
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1001,7 +1030,7 @@ export const PlasmicLeadershipDevelopmentOnTrial = Object.assign(
   makeNodeComponent("page"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     h1: makeNodeComponent("h1"),
     img: makeNodeComponent("img"),
     eventSpeakers: makeNodeComponent("eventSpeakers"),
@@ -1009,7 +1038,6 @@ export const PlasmicLeadershipDevelopmentOnTrial = Object.assign(
     fedorSpeakerCard: makeNodeComponent("fedorSpeakerCard"),
     romanSpeakerCard: makeNodeComponent("romanSpeakerCard"),
     formSection: makeNodeComponent("formSection"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicLeadershipDevelopmentOnTrial
     internalVariantProps: PlasmicLeadershipDevelopmentOnTrial__VariantProps,

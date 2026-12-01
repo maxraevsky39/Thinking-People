@@ -68,13 +68,12 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import { StrapiTableOfContents } from "../../StrapiTableOfContents"; // plasmic-import: fBKilVUOE0KV/codeComponent
 import { StrapiRichText } from "../../StrapiRichText"; // plasmic-import: aX-eymI_laZQ/codeComponent
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -198,7 +197,7 @@ export const PlasmicBlog__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicBlog__OverridesType = {
   root?: Flex__<"div">;
-  articleNavbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   main?: Flex__<"main">;
   article?: Flex__<"article">;
   header?: Flex__<"header">;
@@ -211,7 +210,6 @@ export type PlasmicBlog__OverridesType = {
   articleRichText?: Flex__<typeof StrapiRichText>;
   articleContact?: Flex__<typeof FormSection>;
   articleContactForm?: Flex__<typeof MainForm>;
-  articleFooter?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultBlogProps {}
@@ -383,94 +381,82 @@ function PlasmicBlog__RenderFunc(props: {
             className={classNames("all", sty.freeBox__ibcgp)}
             id={"tp-blog-page"}
           >
-            <Navbar
-              data-plasmic-name={"articleNavbar"}
-              data-plasmic-override={overrides.articleNavbar}
-              className={classNames("__wab_instance", sty.articleNavbar)}
-              noAnimation={true}
-            />
-
-            <main
-              data-plasmic-name={"main"}
-              data-plasmic-override={overrides.main}
-              className={classNames("all", sty.main)}
-            >
-              {Boolean($q.cases.data?.body?.data?.articles?.[0]?.title) ? (
-                <article
-                  data-plasmic-name={"article"}
-                  data-plasmic-override={overrides.article}
-                  className={classNames("all", sty.article)}
+            <PageLayout
+              data-plasmic-name={"pageLayout"}
+              data-plasmic-override={overrides.pageLayout}
+              className={classNames("__wab_instance", sty.pageLayout)}
+              content={
+                <div
+                  className={classNames("all", sty.freeBox__bAzu0)}
+                  label={"pageContent"}
                 >
-                  <header
-                    data-plasmic-name={"header"}
-                    data-plasmic-override={overrides.header}
-                    className={classNames("all", sty.header)}
+                  <main
+                    data-plasmic-name={"main"}
+                    data-plasmic-override={overrides.main}
+                    className={classNames("all", sty.main)}
                   >
-                    <div className={classNames("all", sty.freeBox__la5Dh)}>
-                      <div className={classNames("all", sty.freeBox__w5Taa)}>
-                        <PlasmicLink__
-                          data-plasmic-name={"link"}
-                          data-plasmic-override={overrides.link}
-                          className={classNames(
-                            "all",
-                            "a",
-                            "a__5CArW",
-                            sty.link,
-                            {
-                              [sty.link___focusVisible]:
-                                triggers.focusVisible_link
-                            }
-                          )}
-                          component={Link}
-                          href={
-                            $ctx.params.locale === "lv"
-                              ? "/lv/blog"
-                              : "/en/blog"
-                          }
-                          legacyBehavior={false}
-                          platform={"nextjs"}
-                          data-plasmic-trigger-props={[
-                            triggerLinkFocusVisibleProps
-                          ]}
+                    {Boolean(
+                      $q.cases.data?.body?.data?.articles?.[0]?.title
+                    ) ? (
+                      <article
+                        data-plasmic-name={"article"}
+                        data-plasmic-override={overrides.article}
+                        className={classNames("all", sty.article)}
+                      >
+                        <header
+                          data-plasmic-name={"header"}
+                          data-plasmic-override={overrides.header}
+                          className={classNames("all", sty.header)}
                         >
-                          <span
-                            data-plasmic-name={"span"}
-                            data-plasmic-override={overrides.span}
-                            className={classNames(
-                              "all",
-                              "span",
-                              "span__5CArW",
-                              "__wab_text",
-                              sty.span
-                            )}
+                          <div
+                            className={classNames("all", sty.freeBox__la5Dh)}
                           >
-                            <React.Fragment>
-                              {$ctx.params.locale === "lv"
-                                ? "← Visi raksti"
-                                : "← All articles"}
-                            </React.Fragment>
-                          </span>
-                        </PlasmicLink__>
-                        {Boolean(
-                          $q.cases.data?.body?.data?.articles?.[0]
-                            ?.publicationDate
-                        ) &&
-                        Number.isFinite(
-                          new Date(
-                            $q.cases.data?.body?.data?.articles?.[0]
-                              ?.publicationDate
-                          ).getTime()
-                        ) ? (
-                          <p
-                            className={classNames(
-                              "all",
-                              "p",
-                              "p__5CArW",
-                              "__wab_text",
-                              sty.p__wDwQe
-                            )}
-                          >
-                            <React.Fragment>
+                            <div
+                              className={classNames("all", sty.freeBox__w5Taa)}
+                            >
+                              <PlasmicLink__
+                                data-plasmic-name={"link"}
+                                data-plasmic-override={overrides.link}
+                                className={classNames(
+                                  "all",
+                                  "a",
+                                  "a__5CArW",
+                                  sty.link,
+                                  {
+                                    [sty.link___focusVisible]:
+                                      triggers.focusVisible_link
+                                  }
+                                )}
+                                component={Link}
+                                href={
+                                  $ctx.params.locale === "lv"
+                                    ? "/lv/blog"
+                                    : "/en/blog"
+                                }
+                                legacyBehavior={false}
+                                platform={"nextjs"}
+                                data-plasmic-trigger-props={[
+                                  triggerLinkFocusVisibleProps
+                                ]}
+                              >
+                                <span
+                                  data-plasmic-name={"span"}
+                                  data-plasmic-override={overrides.span}
+                                  className={classNames(
+                                    "all",
+                                    "span",
+                                    "span__5CArW",
+                                    "__wab_text",
+                                    sty.span
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {$ctx.params.locale === "lv"
+                                      ? "← Visi raksti"
+                                      : "← All articles"}
+                                  </React.Fragment>
+                                </span>
+                              </PlasmicLink__>
                               {Boolean(
                                 $q.cases.data?.body?.data?.articles?.[0]
                                   ?.publicationDate
@@ -480,182 +466,147 @@ function PlasmicBlog__RenderFunc(props: {
                                   $q.cases.data?.body?.data?.articles?.[0]
                                     ?.publicationDate
                                 ).getTime()
-                              )
-                                ? new Intl.DateTimeFormat(
-                                    $ctx.params.locale === "lv"
-                                      ? "lv-LV"
-                                      : "en-GB",
-                                    {
-                                      day: "numeric",
-                                      month: "long",
-                                      year: "numeric",
-                                      timeZone: "UTC"
-                                    }
-                                  ).format(
-                                    new Date(
+                              ) ? (
+                                <p
+                                  className={classNames(
+                                    "all",
+                                    "p",
+                                    "p__5CArW",
+                                    "__wab_text",
+                                    sty.p__wDwQe
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {Boolean(
                                       $q.cases.data?.body?.data?.articles?.[0]
                                         ?.publicationDate
+                                    ) &&
+                                    Number.isFinite(
+                                      new Date(
+                                        $q.cases.data?.body?.data?.articles?.[0]
+                                          ?.publicationDate
+                                      ).getTime()
                                     )
-                                  )
-                                : ""}
-                            </React.Fragment>
-                          </p>
-                        ) : null}
-                        <h1
-                          data-plasmic-name={"h1"}
-                          data-plasmic-override={overrides.h1}
-                          className={classNames(
-                            "all",
-                            "h1",
-                            "h1__5CArW",
-                            "__wab_text",
-                            sty.h1
-                          )}
-                          style={{ overflowWrap: "anywhere" }}
-                        >
-                          <React.Fragment>
-                            {$q.cases.data?.body?.data?.articles?.[0]?.title ??
-                              ""}
-                          </React.Fragment>
-                        </h1>
-                        {Boolean(
-                          $q.cases.data?.body?.data?.articles?.[0]?.excerpt
-                        ) ? (
-                          <p
-                            className={classNames(
-                              "all",
-                              "p",
-                              "p__5CArW",
-                              "__wab_text",
-                              sty.p___506
-                            )}
-                          >
-                            <React.Fragment>
-                              {$q.cases.data?.body?.data?.articles?.[0]
-                                ?.excerpt ?? ""}
-                            </React.Fragment>
-                          </p>
-                        ) : null}
-                      </div>
-                      {Boolean(
-                        $q.cases.data?.body?.data?.articles?.[0]?.cover?.url
-                      ) ? (
-                        <div
-                          className={classNames("all", sty.freeBox__e1Ugj)}
-                          style={
-                            hasVariant(globalVariants, "screen", "mobile")
-                              ? { aspectRatio: "5/4" }
-                              : { aspectRatio: "5/4" }
-                          }
-                        >
-                          <OptimizedImage
-                            data-plasmic-name={"articleCover"}
-                            data-plasmic-override={overrides.articleCover}
-                            alt={""}
-                            className={classNames(
-                              "__wab_instance",
-                              sty.articleCover
-                            )}
-                            fill={true}
-                            format={"auto"}
-                            height={600}
-                            loading={"eager"}
-                            objectFit={"cover"}
-                            objectPosition={"center"}
-                            placeholder={"empty"}
-                            quality={75}
-                            sizes={
-                              "(max-width: 767px) 100vw, (max-width: 1023px) 720px, 510px"
-                            }
-                            src={
-                              (
-                                $q.cases.data?.body?.data?.articles?.[0]?.cover
-                                  ?.url ?? ""
-                              ).startsWith("/")
-                                ? "https://staging-strapi-tp.brainfitness.info" +
-                                  $q.cases.data?.body?.data?.articles?.[0]
-                                    ?.cover?.url
-                                : ($q.cases.data?.body?.data?.articles?.[0]
-                                    ?.cover?.url ?? "")
-                            }
-                            width={800}
-                          />
-                        </div>
-                      ) : null}
-                    </div>
-                  </header>
-                  {(
-                    $q.cases.data?.body?.data?.articles?.[0]?.content ?? []
-                  ).some(
-                    block =>
-                      Array.isArray(block?.body) && Boolean(block.body.length)
-                  ) ? (
-                    <div className={classNames("all", sty.freeBox___1R3Qv)}>
-                      {(() => {
-                        const blocks =
-                          $q.cases.data?.body?.data?.articles?.[0]?.content ??
-                          [];
-                        const levels = blocks.flatMap(block =>
-                          Array.isArray(block?.body)
-                            ? block.body
-                                .filter(
-                                  node =>
-                                    node?.type === "heading" &&
-                                    Number.isInteger(Number(node.level))
-                                )
-                                .map(node => Number(node.level))
-                            : []
-                        );
-                        const firstLevel = levels.length
-                          ? Math.min(...levels)
-                          : 2;
-                        return blocks.map((block, index) =>
-                          Array.isArray(block?.body)
-                            ? {
-                                ...block,
-                                id: block.id ?? "block-" + index,
-                                __typename: "ComponentContentRichText",
-                                body: block.body.map(node =>
-                                  node?.type === "heading"
-                                    ? {
-                                        ...node,
-                                        level: Math.min(
-                                          6,
-                                          Math.max(
-                                            2,
-                                            (Number(node.level) || firstLevel) -
-                                              firstLevel +
-                                              2
+                                      ? new Intl.DateTimeFormat(
+                                          $ctx.params.locale === "lv"
+                                            ? "lv-LV"
+                                            : "en-GB",
+                                          {
+                                            day: "numeric",
+                                            month: "long",
+                                            year: "numeric",
+                                            timeZone: "UTC"
+                                          }
+                                        ).format(
+                                          new Date(
+                                            $q.cases.data?.body?.data
+                                              ?.articles?.[0]?.publicationDate
                                           )
                                         )
-                                      }
-                                    : node
-                                )
-                              }
-                            : block
-                        );
-                      })().some(
-                        block =>
-                          Array.isArray(block?.body) &&
-                          block.body.some(
-                            node => node?.type === "heading" && node.level === 2
-                          )
-                      ) ? (
-                        <aside
-                          data-plasmic-name={"aside"}
-                          data-plasmic-override={overrides.aside}
-                          className={classNames("all", sty.aside)}
-                          id={"tp-blog-toc"}
-                        >
-                          <StrapiTableOfContents
-                            data-plasmic-name={"articleContents"}
-                            data-plasmic-override={overrides.articleContents}
-                            ariaLabel={
-                              $ctx.params.locale === "lv"
-                                ? "Raksta saturs"
-                                : "Article contents"
-                            }
-                            blocks={(() => {
+                                      : ""}
+                                  </React.Fragment>
+                                </p>
+                              ) : null}
+                              <h1
+                                data-plasmic-name={"h1"}
+                                data-plasmic-override={overrides.h1}
+                                className={classNames(
+                                  "all",
+                                  "h1",
+                                  "h1__5CArW",
+                                  "__wab_text",
+                                  sty.h1
+                                )}
+                                style={{ overflowWrap: "anywhere" }}
+                              >
+                                <React.Fragment>
+                                  {$q.cases.data?.body?.data?.articles?.[0]
+                                    ?.title ?? ""}
+                                </React.Fragment>
+                              </h1>
+                              {Boolean(
+                                $q.cases.data?.body?.data?.articles?.[0]
+                                  ?.excerpt
+                              ) ? (
+                                <p
+                                  className={classNames(
+                                    "all",
+                                    "p",
+                                    "p__5CArW",
+                                    "__wab_text",
+                                    sty.p___506
+                                  )}
+                                >
+                                  <React.Fragment>
+                                    {$q.cases.data?.body?.data?.articles?.[0]
+                                      ?.excerpt ?? ""}
+                                  </React.Fragment>
+                                </p>
+                              ) : null}
+                            </div>
+                            {Boolean(
+                              $q.cases.data?.body?.data?.articles?.[0]?.cover
+                                ?.url
+                            ) ? (
+                              <div
+                                className={classNames(
+                                  "all",
+                                  sty.freeBox__e1Ugj
+                                )}
+                                style={
+                                  hasVariant(globalVariants, "screen", "mobile")
+                                    ? { aspectRatio: "5/4" }
+                                    : { aspectRatio: "5/4" }
+                                }
+                              >
+                                <OptimizedImage
+                                  data-plasmic-name={"articleCover"}
+                                  data-plasmic-override={overrides.articleCover}
+                                  alt={""}
+                                  className={classNames(
+                                    "__wab_instance",
+                                    sty.articleCover
+                                  )}
+                                  fill={true}
+                                  format={"auto"}
+                                  height={600}
+                                  loading={"eager"}
+                                  objectFit={"cover"}
+                                  objectPosition={"center"}
+                                  placeholder={"empty"}
+                                  quality={75}
+                                  sizes={
+                                    "(max-width: 767px) 100vw, (max-width: 1023px) 720px, 510px"
+                                  }
+                                  src={
+                                    (
+                                      $q.cases.data?.body?.data?.articles?.[0]
+                                        ?.cover?.url ?? ""
+                                    ).startsWith("/")
+                                      ? "https://staging-strapi-tp.brainfitness.info" +
+                                        $q.cases.data?.body?.data?.articles?.[0]
+                                          ?.cover?.url
+                                      : ($q.cases.data?.body?.data
+                                          ?.articles?.[0]?.cover?.url ?? "")
+                                  }
+                                  width={800}
+                                />
+                              </div>
+                            ) : null}
+                          </div>
+                        </header>
+                        {(
+                          $q.cases.data?.body?.data?.articles?.[0]?.content ??
+                          []
+                        ).some(
+                          block =>
+                            Array.isArray(block?.body) &&
+                            Boolean(block.body.length)
+                        ) ? (
+                          <div
+                            className={classNames("all", sty.freeBox___1R3Qv)}
+                          >
+                            {(() => {
                               const blocks =
                                 $q.cases.data?.body?.data?.articles?.[0]
                                   ?.content ?? [];
@@ -699,172 +650,259 @@ function PlasmicBlog__RenderFunc(props: {
                                     }
                                   : block
                               );
-                            })().filter(
+                            })().some(
                               block =>
                                 Array.isArray(block?.body) &&
-                                Boolean(block.body.length)
-                            )}
-                            className={classNames(
-                              "__wab_instance",
-                              sty.articleContents
-                            )}
-                            hideWhenEmpty={true}
-                            highlightActiveSection={true}
-                            observerOffset={112}
-                            richTextTypeName={"ComponentContentRichText"}
-                            title={""}
-                          />
-                        </aside>
-                      ) : null}
-                      <div
-                        className={classNames("all", sty.freeBox__lzynl)}
-                        id={"tp-blog-copy"}
-                      >
-                        {(_par =>
-                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
-                          (() => {
-                            const blocks =
-                              $q.cases.data?.body?.data?.articles?.[0]
-                                ?.content ?? [];
-                            const levels = blocks.flatMap(block =>
-                              Array.isArray(block?.body)
-                                ? block.body
-                                    .filter(
-                                      node =>
-                                        node?.type === "heading" &&
-                                        Number.isInteger(Number(node.level))
-                                    )
-                                    .map(node => Number(node.level))
-                                : []
-                            );
-                            const firstLevel = levels.length
-                              ? Math.min(...levels)
-                              : 2;
-                            return blocks.map((block, index) =>
-                              Array.isArray(block?.body)
-                                ? {
-                                    ...block,
-                                    id: block.id ?? "block-" + index,
-                                    __typename: "ComponentContentRichText",
-                                    body: block.body.map(node =>
-                                      node?.type === "heading"
+                                block.body.some(
+                                  node =>
+                                    node?.type === "heading" && node.level === 2
+                                )
+                            ) ? (
+                              <aside
+                                data-plasmic-name={"aside"}
+                                data-plasmic-override={overrides.aside}
+                                className={classNames("all", sty.aside)}
+                                id={"tp-blog-toc"}
+                              >
+                                <StrapiTableOfContents
+                                  data-plasmic-name={"articleContents"}
+                                  data-plasmic-override={
+                                    overrides.articleContents
+                                  }
+                                  ariaLabel={
+                                    $ctx.params.locale === "lv"
+                                      ? "Raksta saturs"
+                                      : "Article contents"
+                                  }
+                                  blocks={(() => {
+                                    const blocks =
+                                      $q.cases.data?.body?.data?.articles?.[0]
+                                        ?.content ?? [];
+                                    const levels = blocks.flatMap(block =>
+                                      Array.isArray(block?.body)
+                                        ? block.body
+                                            .filter(
+                                              node =>
+                                                node?.type === "heading" &&
+                                                Number.isInteger(
+                                                  Number(node.level)
+                                                )
+                                            )
+                                            .map(node => Number(node.level))
+                                        : []
+                                    );
+                                    const firstLevel = levels.length
+                                      ? Math.min(...levels)
+                                      : 2;
+                                    return blocks.map((block, index) =>
+                                      Array.isArray(block?.body)
                                         ? {
-                                            ...node,
-                                            level: Math.min(
-                                              6,
-                                              Math.max(
-                                                2,
-                                                (Number(node.level) ||
-                                                  firstLevel) -
-                                                  firstLevel +
-                                                  2
-                                              )
+                                            ...block,
+                                            id: block.id ?? "block-" + index,
+                                            __typename:
+                                              "ComponentContentRichText",
+                                            body: block.body.map(node =>
+                                              node?.type === "heading"
+                                                ? {
+                                                    ...node,
+                                                    level: Math.min(
+                                                      6,
+                                                      Math.max(
+                                                        2,
+                                                        (Number(node.level) ||
+                                                          firstLevel) -
+                                                          firstLevel +
+                                                          2
+                                                      )
+                                                    )
+                                                  }
+                                                : node
                                             )
                                           }
-                                        : node
-                                    )
-                                  }
-                                : block
-                            );
-                          })().filter(
-                            block =>
-                              Array.isArray(block?.body) &&
-                              Boolean(block.body.length)
-                          )
-                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                          const currentItem = __plasmic_item_0;
-                          const currentIndex = __plasmic_idx_0;
-                          return (
+                                        : block
+                                    );
+                                  })().filter(
+                                    block =>
+                                      Array.isArray(block?.body) &&
+                                      Boolean(block.body.length)
+                                  )}
+                                  className={classNames(
+                                    "__wab_instance",
+                                    sty.articleContents
+                                  )}
+                                  hideWhenEmpty={true}
+                                  highlightActiveSection={true}
+                                  observerOffset={112}
+                                  richTextTypeName={"ComponentContentRichText"}
+                                  title={""}
+                                />
+                              </aside>
+                            ) : null}
                             <div
-                              className={classNames("all", sty.freeBox___2EoA4)}
-                              key={currentIndex}
+                              className={classNames("all", sty.freeBox__lzynl)}
+                              id={"tp-blog-copy"}
                             >
-                              <StrapiRichText
-                                data-plasmic-name={"articleRichText"}
-                                data-plasmic-override={
-                                  overrides.articleRichText
-                                }
-                                blockId={
-                                  currentItem.id ?? "block-" + currentIndex
-                                }
-                                className={classNames(
-                                  "__wab_instance",
-                                  sty.articleRichText
-                                )}
-                                codeCustomClassName={"tp-blog-code"}
-                                content={currentItem.body}
-                                headingCustomClassName={"tp-blog-heading"}
-                                linkCustomClassName={"tp-blog-link"}
-                                listCustomClassName={"tp-blog-list"}
-                                openExternalLinksInNewTab={true}
-                                paragraphCustomClassName={"tp-blog-p"}
-                                quoteCustomClassName={"tp-blog-quote"}
-                                scrollOffset={112}
-                                typography={false}
-                              />
+                              {(_par =>
+                                !_par
+                                  ? []
+                                  : Array.isArray(_par)
+                                    ? _par
+                                    : [_par])(
+                                (() => {
+                                  const blocks =
+                                    $q.cases.data?.body?.data?.articles?.[0]
+                                      ?.content ?? [];
+                                  const levels = blocks.flatMap(block =>
+                                    Array.isArray(block?.body)
+                                      ? block.body
+                                          .filter(
+                                            node =>
+                                              node?.type === "heading" &&
+                                              Number.isInteger(
+                                                Number(node.level)
+                                              )
+                                          )
+                                          .map(node => Number(node.level))
+                                      : []
+                                  );
+                                  const firstLevel = levels.length
+                                    ? Math.min(...levels)
+                                    : 2;
+                                  return blocks.map((block, index) =>
+                                    Array.isArray(block?.body)
+                                      ? {
+                                          ...block,
+                                          id: block.id ?? "block-" + index,
+                                          __typename:
+                                            "ComponentContentRichText",
+                                          body: block.body.map(node =>
+                                            node?.type === "heading"
+                                              ? {
+                                                  ...node,
+                                                  level: Math.min(
+                                                    6,
+                                                    Math.max(
+                                                      2,
+                                                      (Number(node.level) ||
+                                                        firstLevel) -
+                                                        firstLevel +
+                                                        2
+                                                    )
+                                                  )
+                                                }
+                                              : node
+                                          )
+                                        }
+                                      : block
+                                  );
+                                })().filter(
+                                  block =>
+                                    Array.isArray(block?.body) &&
+                                    Boolean(block.body.length)
+                                )
+                              ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                                const currentItem = __plasmic_item_0;
+                                const currentIndex = __plasmic_idx_0;
+                                return (
+                                  <div
+                                    className={classNames(
+                                      "all",
+                                      sty.freeBox___2EoA4
+                                    )}
+                                    key={currentIndex}
+                                  >
+                                    <StrapiRichText
+                                      data-plasmic-name={"articleRichText"}
+                                      data-plasmic-override={
+                                        overrides.articleRichText
+                                      }
+                                      blockId={
+                                        currentItem.id ??
+                                        "block-" + currentIndex
+                                      }
+                                      className={classNames(
+                                        "__wab_instance",
+                                        sty.articleRichText
+                                      )}
+                                      codeCustomClassName={"tp-blog-code"}
+                                      content={currentItem.body}
+                                      headingCustomClassName={"tp-blog-heading"}
+                                      linkCustomClassName={"tp-blog-link"}
+                                      listCustomClassName={"tp-blog-list"}
+                                      openExternalLinksInNewTab={true}
+                                      paragraphCustomClassName={"tp-blog-p"}
+                                      quoteCustomClassName={"tp-blog-quote"}
+                                      scrollOffset={112}
+                                      typography={false}
+                                    />
+                                  </div>
+                                );
+                              })}
                             </div>
-                          );
-                        })}
+                          </div>
+                        ) : null}
+                      </article>
+                    ) : null}
+                    {!$q.cases.data?.body?.data?.articles?.[0]?.title ? (
+                      <div
+                        className={classNames("all", sty.freeBox__iSox4)}
+                        role={"status"}
+                      >
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__iqZd
+                          )}
+                        >
+                          <React.Fragment>
+                            {$q.cases.isLoading
+                              ? $ctx.params.locale === "lv"
+                                ? "Raksts tiek ielādēts…"
+                                : "Loading article…"
+                              : $ctx.params.locale === "lv"
+                                ? "Raksts nav pieejams."
+                                : "This article is unavailable."}
+                          </React.Fragment>
+                        </p>
                       </div>
-                    </div>
-                  ) : null}
-                </article>
-              ) : null}
-              {!$q.cases.data?.body?.data?.articles?.[0]?.title ? (
-                <div
-                  className={classNames("all", sty.freeBox__iSox4)}
-                  role={"status"}
-                >
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__iqZd
-                    )}
-                  >
-                    <React.Fragment>
-                      {$q.cases.isLoading
-                        ? $ctx.params.locale === "lv"
-                          ? "Raksts tiek ielādēts…"
-                          : "Loading article…"
-                        : $ctx.params.locale === "lv"
-                          ? "Raksts nav pieejams."
-                          : "This article is unavailable."}
-                    </React.Fragment>
-                  </p>
+                    ) : null}
+                    {Boolean(
+                      $q.cases.data?.body?.data?.articles?.[0]?.title
+                    ) ? (
+                      <div className={classNames("all", sty.freeBox__rhLl7)}>
+                        <FormSection
+                          data-plasmic-name={"articleContact"}
+                          data-plasmic-override={overrides.articleContact}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.articleContact
+                          )}
+                          form={
+                            <MainForm
+                              data-plasmic-name={"articleContactForm"}
+                              data-plasmic-override={
+                                overrides.articleContactForm
+                              }
+                              className={classNames(
+                                "__wab_instance",
+                                sty.articleContactForm
+                              )}
+                            />
+                          }
+                          title={
+                            $ctx.params.locale === "lv"
+                              ? "Sazinieties ar mums"
+                              : "Get in touch"
+                          }
+                        />
+                      </div>
+                    ) : null}
+                  </main>
                 </div>
-              ) : null}
-              {Boolean($q.cases.data?.body?.data?.articles?.[0]?.title) ? (
-                <div className={classNames("all", sty.freeBox__rhLl7)}>
-                  <FormSection
-                    data-plasmic-name={"articleContact"}
-                    data-plasmic-override={overrides.articleContact}
-                    className={classNames("__wab_instance", sty.articleContact)}
-                    form={
-                      <MainForm
-                        data-plasmic-name={"articleContactForm"}
-                        data-plasmic-override={overrides.articleContactForm}
-                        className={classNames(
-                          "__wab_instance",
-                          sty.articleContactForm
-                        )}
-                      />
-                    }
-                    title={
-                      $ctx.params.locale === "lv"
-                        ? "Sazinieties ar mums"
-                        : "Get in touch"
-                    }
-                  />
-                </div>
-              ) : null}
-            </main>
-            <FooterSection
-              data-plasmic-name={"articleFooter"}
-              data-plasmic-override={overrides.articleFooter}
-              className={classNames("__wab_instance", sty.articleFooter)}
+              }
             />
           </div>
         </div>
@@ -876,7 +914,7 @@ function PlasmicBlog__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "articleNavbar",
+    "pageLayout",
     "main",
     "article",
     "header",
@@ -888,10 +926,23 @@ const PlasmicDescendants = {
     "articleContents",
     "articleRichText",
     "articleContact",
-    "articleContactForm",
-    "articleFooter"
+    "articleContactForm"
   ],
-  articleNavbar: ["articleNavbar"],
+  pageLayout: [
+    "pageLayout",
+    "main",
+    "article",
+    "header",
+    "link",
+    "span",
+    "h1",
+    "articleCover",
+    "aside",
+    "articleContents",
+    "articleRichText",
+    "articleContact",
+    "articleContactForm"
+  ],
   main: [
     "main",
     "article",
@@ -926,15 +977,14 @@ const PlasmicDescendants = {
   articleContents: ["articleContents"],
   articleRichText: ["articleRichText"],
   articleContact: ["articleContact", "articleContactForm"],
-  articleContactForm: ["articleContactForm"],
-  articleFooter: ["articleFooter"]
+  articleContactForm: ["articleContactForm"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  articleNavbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   main: "main";
   article: "article";
   header: "header";
@@ -947,7 +997,6 @@ type NodeDefaultElementType = {
   articleRichText: typeof StrapiRichText;
   articleContact: typeof FormSection;
   articleContactForm: typeof MainForm;
-  articleFooter: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1012,7 +1061,7 @@ export const PlasmicBlog = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    articleNavbar: makeNodeComponent("articleNavbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     main: makeNodeComponent("main"),
     article: makeNodeComponent("article"),
     header: makeNodeComponent("header"),
@@ -1025,7 +1074,6 @@ export const PlasmicBlog = Object.assign(
     articleRichText: makeNodeComponent("articleRichText"),
     articleContact: makeNodeComponent("articleContact"),
     articleContactForm: makeNodeComponent("articleContactForm"),
-    articleFooter: makeNodeComponent("articleFooter"),
 
     // Metadata about props expected for PlasmicBlog
     internalVariantProps: PlasmicBlog__VariantProps,

@@ -675,6 +675,19 @@
           "scheme": "blackbox",
           "componentType": "page",
           "path": "/[locale]/policy"
+        },
+        {
+          "id": "OZzX0FqoAhVG",
+          "name": "PageLayout",
+          "type": "managed",
+          "projectId": "5CArWwg3qxRa1A2Avpz5j5",
+          "renderModuleFilePath": "plasmic/thinking_people/PlasmicPageLayout.tsx",
+          "importSpec": {
+            "modulePath": "PageLayout.tsx"
+          },
+          "cssFilePath": "plasmic/thinking_people/PlasmicPageLayout.module.css",
+          "scheme": "blackbox",
+          "componentType": "component"
         }
       ],
       "icons": [
@@ -961,6 +974,12 @@
           "name": "ScrollStack",
           "displayName": "ScrollStack",
           "componentImportPath": "./components/ScrollStack"
+        },
+        {
+          "id": "dg0cxAVhaYWb",
+          "name": "CookieAnalyticsToggle",
+          "displayName": "CookieAnalyticsToggle",
+          "componentImportPath": "./components/CookieConsent"
         }
       ],
       "customFunctions": []

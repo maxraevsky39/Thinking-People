@@ -68,7 +68,7 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import BtnPrime from "../../BtnPrime"; // plasmic-import: lXQZo507qQoe/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
@@ -82,7 +82,6 @@ import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import
 import CaseCard from "../../CaseCard"; // plasmic-import: aNWZrHM0kBmf/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 import { strapiUrl as $dataTokens_5CArW_strapiUrl } from "./plasmic-data-tokens"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/dataTokens
@@ -228,7 +227,7 @@ export const PlasmicDirections__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicDirections__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   communication?: Flex__<"section">;
   h1?: Flex__<"h1">;
   btnPrime?: Flex__<typeof BtnPrime>;
@@ -253,7 +252,6 @@ export type PlasmicDirections__OverridesType = {
   animatedFilterGrid?: Flex__<typeof AnimatedFilterGrid>;
   caseCard?: Flex__<typeof CaseCard>;
   formSection?: Flex__<typeof FormSection>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultDirectionsProps {}
@@ -408,575 +406,570 @@ function PlasmicDirections__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <section
-            data-plasmic-name={"communication"}
-            data-plasmic-override={overrides.communication}
-            className={classNames("all", sty.communication)}
-            id={"communication"}
-          >
-            <div className={classNames("all", sty.freeBox__k2Ku6)}>
-              <div className={classNames("all", sty.freeBox___0H1Oi)}>
-                <div className={classNames("all", sty.freeBox__bdB1L)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__pCqy1
-                    )}
-                  >
-                    <React.Fragment>
-                      {"LEARNING / " +
-                        ($q.programs.data?.body?.data?.directions?.[0]?.hero
-                          ?.eyebrow ?? "")}
-                    </React.Fragment>
-                  </span>
-                  <h1
-                    data-plasmic-name={"h1"}
-                    data-plasmic-override={overrides.h1}
-                    className={classNames(
-                      "all",
-                      "h1",
-                      "h1__5CArW",
-                      "__wab_text",
-                      sty.h1
-                    )}
-                  >
-                    <React.Fragment>
-                      {$q.programs.data?.body?.data?.directions?.[0]?.hero
-                        ?.title ?? ""}
-                    </React.Fragment>
-                  </h1>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___0RFo6
-                    )}
-                  >
-                    <React.Fragment>
-                      {$q.programs.data?.body?.data?.directions?.[0]?.hero
-                        ?.description ?? ""}
-                    </React.Fragment>
-                  </p>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__5CArW",
-                      sty.link__ivhQ6
-                    )}
-                    component={Link}
-                    href={"#form"}
-                    legacyBehavior={false}
-                    platform={"nextjs"}
-                  >
-                    <BtnPrime
-                      data-plasmic-name={"btnPrime"}
-                      data-plasmic-override={overrides.btnPrime}
-                      className={classNames("__wab_instance", sty.btnPrime)}
-                      link={"#form"}
-                      text={
-                        $q.programs.data?.body?.data?.directions?.[0]?.hero
-                          ?.link?.label ?? ""
-                      }
-                    />
-                  </PlasmicLink__>
-                </div>
-                <div
-                  aria-hidden={"true"}
-                  className={classNames("all", sty.freeBox__al0Iw)}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__clVfM)}
+                label={"pageContent"}
+              >
+                <section
+                  data-plasmic-name={"communication"}
+                  data-plasmic-override={overrides.communication}
+                  className={classNames("all", sty.communication)}
+                  id={"communication"}
                 >
-                  <OptimizedImage
-                    data-plasmic-name={"optimizedImage"}
-                    data-plasmic-override={overrides.optimizedImage}
-                    alt={""}
-                    blurDataURL={(() => {
-                      try {
-                        return $q.programs.data.body.data.directions[0].hero
-                          .image.blurDataURL;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return undefined;
-                        }
-                        throw e;
-                      }
-                    })()}
-                    className={classNames("__wab_instance", sty.optimizedImage)}
-                    fill={false}
-                    format={"auto"}
-                    height={(() => {
-                      try {
-                        return $q.programs.data.body.data.directions[0].hero
-                          .image.height;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return 600;
-                        }
-                        throw e;
-                      }
-                    })()}
-                    loading={"lazy"}
-                    objectFit={"cover"}
-                    objectPosition={"center"}
-                    placeholder={"blur"}
-                    quality={75}
-                    sizes={"(max-width: 768px) 100vw, 50vw"}
-                    src={
-                      $dataTokens_5CArW_strapiUrl +
-                      $q.programs.data.body.data.directions[0]?.hero?.image?.url
-                    }
-                    width={(() => {
-                      try {
-                        return $q.programs.data.body.data.directions[0].hero
-                          .image.width;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return 800;
-                        }
-                        throw e;
-                      }
-                    })()}
-                  />
-                </div>
-              </div>
-              <div className={classNames("all", sty.freeBox__aoEun)}>
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  $q.programs.data?.body?.data?.directions?.[0]?.hero?.items ??
-                    []
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const heroItem = __plasmic_item_0;
-                  const heroIndex = __plasmic_idx_0;
-                  return (
-                    <PlasmicLink__
-                      className={classNames(
-                        "all",
-                        "a",
-                        "a__5CArW",
-                        "__wab_text",
-                        sty.link__rxNxG
-                      )}
-                      component={Link}
-                      href={
-                        heroItem.link?.href ||
-                        heroItem.btnLink ||
-                        "#topic-" + (heroIndex + 1)
-                      }
-                      key={heroIndex}
-                      legacyBehavior={false}
-                      platform={"nextjs"}
-                    >
-                      <React.Fragment>{heroItem.title}</React.Fragment>
-                    </PlasmicLink__>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"challenges"}
-            data-plasmic-override={overrides.challenges}
-            className={classNames("all", sty.challenges)}
-          >
-            <div className={classNames("all", sty.freeBox__h1DFp)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__xRgMf)}
-                title={
-                  $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                    s => s.key === "challenges"
-                  )?.title ?? ""
-                }
-              />
-            </div>
-            <Features4
-              data-plasmic-name={"challengeTabs"}
-              data-plasmic-override={overrides.challengeTabs}
-              animationDuration={300}
-              autoPlay={true}
-              className={classNames("__wab_instance", sty.challengeTabs)}
-              columnGap={48}
-              defaultActiveIndex={0}
-              interval={10000}
-              items={
-                $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
-                  s => s.key === "challenges"
-                )?.groups ?? []
-              }
-              itemsGap={12}
-              mobileBreakpoint={768}
-              mobileLayout={"accordion"}
-              navigationGap={12}
-              navigationWidth={35}
-              panelHeightMode={"tallest"}
-              pauseOnFocus={false}
-              pauseOnHover={true}
-              showDescriptions={false}
-              showIcons={true}
-              showNumbers={true}
-              showProgress={true}
-              stopAfterInteraction={false}
-            />
-          </section>
-          <HowWeWorkSection
-            data-plasmic-name={"howWeWorkSection"}
-            data-plasmic-override={overrides.howWeWorkSection}
-            className={classNames("__wab_instance", sty.howWeWorkSection)}
-          />
-
-          <section
-            data-plasmic-name={"results"}
-            data-plasmic-override={overrides.results}
-            className={classNames("all", sty.results)}
-          >
-            <div className={classNames("all", sty.freeBox__zikZy)}>
-              <div className={classNames("all", sty.freeBox__uNQjQ)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2__gjqFc)}
-                  title={
-                    $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                      s => s.key === "results"
-                    )?.title ?? ""
-                  }
-                  white={true}
-                />
-              </div>
-              <div className={classNames("all", sty.freeBox__xYqx)}>
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                    s => s.key === "results"
-                  )?.groups ?? []
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const resultGroup = __plasmic_item_0;
-                  const resultIndex = __plasmic_idx_0;
-                  return (
-                    <div
-                      className={classNames("all", sty.freeBox__mIk3J)}
-                      key={resultIndex}
-                    >
-                      <h3
-                        className={classNames(
-                          "all",
-                          "h3",
-                          "h3__5CArW",
-                          "__wab_text",
-                          sty.h3__lubXq
-                        )}
+                  <div className={classNames("all", sty.freeBox__k2Ku6)}>
+                    <div className={classNames("all", sty.freeBox___0H1Oi)}>
+                      <div className={classNames("all", sty.freeBox__bdB1L)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__pCqy1
+                          )}
+                        >
+                          <React.Fragment>
+                            {"LEARNING / " +
+                              ($q.programs.data?.body?.data?.directions?.[0]
+                                ?.hero?.eyebrow ?? "")}
+                          </React.Fragment>
+                        </span>
+                        <h1
+                          data-plasmic-name={"h1"}
+                          data-plasmic-override={overrides.h1}
+                          className={classNames(
+                            "all",
+                            "h1",
+                            "h1__5CArW",
+                            "__wab_text",
+                            sty.h1
+                          )}
+                        >
+                          <React.Fragment>
+                            {$q.programs.data?.body?.data?.directions?.[0]?.hero
+                              ?.title ?? ""}
+                          </React.Fragment>
+                        </h1>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___0RFo6
+                          )}
+                        >
+                          <React.Fragment>
+                            {$q.programs.data?.body?.data?.directions?.[0]?.hero
+                              ?.description ?? ""}
+                          </React.Fragment>
+                        </p>
+                        <PlasmicLink__
+                          className={classNames(
+                            "all",
+                            "a",
+                            "a__5CArW",
+                            sty.link__ivhQ6
+                          )}
+                          component={Link}
+                          href={"#form"}
+                          legacyBehavior={false}
+                          platform={"nextjs"}
+                        >
+                          <BtnPrime
+                            data-plasmic-name={"btnPrime"}
+                            data-plasmic-override={overrides.btnPrime}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.btnPrime
+                            )}
+                            link={"#form"}
+                            text={
+                              $q.programs.data?.body?.data?.directions?.[0]
+                                ?.hero?.link?.label ?? ""
+                            }
+                          />
+                        </PlasmicLink__>
+                      </div>
+                      <div
+                        aria-hidden={"true"}
+                        className={classNames("all", sty.freeBox__al0Iw)}
                       >
-                        <React.Fragment>{resultGroup.title}</React.Fragment>
-                      </h3>
+                        <OptimizedImage
+                          data-plasmic-name={"optimizedImage"}
+                          data-plasmic-override={overrides.optimizedImage}
+                          alt={""}
+                          blurDataURL={(() => {
+                            try {
+                              return $q.programs.data.body.data.directions[0]
+                                .hero.image.blurDataURL;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return undefined;
+                              }
+                              throw e;
+                            }
+                          })()}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.optimizedImage
+                          )}
+                          fill={false}
+                          format={"auto"}
+                          height={(() => {
+                            try {
+                              return $q.programs.data.body.data.directions[0]
+                                .hero.image.height;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return 600;
+                              }
+                              throw e;
+                            }
+                          })()}
+                          loading={"lazy"}
+                          objectFit={"cover"}
+                          objectPosition={"center"}
+                          placeholder={"blur"}
+                          quality={75}
+                          sizes={"(max-width: 768px) 100vw, 50vw"}
+                          src={
+                            $dataTokens_5CArW_strapiUrl +
+                            $q.programs.data.body.data.directions[0]?.hero
+                              ?.image?.url
+                          }
+                          width={(() => {
+                            try {
+                              return $q.programs.data.body.data.directions[0]
+                                .hero.image.width;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return 800;
+                              }
+                              throw e;
+                            }
+                          })()}
+                        />
+                      </div>
+                    </div>
+                    <div className={classNames("all", sty.freeBox__aoEun)}>
                       {(_par =>
                         !_par ? [] : Array.isArray(_par) ? _par : [_par])(
-                        resultGroup.cards ?? []
-                      ).map((__plasmic_item_1, __plasmic_idx_1) => {
-                        const resultCard = __plasmic_item_1;
-                        const resultCardIndex = __plasmic_idx_1;
+                        $q.programs.data?.body?.data?.directions?.[0]?.hero
+                          ?.items ?? []
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const heroItem = __plasmic_item_0;
+                        const heroIndex = __plasmic_idx_0;
                         return (
-                          <p
+                          <PlasmicLink__
                             className={classNames(
                               "all",
-                              "p",
-                              "p__5CArW",
+                              "a",
+                              "a__5CArW",
                               "__wab_text",
-                              sty.p__nxY2Y
+                              sty.link__rxNxG
                             )}
-                            key={resultCardIndex}
+                            component={Link}
+                            href={
+                              heroItem.link?.href ||
+                              heroItem.btnLink ||
+                              "#topic-" + (heroIndex + 1)
+                            }
+                            key={heroIndex}
+                            legacyBehavior={false}
+                            platform={"nextjs"}
                           >
-                            <React.Fragment>
-                              {"✓ " +
-                                (resultCard.title ||
-                                  resultCard.description ||
-                                  "")}
-                            </React.Fragment>
-                          </p>
+                            <React.Fragment>{heroItem.title}</React.Fragment>
+                          </PlasmicLink__>
                         );
                       })}
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"programs"}
-            data-plasmic-override={overrides.programs}
-            className={classNames("all", sty.programs)}
-            id={"programs"}
-          >
-            <div className={classNames("all", sty.freeBox__yA4Rc)} id={"topic"}>
-              <div className={classNames("all", sty.freeBox__edF85)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2__iGbuX)}
-                  title={
-                    $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                      s => s.key === "topics"
-                    )?.title ?? ""
-                  }
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"challenges"}
+                  data-plasmic-override={overrides.challenges}
+                  className={classNames("all", sty.challenges)}
+                >
+                  <div className={classNames("all", sty.freeBox__h1DFp)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__xRgMf)}
+                      title={
+                        $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                          s => s.key === "challenges"
+                        )?.title ?? ""
+                      }
+                    />
+                  </div>
+                  <Features4
+                    data-plasmic-name={"challengeTabs"}
+                    data-plasmic-override={overrides.challengeTabs}
+                    animationDuration={300}
+                    autoPlay={true}
+                    className={classNames("__wab_instance", sty.challengeTabs)}
+                    columnGap={48}
+                    defaultActiveIndex={0}
+                    interval={10000}
+                    items={
+                      $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
+                        s => s.key === "challenges"
+                      )?.groups ?? []
+                    }
+                    itemsGap={12}
+                    mobileBreakpoint={768}
+                    mobileLayout={"accordion"}
+                    navigationGap={12}
+                    navigationWidth={35}
+                    panelHeightMode={"tallest"}
+                    pauseOnFocus={false}
+                    pauseOnHover={true}
+                    showDescriptions={false}
+                    showIcons={true}
+                    showNumbers={true}
+                    showProgress={true}
+                    stopAfterInteraction={false}
+                  />
+                </section>
+                <HowWeWorkSection
+                  data-plasmic-name={"howWeWorkSection"}
+                  data-plasmic-override={overrides.howWeWorkSection}
+                  className={classNames("__wab_instance", sty.howWeWorkSection)}
                 />
-              </div>
-              <ScrollSectionHeadings
-                data-plasmic-name={"scrollSectionHeadings"}
-                data-plasmic-override={overrides.scrollSectionHeadings}
-                className={classNames(
-                  "__wab_instance",
-                  sty.scrollSectionHeadings
-                )}
-                columnGap={64}
-                headingWidth={35}
-                headings={
-                  <React.Fragment>
-                    {(_par =>
-                      !_par ? [] : Array.isArray(_par) ? _par : [_par])(
-                      (() => {
-                        try {
-                          return [
-                            {
-                              title: "Assertive Communication",
-                              items: [
-                                "Quality and effectiveness of communication: principles and obstacles",
-                                "Cognitive, emotional, and behavioral traps that hinder communication",
-                                "The nature of assertive communication",
-                                "Balancing assertiveness with emotional sensitivity",
-                                "Analyzing yourself and others: recognizing communication styles and emotional states",
-                                "Building relationships, strengthening boundaries, managing communication",
-                                "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
-                              ]
-                            },
-                            {
-                              title: "Customer-Centric Communication",
-                              items: [
-                                "Trends in client behavior: how has it changed?",
-                                "Managing expectations as a foundation of customer-centricity",
-                                "Explicit and implicit expectations: what's the difference?",
-                                "Inner and outer customer-centricity: how to do both",
-                                "Customer Journey Map: how to apply it to everyday work",
-                                "Managing complaints without losing customer loyalty"
-                              ]
-                            },
-                            {
-                              title: "Negotiation Tools for Today's Context",
-                              items: [
-                                "Effective goal-setting in negotiations",
-                                "Strategic planning: how to plan ahead",
-                                "Understanding your counterparts: how to analyze them",
-                                "Persuasion in negotiation",
-                                "Effective bargaining",
-                                "Countering manipulation and coercion",
-                                "Managing your emotions"
-                              ]
-                            },
-                            {
-                              title: "Effective Persuasion",
-                              items: [
-                                'What is "persuasion"? Two levels of persuasion',
-                                "The psychological foundation for effective persuasion",
-                                "Optimal number of arguments: how many should you choose?",
-                                "How to make your arguments perfectly clear for your audience",
-                                "The secret of logic: how to be sure your speech is logically sound",
-                                "Effective visualization of your persuasion"
-                              ]
-                            },
-                            {
-                              title: "Pitching",
-                              items: [
-                                "What is a pitch? What makes it so unique?",
-                                "Pitch types: idea pitch, founder's pitch, elevator pitch",
-                                "Pitch preparation questions: what to know before you start building your pitch",
-                                "Pitch structure: a step-by-step algorithm",
-                                "Pitching workshop"
-                              ]
-                            },
-                            {
-                              title: "Public Speaking",
-                              items: [
-                                "Analyzing your audience",
-                                "Goal-setting in public speech",
-                                "Structuring your ideas",
-                                "Improving one's delivery: body language, gestures, tone of voice, etc.",
-                                "How to handle any question",
-                                "Online vs. offline public speaking: nuances and how to address them"
-                              ]
-                            }
-                          ];
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return [];
-                          }
-                          throw e;
+
+                <section
+                  data-plasmic-name={"results"}
+                  data-plasmic-override={overrides.results}
+                  className={classNames("all", sty.results)}
+                >
+                  <div className={classNames("all", sty.freeBox__zikZy)}>
+                    <div className={classNames("all", sty.freeBox__uNQjQ)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2__gjqFc)}
+                        title={
+                          $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                            s => s.key === "results"
+                          )?.title ?? ""
                         }
-                      })()
-                    ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                      const currentItem = __plasmic_item_0;
-                      const currentIndex = __plasmic_idx_0;
-                      return (
-                        <h3
-                          className={classNames(
-                            "all",
-                            "h3",
-                            "h3__5CArW",
-                            "__wab_text",
-                            sty.h3__anwdI
-                          )}
-                          key={currentIndex}
-                        >
-                          <React.Fragment>
-                            {(() => {
+                        white={true}
+                      />
+                    </div>
+                    <div className={classNames("all", sty.freeBox__xYqx)}>
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                          s => s.key === "results"
+                        )?.groups ?? []
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const resultGroup = __plasmic_item_0;
+                        const resultIndex = __plasmic_idx_0;
+                        return (
+                          <div
+                            className={classNames("all", sty.freeBox__mIk3J)}
+                            key={resultIndex}
+                          >
+                            <h3
+                              className={classNames(
+                                "all",
+                                "h3",
+                                "h3__5CArW",
+                                "__wab_text",
+                                sty.h3__lubXq
+                              )}
+                            >
+                              <React.Fragment>
+                                {resultGroup.title}
+                              </React.Fragment>
+                            </h3>
+                            {(_par =>
+                              !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                              resultGroup.cards ?? []
+                            ).map((__plasmic_item_1, __plasmic_idx_1) => {
+                              const resultCard = __plasmic_item_1;
+                              const resultCardIndex = __plasmic_idx_1;
+                              return (
+                                <p
+                                  className={classNames(
+                                    "all",
+                                    "p",
+                                    "p__5CArW",
+                                    "__wab_text",
+                                    sty.p__nxY2Y
+                                  )}
+                                  key={resultCardIndex}
+                                >
+                                  <React.Fragment>
+                                    {"✓ " +
+                                      (resultCard.title ||
+                                        resultCard.description ||
+                                        "")}
+                                  </React.Fragment>
+                                </p>
+                              );
+                            })}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"programs"}
+                  data-plasmic-override={overrides.programs}
+                  className={classNames("all", sty.programs)}
+                  id={"programs"}
+                >
+                  <div
+                    className={classNames("all", sty.freeBox__yA4Rc)}
+                    id={"topic"}
+                  >
+                    <div className={classNames("all", sty.freeBox__edF85)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2__iGbuX)}
+                        title={
+                          $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                            s => s.key === "topics"
+                          )?.title ?? ""
+                        }
+                      />
+                    </div>
+                    <ScrollSectionHeadings
+                      data-plasmic-name={"scrollSectionHeadings"}
+                      data-plasmic-override={overrides.scrollSectionHeadings}
+                      className={classNames(
+                        "__wab_instance",
+                        sty.scrollSectionHeadings
+                      )}
+                      columnGap={64}
+                      headingWidth={35}
+                      headings={
+                        <React.Fragment>
+                          {(_par =>
+                            !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                            (() => {
                               try {
-                                return currentItem.title;
+                                return [
+                                  {
+                                    title: "Assertive Communication",
+                                    items: [
+                                      "Quality and effectiveness of communication: principles and obstacles",
+                                      "Cognitive, emotional, and behavioral traps that hinder communication",
+                                      "The nature of assertive communication",
+                                      "Balancing assertiveness with emotional sensitivity",
+                                      "Analyzing yourself and others: recognizing communication styles and emotional states",
+                                      "Building relationships, strengthening boundaries, managing communication",
+                                      "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
+                                    ]
+                                  },
+                                  {
+                                    title: "Customer-Centric Communication",
+                                    items: [
+                                      "Trends in client behavior: how has it changed?",
+                                      "Managing expectations as a foundation of customer-centricity",
+                                      "Explicit and implicit expectations: what's the difference?",
+                                      "Inner and outer customer-centricity: how to do both",
+                                      "Customer Journey Map: how to apply it to everyday work",
+                                      "Managing complaints without losing customer loyalty"
+                                    ]
+                                  },
+                                  {
+                                    title:
+                                      "Negotiation Tools for Today's Context",
+                                    items: [
+                                      "Effective goal-setting in negotiations",
+                                      "Strategic planning: how to plan ahead",
+                                      "Understanding your counterparts: how to analyze them",
+                                      "Persuasion in negotiation",
+                                      "Effective bargaining",
+                                      "Countering manipulation and coercion",
+                                      "Managing your emotions"
+                                    ]
+                                  },
+                                  {
+                                    title: "Effective Persuasion",
+                                    items: [
+                                      'What is "persuasion"? Two levels of persuasion',
+                                      "The psychological foundation for effective persuasion",
+                                      "Optimal number of arguments: how many should you choose?",
+                                      "How to make your arguments perfectly clear for your audience",
+                                      "The secret of logic: how to be sure your speech is logically sound",
+                                      "Effective visualization of your persuasion"
+                                    ]
+                                  },
+                                  {
+                                    title: "Pitching",
+                                    items: [
+                                      "What is a pitch? What makes it so unique?",
+                                      "Pitch types: idea pitch, founder's pitch, elevator pitch",
+                                      "Pitch preparation questions: what to know before you start building your pitch",
+                                      "Pitch structure: a step-by-step algorithm",
+                                      "Pitching workshop"
+                                    ]
+                                  },
+                                  {
+                                    title: "Public Speaking",
+                                    items: [
+                                      "Analyzing your audience",
+                                      "Goal-setting in public speech",
+                                      "Structuring your ideas",
+                                      "Improving one's delivery: body language, gestures, tone of voice, etc.",
+                                      "How to handle any question",
+                                      "Online vs. offline public speaking: nuances and how to address them"
+                                    ]
+                                  }
+                                ];
                               } catch (e) {
                                 if (
                                   e instanceof TypeError ||
                                   e?.plasmicType === "PlasmicUndefinedDataError"
                                 ) {
-                                  return "Section 1";
+                                  return [];
                                 }
                                 throw e;
                               }
-                            })()}
-                          </React.Fragment>
-                        </h3>
-                      );
-                    })}
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text___167Mg
-                      )}
-                    >
-                      {"Section 2"}
-                    </div>
-                    <div
-                      className={classNames(
-                        "all",
-                        "__wab_text",
-                        sty.text___0Ydev
-                      )}
-                    >
-                      {"Section 3"}
-                    </div>
-                  </React.Fragment>
-                }
-                mobileBreakpoint={767}
-                mobileHeadingGap={24}
-                sectionGap={32}
-                sections={(_par =>
-                  !_par ? [] : Array.isArray(_par) ? _par : [_par])(
-                  (() => {
-                    try {
-                      return [
-                        {
-                          title: "Assertive Communication",
-                          items: [
-                            "Quality and effectiveness of communication: principles and obstacles",
-                            "Cognitive, emotional, and behavioral traps that hinder communication",
-                            "The nature of assertive communication",
-                            "Balancing assertiveness with emotional sensitivity",
-                            "Analyzing yourself and others: recognizing communication styles and emotional states",
-                            "Building relationships, strengthening boundaries, managing communication",
-                            "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
-                          ]
-                        },
-                        {
-                          title: "Customer-Centric Communication",
-                          items: [
-                            "Trends in client behavior: how has it changed?",
-                            "Managing expectations as a foundation of customer-centricity",
-                            "Explicit and implicit expectations: what's the difference?",
-                            "Inner and outer customer-centricity: how to do both",
-                            "Customer Journey Map: how to apply it to everyday work",
-                            "Managing complaints without losing customer loyalty"
-                          ]
-                        },
-                        {
-                          title: "Negotiation Tools for Today's Context",
-                          items: [
-                            "Effective goal-setting in negotiations",
-                            "Strategic planning: how to plan ahead",
-                            "Understanding your counterparts: how to analyze them",
-                            "Persuasion in negotiation",
-                            "Effective bargaining",
-                            "Countering manipulation and coercion",
-                            "Managing your emotions"
-                          ]
-                        },
-                        {
-                          title: "Effective Persuasion",
-                          items: [
-                            'What is "persuasion"? Two levels of persuasion',
-                            "The psychological foundation for effective persuasion",
-                            "Optimal number of arguments: how many should you choose?",
-                            "How to make your arguments perfectly clear for your audience",
-                            "The secret of logic: how to be sure your speech is logically sound",
-                            "Effective visualization of your persuasion"
-                          ]
-                        },
-                        {
-                          title: "Pitching",
-                          items: [
-                            "What is a pitch? What makes it so unique?",
-                            "Pitch types: idea pitch, founder's pitch, elevator pitch",
-                            "Pitch preparation questions: what to know before you start building your pitch",
-                            "Pitch structure: a step-by-step algorithm",
-                            "Pitching workshop"
-                          ]
-                        },
-                        {
-                          title: "Public Speaking",
-                          items: [
-                            "Analyzing your audience",
-                            "Goal-setting in public speech",
-                            "Structuring your ideas",
-                            "Improving one's delivery: body language, gestures, tone of voice, etc.",
-                            "How to handle any question",
-                            "Online vs. offline public speaking: nuances and how to address them"
-                          ]
-                        }
-                      ];
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return [];
+                            })()
+                          ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                            const currentItem = __plasmic_item_0;
+                            const currentIndex = __plasmic_idx_0;
+                            return (
+                              <h3
+                                className={classNames(
+                                  "all",
+                                  "h3",
+                                  "h3__5CArW",
+                                  "__wab_text",
+                                  sty.h3__anwdI
+                                )}
+                                key={currentIndex}
+                              >
+                                <React.Fragment>
+                                  {(() => {
+                                    try {
+                                      return currentItem.title;
+                                    } catch (e) {
+                                      if (
+                                        e instanceof TypeError ||
+                                        e?.plasmicType ===
+                                          "PlasmicUndefinedDataError"
+                                      ) {
+                                        return "Section 1";
+                                      }
+                                      throw e;
+                                    }
+                                  })()}
+                                </React.Fragment>
+                              </h3>
+                            );
+                          })}
+                          <div
+                            className={classNames(
+                              "all",
+                              "__wab_text",
+                              sty.text___167Mg
+                            )}
+                          >
+                            {"Section 2"}
+                          </div>
+                          <div
+                            className={classNames(
+                              "all",
+                              "__wab_text",
+                              sty.text___0Ydev
+                            )}
+                          >
+                            {"Section 3"}
+                          </div>
+                        </React.Fragment>
                       }
-                      throw e;
-                    }
-                  })()
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const currentItem = __plasmic_item_0;
-                  const currentIndex = __plasmic_idx_0;
-                  return (
-                    <div
-                      className={classNames("all", sty.freeBox___8FDSx)}
-                      key={currentIndex}
-                    >
-                      {(_par =>
+                      mobileBreakpoint={767}
+                      mobileHeadingGap={24}
+                      sectionGap={32}
+                      sections={(_par =>
                         !_par ? [] : Array.isArray(_par) ? _par : [_par])(
                         (() => {
                           try {
-                            return currentItem.items;
+                            return [
+                              {
+                                title: "Assertive Communication",
+                                items: [
+                                  "Quality and effectiveness of communication: principles and obstacles",
+                                  "Cognitive, emotional, and behavioral traps that hinder communication",
+                                  "The nature of assertive communication",
+                                  "Balancing assertiveness with emotional sensitivity",
+                                  "Analyzing yourself and others: recognizing communication styles and emotional states",
+                                  "Building relationships, strengthening boundaries, managing communication",
+                                  "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
+                                ]
+                              },
+                              {
+                                title: "Customer-Centric Communication",
+                                items: [
+                                  "Trends in client behavior: how has it changed?",
+                                  "Managing expectations as a foundation of customer-centricity",
+                                  "Explicit and implicit expectations: what's the difference?",
+                                  "Inner and outer customer-centricity: how to do both",
+                                  "Customer Journey Map: how to apply it to everyday work",
+                                  "Managing complaints without losing customer loyalty"
+                                ]
+                              },
+                              {
+                                title: "Negotiation Tools for Today's Context",
+                                items: [
+                                  "Effective goal-setting in negotiations",
+                                  "Strategic planning: how to plan ahead",
+                                  "Understanding your counterparts: how to analyze them",
+                                  "Persuasion in negotiation",
+                                  "Effective bargaining",
+                                  "Countering manipulation and coercion",
+                                  "Managing your emotions"
+                                ]
+                              },
+                              {
+                                title: "Effective Persuasion",
+                                items: [
+                                  'What is "persuasion"? Two levels of persuasion',
+                                  "The psychological foundation for effective persuasion",
+                                  "Optimal number of arguments: how many should you choose?",
+                                  "How to make your arguments perfectly clear for your audience",
+                                  "The secret of logic: how to be sure your speech is logically sound",
+                                  "Effective visualization of your persuasion"
+                                ]
+                              },
+                              {
+                                title: "Pitching",
+                                items: [
+                                  "What is a pitch? What makes it so unique?",
+                                  "Pitch types: idea pitch, founder's pitch, elevator pitch",
+                                  "Pitch preparation questions: what to know before you start building your pitch",
+                                  "Pitch structure: a step-by-step algorithm",
+                                  "Pitching workshop"
+                                ]
+                              },
+                              {
+                                title: "Public Speaking",
+                                items: [
+                                  "Analyzing your audience",
+                                  "Goal-setting in public speech",
+                                  "Structuring your ideas",
+                                  "Improving one's delivery: body language, gestures, tone of voice, etc.",
+                                  "How to handle any question",
+                                  "Online vs. offline public speaking: nuances and how to address them"
+                                ]
+                              }
+                            ];
                           } catch (e) {
                             if (
                               e instanceof TypeError ||
@@ -987,118 +980,108 @@ function PlasmicDirections__RenderFunc(props: {
                             throw e;
                           }
                         })()
-                      ).map((__plasmic_item_1, __plasmic_idx_1) => {
-                        const currentItem = __plasmic_item_1;
-                        const currentIndex = __plasmic_idx_1;
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const currentItem = __plasmic_item_0;
+                        const currentIndex = __plasmic_idx_0;
                         return (
                           <div
-                            className={classNames(
-                              "all",
-                              "__wab_text",
-                              sty.text__hnR2N
-                            )}
+                            className={classNames("all", sty.freeBox___8FDSx)}
                             key={currentIndex}
                           >
-                            <React.Fragment>
-                              {(() => {
+                            {(_par =>
+                              !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                              (() => {
                                 try {
-                                  return currentItem;
+                                  return currentItem.items;
                                 } catch (e) {
                                   if (
                                     e instanceof TypeError ||
                                     e?.plasmicType ===
                                       "PlasmicUndefinedDataError"
                                   ) {
-                                    return "Section 1 \u2014 item 1";
+                                    return [];
                                   }
                                   throw e;
                                 }
-                              })()}
-                            </React.Fragment>
+                              })()
+                            ).map((__plasmic_item_1, __plasmic_idx_1) => {
+                              const currentItem = __plasmic_item_1;
+                              const currentIndex = __plasmic_idx_1;
+                              return (
+                                <div
+                                  className={classNames(
+                                    "all",
+                                    "__wab_text",
+                                    sty.text__hnR2N
+                                  )}
+                                  key={currentIndex}
+                                >
+                                  <React.Fragment>
+                                    {(() => {
+                                      try {
+                                        return currentItem;
+                                      } catch (e) {
+                                        if (
+                                          e instanceof TypeError ||
+                                          e?.plasmicType ===
+                                            "PlasmicUndefinedDataError"
+                                        ) {
+                                          return "Section 1 \u2014 item 1";
+                                        }
+                                        throw e;
+                                      }
+                                    })()}
+                                  </React.Fragment>
+                                </div>
+                              );
+                            })}
                           </div>
                         );
                       })}
-                    </div>
-                  );
-                })}
-                stickyTop={96}
-                switchPoint={0}
-                transitionDuration={0.35}
-              />
+                      stickyTop={96}
+                      switchPoint={0}
+                      transitionDuration={0.35}
+                    />
 
-              <ScrollStack
-                data-plasmic-name={"scrollStack"}
-                data-plasmic-override={overrides.scrollStack}
-                blur={4}
-                borderRadius={24}
-                cardHeight={45}
-                cardWidth={1400}
-                className={classNames("__wab_instance", sty.scrollStack)}
-                depth={3}
-                dim={0}
-                disabled={false}
-                flowGap={24}
-                fullWidth={true}
-                listGap={24}
-                mobileBreakpoint={767}
-                mobileMode={"list"}
-                peek={26}
-                perspective={1400}
-                previewInEditor={false}
-                respectReducedMotion={true}
-                scaleStep={0.1}
-                scrollLength={0.7}
-                scrollMode={"flow"}
-                showCounter={false}
-                showProgress={false}
-                sidePadding={0}
-                smooth={0.16}
-                stickyTop={160}
-                variant={"deck"}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  (() => {
-                    try {
-                      return (
-                        $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
-                          s => s.key === "topics"
-                        )?.groups ?? []
-                      );
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return [];
-                      }
-                      throw e;
-                    }
-                  })()
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const currentItem = __plasmic_item_0;
-                  const currentIndex = __plasmic_idx_0;
-                  return (
-                    <ScrollStackCard
-                      data-plasmic-name={"scrollStackCard"}
-                      data-plasmic-override={overrides.scrollStackCard}
-                      className={classNames(
-                        "__wab_instance",
-                        sty.scrollStackCard
-                      )}
-                      key={currentIndex}
+                    <ScrollStack
+                      data-plasmic-name={"scrollStack"}
+                      data-plasmic-override={overrides.scrollStack}
+                      blur={4}
+                      borderRadius={24}
+                      cardHeight={45}
+                      cardWidth={1400}
+                      className={classNames("__wab_instance", sty.scrollStack)}
+                      depth={3}
+                      dim={0}
+                      disabled={false}
+                      flowGap={24}
+                      fullWidth={true}
+                      listGap={24}
+                      mobileBreakpoint={767}
+                      mobileMode={"list"}
+                      peek={26}
+                      perspective={1400}
+                      previewInEditor={false}
+                      respectReducedMotion={true}
+                      scaleStep={0.1}
+                      scrollLength={0.7}
+                      scrollMode={"flow"}
+                      showCounter={false}
+                      showProgress={false}
+                      sidePadding={0}
+                      smooth={0.16}
+                      stickyTop={160}
+                      variant={"deck"}
                     >
-                      <ProgramTopic
-                        data-plasmic-name={"programTopic"}
-                        data-plasmic-override={overrides.programTopic}
-                        className={classNames(
-                          "__wab_instance",
-                          sty.programTopic
-                        )}
-                        currentIndex={currentIndex}
-                        currentItem={currentItem}
-                        odd={(() => {
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        (() => {
                           try {
-                            return currentIndex % 2 === 0;
+                            return (
+                              $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
+                                s => s.key === "topics"
+                              )?.groups ?? []
+                            );
                           } catch (e) {
                             if (
                               e instanceof TypeError ||
@@ -1108,872 +1091,933 @@ function PlasmicDirections__RenderFunc(props: {
                             }
                             throw e;
                           }
-                        })()}
-                      />
-                    </ScrollStackCard>
-                  );
-                })}
-              </ScrollStack>
-              <div
-                data-plasmic-name={"programTopic2"}
-                data-plasmic-override={overrides.programTopic2}
-                className={classNames("all", sty.programTopic2)}
-                id={"topic-2"}
-              >
-                <div className={classNames("all", sty.freeBox__mFsbM)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__qVHo
-                    )}
-                  >
-                    {"02"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__ki8D6
-                    )}
-                  >
-                    {"Customer-Centric Communication"}
-                  </h3>
-                </div>
-                <div className={classNames("all", sty.freeBox__hywCn)}>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___7Haf
-                    )}
-                  >
-                    {"Trends in client behavior: how has it changed?"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__fLnK
-                    )}
-                  >
-                    {
-                      "Managing expectations as a foundation of customer-centricity"
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__b7VgS
-                    )}
-                  >
-                    {
-                      "Explicit and implicit expectations: what's the difference?"
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___8Vo6I
-                    )}
-                  >
-                    {"Inner and outer customer-centricity: how to do both"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__euq5I
-                    )}
-                  >
-                    {"Customer Journey Map: how to apply it to everyday work"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__caP2Q
-                    )}
-                  >
-                    {"Managing complaints without losing customer loyalty"}
-                  </p>
-                </div>
-              </div>
-              <div
-                data-plasmic-name={"programTopic3"}
-                data-plasmic-override={overrides.programTopic3}
-                className={classNames("all", sty.programTopic3)}
-                id={"topic-3"}
-              >
-                <div className={classNames("all", sty.freeBox__rJffi)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__eDrjW
-                    )}
-                  >
-                    {"03"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__iKzC
-                    )}
-                  >
-                    {"Negotiation Tools for Today's Context"}
-                  </h3>
-                </div>
-                <div className={classNames("all", sty.freeBox__jsN)}>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__u60Ef
-                    )}
-                  >
-                    {"Effective goal-setting in negotiations"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__cVFtT
-                    )}
-                  >
-                    {"Strategic planning: how to plan ahead"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__qZImt
-                    )}
-                  >
-                    {"Understanding your counterparts: how to analyze them"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__fSeqM
-                    )}
-                  >
-                    {"Persuasion in negotiation"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__o3MU
-                    )}
-                  >
-                    {"Effective bargaining"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__izv7E
-                    )}
-                  >
-                    {"Countering manipulation and coercion"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__yq5Ye
-                    )}
-                  >
-                    {"Managing your emotions"}
-                  </p>
-                </div>
-              </div>
-              <div
-                data-plasmic-name={"programTopic4"}
-                data-plasmic-override={overrides.programTopic4}
-                className={classNames("all", sty.programTopic4)}
-                id={"topic-4"}
-              >
-                <div className={classNames("all", sty.freeBox__d1ZSt)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__gjgg4
-                    )}
-                  >
-                    {"04"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__j0JAz
-                    )}
-                  >
-                    {"Effective Persuasion"}
-                  </h3>
-                </div>
-                <div className={classNames("all", sty.freeBox__aXnD)}>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__tfNpc
-                    )}
-                  >
-                    {'What is "persuasion"? Two levels of persuasion'}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__ltlzu
-                    )}
-                  >
-                    {"The psychological foundation for effective persuasion"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__u6APw
-                    )}
-                  >
-                    {"Optimal number of arguments: how many should you choose?"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__zmnwg
-                    )}
-                  >
-                    {
-                      "How to make your arguments perfectly clear for your audience"
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__hFmQ
-                    )}
-                  >
-                    {
-                      "The secret of logic: how to be sure your speech is logically sound"
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__nRj
-                    )}
-                  >
-                    {"Effective visualization of your persuasion"}
-                  </p>
-                </div>
-              </div>
-              <div
-                data-plasmic-name={"programTopic5"}
-                data-plasmic-override={overrides.programTopic5}
-                className={classNames("all", sty.programTopic5)}
-                id={"topic-5"}
-              >
-                <div className={classNames("all", sty.freeBox__vdQxd)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__gCmb0
-                    )}
-                  >
-                    {"05"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__qvj3A
-                    )}
-                  >
-                    {"Pitching"}
-                  </h3>
-                </div>
-                <div className={classNames("all", sty.freeBox__vOq)}>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__dlBcS
-                    )}
-                  >
-                    {"What is a pitch? What makes it so unique?"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___5T0JO
-                    )}
-                  >
-                    {"Pitch types: idea pitch, founder's pitch, elevator pitch"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__p8ZqQ
-                    )}
-                  >
-                    {
-                      "Pitch preparation questions: what to know before you start building your pitch"
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__osVdv
-                    )}
-                  >
-                    {"Pitch structure: a step-by-step algorithm"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p___1Yjx1
-                    )}
-                  >
-                    {"Pitching workshop"}
-                  </p>
-                </div>
-              </div>
-              <div
-                data-plasmic-name={"programTopic6"}
-                data-plasmic-override={overrides.programTopic6}
-                className={classNames("all", sty.programTopic6)}
-                id={"topic-6"}
-              >
-                <div className={classNames("all", sty.freeBox__nBeKm)}>
-                  <span
-                    className={classNames(
-                      "all",
-                      "span",
-                      "span__5CArW",
-                      "__wab_text",
-                      sty.span__u8YuX
-                    )}
-                  >
-                    {"06"}
-                  </span>
-                  <h3
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.h3__j04Bp
-                    )}
-                  >
-                    {"Public Speaking"}
-                  </h3>
-                </div>
-                <div className={classNames("all", sty.freeBox__oAwBp)}>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__fYH4
-                    )}
-                  >
-                    {"Analyzing your audience"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__peS2W
-                    )}
-                  >
-                    {"Goal-setting in public speech"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__zEkVg
-                    )}
-                  >
-                    {"Structuring your ideas"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__pRsmy
-                    )}
-                  >
-                    {
-                      "Improving one's delivery: body language, gestures, tone of voice, etc."
-                    }
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__kP9G
-                    )}
-                  >
-                    {"How to handle any question"}
-                  </p>
-                  <p
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.p__utJWe
-                    )}
-                  >
-                    {
-                      "Online vs. offline public speaking: nuances and how to address them"
-                    }
-                  </p>
-                </div>
-              </div>
-              <div className={classNames("all", sty.freeBox__dYpor)}>
-                <div className={classNames("all", sty.freeBox__ttloe)}>
-                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                    (() => {
-                      try {
-                        return [
+                        })()
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const currentItem = __plasmic_item_0;
+                        const currentIndex = __plasmic_idx_0;
+                        return (
+                          <ScrollStackCard
+                            data-plasmic-name={"scrollStackCard"}
+                            data-plasmic-override={overrides.scrollStackCard}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.scrollStackCard
+                            )}
+                            key={currentIndex}
+                          >
+                            <ProgramTopic
+                              data-plasmic-name={"programTopic"}
+                              data-plasmic-override={overrides.programTopic}
+                              className={classNames(
+                                "__wab_instance",
+                                sty.programTopic
+                              )}
+                              currentIndex={currentIndex}
+                              currentItem={currentItem}
+                              odd={(() => {
+                                try {
+                                  return currentIndex % 2 === 0;
+                                } catch (e) {
+                                  if (
+                                    e instanceof TypeError ||
+                                    e?.plasmicType ===
+                                      "PlasmicUndefinedDataError"
+                                  ) {
+                                    return [];
+                                  }
+                                  throw e;
+                                }
+                              })()}
+                            />
+                          </ScrollStackCard>
+                        );
+                      })}
+                    </ScrollStack>
+                    <div
+                      data-plasmic-name={"programTopic2"}
+                      data-plasmic-override={overrides.programTopic2}
+                      className={classNames("all", sty.programTopic2)}
+                      id={"topic-2"}
+                    >
+                      <div className={classNames("all", sty.freeBox__mFsbM)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__qVHo
+                          )}
+                        >
+                          {"02"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__ki8D6
+                          )}
+                        >
+                          {"Customer-Centric Communication"}
+                        </h3>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__hywCn)}>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___7Haf
+                          )}
+                        >
+                          {"Trends in client behavior: how has it changed?"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__fLnK
+                          )}
+                        >
                           {
-                            title: "Assertive Communication",
-                            items: [
-                              "Quality and effectiveness of communication: principles and obstacles",
-                              "Cognitive, emotional, and behavioral traps that hinder communication",
-                              "The nature of assertive communication",
-                              "Balancing assertiveness with emotional sensitivity",
-                              "Analyzing yourself and others: recognizing communication styles and emotional states",
-                              "Building relationships, strengthening boundaries, managing communication",
-                              "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
-                            ]
-                          },
-                          {
-                            title: "Customer-Centric Communication",
-                            items: [
-                              "Trends in client behavior: how has it changed?",
-                              "Managing expectations as a foundation of customer-centricity",
-                              "Explicit and implicit expectations: what's the difference?",
-                              "Inner and outer customer-centricity: how to do both",
-                              "Customer Journey Map: how to apply it to everyday work",
-                              "Managing complaints without losing customer loyalty"
-                            ]
-                          },
-                          {
-                            title: "Negotiation Tools for Today's Context",
-                            items: [
-                              "Effective goal-setting in negotiations",
-                              "Strategic planning: how to plan ahead",
-                              "Understanding your counterparts: how to analyze them",
-                              "Persuasion in negotiation",
-                              "Effective bargaining",
-                              "Countering manipulation and coercion",
-                              "Managing your emotions"
-                            ]
-                          },
-                          {
-                            title: "Effective Persuasion",
-                            items: [
-                              'What is "persuasion"? Two levels of persuasion',
-                              "The psychological foundation for effective persuasion",
-                              "Optimal number of arguments: how many should you choose?",
-                              "How to make your arguments perfectly clear for your audience",
-                              "The secret of logic: how to be sure your speech is logically sound",
-                              "Effective visualization of your persuasion"
-                            ]
-                          },
-                          {
-                            title: "Pitching",
-                            items: [
-                              "What is a pitch? What makes it so unique?",
-                              "Pitch types: idea pitch, founder's pitch, elevator pitch",
-                              "Pitch preparation questions: what to know before you start building your pitch",
-                              "Pitch structure: a step-by-step algorithm",
-                              "Pitching workshop"
-                            ]
-                          },
-                          {
-                            title: "Public Speaking",
-                            items: [
-                              "Analyzing your audience",
-                              "Goal-setting in public speech",
-                              "Structuring your ideas",
-                              "Improving one's delivery: body language, gestures, tone of voice, etc.",
-                              "How to handle any question",
-                              "Online vs. offline public speaking: nuances and how to address them"
-                            ]
+                            "Managing expectations as a foundation of customer-centricity"
                           }
-                        ];
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return [];
-                        }
-                        throw e;
-                      }
-                    })()
-                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                    const currentItem = __plasmic_item_0;
-                    const currentIndex = __plasmic_idx_0;
-                    return (
-                      <h3
-                        className={classNames(
-                          "all",
-                          "h3",
-                          "h3__5CArW",
-                          "__wab_text",
-                          sty.h3__tdpF
-                        )}
-                        key={currentIndex}
-                      >
-                        <React.Fragment>
-                          {(() => {
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__b7VgS
+                          )}
+                        >
+                          {
+                            "Explicit and implicit expectations: what's the difference?"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___8Vo6I
+                          )}
+                        >
+                          {
+                            "Inner and outer customer-centricity: how to do both"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__euq5I
+                          )}
+                        >
+                          {
+                            "Customer Journey Map: how to apply it to everyday work"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__caP2Q
+                          )}
+                        >
+                          {
+                            "Managing complaints without losing customer loyalty"
+                          }
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      data-plasmic-name={"programTopic3"}
+                      data-plasmic-override={overrides.programTopic3}
+                      className={classNames("all", sty.programTopic3)}
+                      id={"topic-3"}
+                    >
+                      <div className={classNames("all", sty.freeBox__rJffi)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__eDrjW
+                          )}
+                        >
+                          {"03"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__iKzC
+                          )}
+                        >
+                          {"Negotiation Tools for Today's Context"}
+                        </h3>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__jsN)}>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__u60Ef
+                          )}
+                        >
+                          {"Effective goal-setting in negotiations"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__cVFtT
+                          )}
+                        >
+                          {"Strategic planning: how to plan ahead"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__qZImt
+                          )}
+                        >
+                          {
+                            "Understanding your counterparts: how to analyze them"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__fSeqM
+                          )}
+                        >
+                          {"Persuasion in negotiation"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__o3MU
+                          )}
+                        >
+                          {"Effective bargaining"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__izv7E
+                          )}
+                        >
+                          {"Countering manipulation and coercion"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__yq5Ye
+                          )}
+                        >
+                          {"Managing your emotions"}
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      data-plasmic-name={"programTopic4"}
+                      data-plasmic-override={overrides.programTopic4}
+                      className={classNames("all", sty.programTopic4)}
+                      id={"topic-4"}
+                    >
+                      <div className={classNames("all", sty.freeBox__d1ZSt)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__gjgg4
+                          )}
+                        >
+                          {"04"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__j0JAz
+                          )}
+                        >
+                          {"Effective Persuasion"}
+                        </h3>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__aXnD)}>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__tfNpc
+                          )}
+                        >
+                          {'What is "persuasion"? Two levels of persuasion'}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__ltlzu
+                          )}
+                        >
+                          {
+                            "The psychological foundation for effective persuasion"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__u6APw
+                          )}
+                        >
+                          {
+                            "Optimal number of arguments: how many should you choose?"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__zmnwg
+                          )}
+                        >
+                          {
+                            "How to make your arguments perfectly clear for your audience"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__hFmQ
+                          )}
+                        >
+                          {
+                            "The secret of logic: how to be sure your speech is logically sound"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__nRj
+                          )}
+                        >
+                          {"Effective visualization of your persuasion"}
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      data-plasmic-name={"programTopic5"}
+                      data-plasmic-override={overrides.programTopic5}
+                      className={classNames("all", sty.programTopic5)}
+                      id={"topic-5"}
+                    >
+                      <div className={classNames("all", sty.freeBox__vdQxd)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__gCmb0
+                          )}
+                        >
+                          {"05"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__qvj3A
+                          )}
+                        >
+                          {"Pitching"}
+                        </h3>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__vOq)}>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__dlBcS
+                          )}
+                        >
+                          {"What is a pitch? What makes it so unique?"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___5T0JO
+                          )}
+                        >
+                          {
+                            "Pitch types: idea pitch, founder's pitch, elevator pitch"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__p8ZqQ
+                          )}
+                        >
+                          {
+                            "Pitch preparation questions: what to know before you start building your pitch"
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__osVdv
+                          )}
+                        >
+                          {"Pitch structure: a step-by-step algorithm"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p___1Yjx1
+                          )}
+                        >
+                          {"Pitching workshop"}
+                        </p>
+                      </div>
+                    </div>
+                    <div
+                      data-plasmic-name={"programTopic6"}
+                      data-plasmic-override={overrides.programTopic6}
+                      className={classNames("all", sty.programTopic6)}
+                      id={"topic-6"}
+                    >
+                      <div className={classNames("all", sty.freeBox__nBeKm)}>
+                        <span
+                          className={classNames(
+                            "all",
+                            "span",
+                            "span__5CArW",
+                            "__wab_text",
+                            sty.span__u8YuX
+                          )}
+                        >
+                          {"06"}
+                        </span>
+                        <h3
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.h3__j04Bp
+                          )}
+                        >
+                          {"Public Speaking"}
+                        </h3>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__oAwBp)}>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__fYH4
+                          )}
+                        >
+                          {"Analyzing your audience"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__peS2W
+                          )}
+                        >
+                          {"Goal-setting in public speech"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__zEkVg
+                          )}
+                        >
+                          {"Structuring your ideas"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__pRsmy
+                          )}
+                        >
+                          {
+                            "Improving one's delivery: body language, gestures, tone of voice, etc."
+                          }
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__kP9G
+                          )}
+                        >
+                          {"How to handle any question"}
+                        </p>
+                        <p
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.p__utJWe
+                          )}
+                        >
+                          {
+                            "Online vs. offline public speaking: nuances and how to address them"
+                          }
+                        </p>
+                      </div>
+                    </div>
+                    <div className={classNames("all", sty.freeBox__dYpor)}>
+                      <div className={classNames("all", sty.freeBox__ttloe)}>
+                        {(_par =>
+                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                          (() => {
                             try {
-                              return currentItem.title;
+                              return [
+                                {
+                                  title: "Assertive Communication",
+                                  items: [
+                                    "Quality and effectiveness of communication: principles and obstacles",
+                                    "Cognitive, emotional, and behavioral traps that hinder communication",
+                                    "The nature of assertive communication",
+                                    "Balancing assertiveness with emotional sensitivity",
+                                    "Analyzing yourself and others: recognizing communication styles and emotional states",
+                                    "Building relationships, strengthening boundaries, managing communication",
+                                    "Tools for managing communication: empathic listening, feedback, and tools for influencing others"
+                                  ]
+                                },
+                                {
+                                  title: "Customer-Centric Communication",
+                                  items: [
+                                    "Trends in client behavior: how has it changed?",
+                                    "Managing expectations as a foundation of customer-centricity",
+                                    "Explicit and implicit expectations: what's the difference?",
+                                    "Inner and outer customer-centricity: how to do both",
+                                    "Customer Journey Map: how to apply it to everyday work",
+                                    "Managing complaints without losing customer loyalty"
+                                  ]
+                                },
+                                {
+                                  title:
+                                    "Negotiation Tools for Today's Context",
+                                  items: [
+                                    "Effective goal-setting in negotiations",
+                                    "Strategic planning: how to plan ahead",
+                                    "Understanding your counterparts: how to analyze them",
+                                    "Persuasion in negotiation",
+                                    "Effective bargaining",
+                                    "Countering manipulation and coercion",
+                                    "Managing your emotions"
+                                  ]
+                                },
+                                {
+                                  title: "Effective Persuasion",
+                                  items: [
+                                    'What is "persuasion"? Two levels of persuasion',
+                                    "The psychological foundation for effective persuasion",
+                                    "Optimal number of arguments: how many should you choose?",
+                                    "How to make your arguments perfectly clear for your audience",
+                                    "The secret of logic: how to be sure your speech is logically sound",
+                                    "Effective visualization of your persuasion"
+                                  ]
+                                },
+                                {
+                                  title: "Pitching",
+                                  items: [
+                                    "What is a pitch? What makes it so unique?",
+                                    "Pitch types: idea pitch, founder's pitch, elevator pitch",
+                                    "Pitch preparation questions: what to know before you start building your pitch",
+                                    "Pitch structure: a step-by-step algorithm",
+                                    "Pitching workshop"
+                                  ]
+                                },
+                                {
+                                  title: "Public Speaking",
+                                  items: [
+                                    "Analyzing your audience",
+                                    "Goal-setting in public speech",
+                                    "Structuring your ideas",
+                                    "Improving one's delivery: body language, gestures, tone of voice, etc.",
+                                    "How to handle any question",
+                                    "Online vs. offline public speaking: nuances and how to address them"
+                                  ]
+                                }
+                              ];
                             } catch (e) {
                               if (
                                 e instanceof TypeError ||
                                 e?.plasmicType === "PlasmicUndefinedDataError"
                               ) {
-                                return "Section 1";
+                                return [];
                               }
                               throw e;
                             }
-                          })()}
-                        </React.Fragment>
-                      </h3>
-                    );
-                  })}
-                </div>
-              </div>
-              <p
-                className={classNames(
-                  "all",
-                  "p",
-                  "p__5CArW",
-                  "__wab_text",
-                  sty.p__bqbA9
-                )}
-              >
-                <React.Fragment>
-                  {$q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                    s => s.key === "topics"
-                  )?.footerText ?? ""}
-                </React.Fragment>
-              </p>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"formats"}
-            data-plasmic-override={overrides.formats}
-            className={classNames("all", sty.formats)}
-            id={"formats"}
-          >
-            <div className={classNames("all", sty.freeBox__yyn1X)}>
-              <div className={classNames("all", sty.freeBox__ptwS)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2___1JZtm)}
-                  title={
-                    $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                      s => s.key === "formats"
-                    )?.title ?? ""
-                  }
-                />
-              </div>
-              <div className={classNames("all", sty.freeBox__ceDs6)}>
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                    s => s.key === "formats"
-                  )?.cards ?? []
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const formatCard = __plasmic_item_0;
-                  const formatIndex = __plasmic_idx_0;
-                  return (
-                    <div
-                      className={classNames("all", sty.freeBox__qlFm2)}
-                      key={formatIndex}
-                    >
-                      <h3
-                        className={classNames(
-                          "all",
-                          "h3",
-                          "h3__5CArW",
-                          "__wab_text",
-                          sty.h3___5BakQ
-                        )}
-                      >
-                        <React.Fragment>{formatCard.title}</React.Fragment>
-                      </h3>
-                      <p
-                        className={classNames(
-                          "all",
-                          "p",
-                          "p__5CArW",
-                          "__wab_text",
-                          sty.p__kIhV
-                        )}
-                      >
-                        <React.Fragment>
-                          {formatCard.description ?? ""}
-                        </React.Fragment>
-                      </p>
+                          })()
+                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                          const currentItem = __plasmic_item_0;
+                          const currentIndex = __plasmic_idx_0;
+                          return (
+                            <h3
+                              className={classNames(
+                                "all",
+                                "h3",
+                                "h3__5CArW",
+                                "__wab_text",
+                                sty.h3__tdpF
+                              )}
+                              key={currentIndex}
+                            >
+                              <React.Fragment>
+                                {(() => {
+                                  try {
+                                    return currentItem.title;
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return "Section 1";
+                                    }
+                                    throw e;
+                                  }
+                                })()}
+                              </React.Fragment>
+                            </h3>
+                          );
+                        })}
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"process"}
-            data-plasmic-override={overrides.process}
-            className={classNames("all", sty.process)}
-            id={"process"}
-          >
-            <div className={classNames("all", sty.freeBox__oGm3)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2___3QDs0)}
-                title={
-                  $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
-                    s => s.key === "process"
-                  )?.description ?? ""
-                }
-              />
-            </div>
-            <div className={classNames("all", sty.freeBox__euym)}>
-              {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                  s => s.key === "process"
-                )?.cards ?? []
-              ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                const processCard = __plasmic_item_0;
-                const processIndex = __plasmic_idx_0;
-                return (
-                  <div
-                    className={classNames("all", sty.freeBox___759Ey)}
-                    key={processIndex}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__vw07C
-                      )}
-                    >
-                      <React.Fragment>
-                        {(processIndex + 1).toString().padStart(2, "0")}
-                      </React.Fragment>
-                    </span>
-                    <h3
-                      className={classNames(
-                        "all",
-                        "h3",
-                        "h3__5CArW",
-                        "__wab_text",
-                        sty.h3__gEjcx
-                      )}
-                    >
-                      <React.Fragment>{processCard.title}</React.Fragment>
-                    </h3>
                     <p
                       className={classNames(
                         "all",
                         "p",
                         "p__5CArW",
                         "__wab_text",
-                        sty.p__pj6I7
+                        sty.p__bqbA9
                       )}
                     >
                       <React.Fragment>
-                        {processCard.description ?? ""}
+                        {$q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                          s => s.key === "topics"
+                        )?.footerText ?? ""}
                       </React.Fragment>
                     </p>
                   </div>
-                );
-              })}
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"cases"}
-            data-plasmic-override={overrides.cases}
-            className={classNames("all", sty.cases)}
-            id={"cases"}
-          >
-            <div className={classNames("all", sty.freeBox__fwKnj)}>
-              <div className={classNames("all", sty.freeBox__jujLa)}>
-                <H2
-                  className={classNames("__wab_instance", sty.h2___9Ypu)}
-                  title={
-                    $q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                      s => s.key === "cases"
-                    )?.title ?? ""
-                  }
+                </section>
+                <section
+                  data-plasmic-name={"formats"}
+                  data-plasmic-override={overrides.formats}
+                  className={classNames("all", sty.formats)}
+                  id={"formats"}
+                >
+                  <div className={classNames("all", sty.freeBox__yyn1X)}>
+                    <div className={classNames("all", sty.freeBox__ptwS)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2___1JZtm)}
+                        title={
+                          $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                            s => s.key === "formats"
+                          )?.title ?? ""
+                        }
+                      />
+                    </div>
+                    <div className={classNames("all", sty.freeBox__ceDs6)}>
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                          s => s.key === "formats"
+                        )?.cards ?? []
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const formatCard = __plasmic_item_0;
+                        const formatIndex = __plasmic_idx_0;
+                        return (
+                          <div
+                            className={classNames("all", sty.freeBox__qlFm2)}
+                            key={formatIndex}
+                          >
+                            <h3
+                              className={classNames(
+                                "all",
+                                "h3",
+                                "h3__5CArW",
+                                "__wab_text",
+                                sty.h3___5BakQ
+                              )}
+                            >
+                              <React.Fragment>
+                                {formatCard.title}
+                              </React.Fragment>
+                            </h3>
+                            <p
+                              className={classNames(
+                                "all",
+                                "p",
+                                "p__5CArW",
+                                "__wab_text",
+                                sty.p__kIhV
+                              )}
+                            >
+                              <React.Fragment>
+                                {formatCard.description ?? ""}
+                              </React.Fragment>
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"process"}
+                  data-plasmic-override={overrides.process}
+                  className={classNames("all", sty.process)}
+                  id={"process"}
+                >
+                  <div className={classNames("all", sty.freeBox__oGm3)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2___3QDs0)}
+                      title={
+                        $q.programs.data?.body?.data?.directions?.[0]?.sections?.find(
+                          s => s.key === "process"
+                        )?.description ?? ""
+                      }
+                    />
+                  </div>
+                  <div className={classNames("all", sty.freeBox__euym)}>
+                    {(_par =>
+                      !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                      $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                        s => s.key === "process"
+                      )?.cards ?? []
+                    ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                      const processCard = __plasmic_item_0;
+                      const processIndex = __plasmic_idx_0;
+                      return (
+                        <div
+                          className={classNames("all", sty.freeBox___759Ey)}
+                          key={processIndex}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__vw07C
+                            )}
+                          >
+                            <React.Fragment>
+                              {(processIndex + 1).toString().padStart(2, "0")}
+                            </React.Fragment>
+                          </span>
+                          <h3
+                            className={classNames(
+                              "all",
+                              "h3",
+                              "h3__5CArW",
+                              "__wab_text",
+                              sty.h3__gEjcx
+                            )}
+                          >
+                            <React.Fragment>{processCard.title}</React.Fragment>
+                          </h3>
+                          <p
+                            className={classNames(
+                              "all",
+                              "p",
+                              "p__5CArW",
+                              "__wab_text",
+                              sty.p__pj6I7
+                            )}
+                          >
+                            <React.Fragment>
+                              {processCard.description ?? ""}
+                            </React.Fragment>
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"cases"}
+                  data-plasmic-override={overrides.cases}
+                  className={classNames("all", sty.cases)}
+                  id={"cases"}
+                >
+                  <div className={classNames("all", sty.freeBox__fwKnj)}>
+                    <div className={classNames("all", sty.freeBox__jujLa)}>
+                      <H2
+                        className={classNames("__wab_instance", sty.h2___9Ypu)}
+                        title={
+                          $q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                            s => s.key === "cases"
+                          )?.title ?? ""
+                        }
+                      />
+                    </div>
+                    <p
+                      className={classNames(
+                        "all",
+                        "p",
+                        "p__5CArW",
+                        "__wab_text",
+                        sty.p__k6271
+                      )}
+                    >
+                      <React.Fragment>
+                        {$q.programs.data?.body?.data?.directions?.[0].sections?.find(
+                          s => s.key === "cases"
+                        )?.description ?? ""}
+                      </React.Fragment>
+                    </p>
+                    <AnimatedFilterGrid
+                      data-plasmic-name={"animatedFilterGrid"}
+                      data-plasmic-override={overrides.animatedFilterGrid}
+                      className={classNames(
+                        "__wab_instance",
+                        sty.animatedFilterGrid
+                      )}
+                      columns={3}
+                      duration={0.22}
+                      gap={16}
+                      layout={"grid"}
+                      mobileColumns={1}
+                      offsetY={8}
+                      tabletColumns={2}
+                    >
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        (() => {
+                          try {
+                            return $q.programs.data.body.data.directions[0]
+                              ?.caseStudies;
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return [];
+                            }
+                            throw e;
+                          }
+                        })()
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const currentItem = __plasmic_item_0;
+                        const currentIndex = __plasmic_idx_0;
+                        return (
+                          <CaseCard
+                            data-plasmic-name={"caseCard"}
+                            data-plasmic-override={overrides.caseCard}
+                            caseData={currentItem}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.caseCard
+                            )}
+                            key={currentIndex}
+                          />
+                        );
+                      })}
+                    </AnimatedFilterGrid>
+                  </div>
+                </section>
+                <FormSection
+                  data-plasmic-name={"formSection"}
+                  data-plasmic-override={overrides.formSection}
+                  className={classNames("__wab_instance", sty.formSection)}
                 />
               </div>
-              <p
-                className={classNames(
-                  "all",
-                  "p",
-                  "p__5CArW",
-                  "__wab_text",
-                  sty.p__k6271
-                )}
-              >
-                <React.Fragment>
-                  {$q.programs.data?.body?.data?.directions?.[0].sections?.find(
-                    s => s.key === "cases"
-                  )?.description ?? ""}
-                </React.Fragment>
-              </p>
-              <AnimatedFilterGrid
-                data-plasmic-name={"animatedFilterGrid"}
-                data-plasmic-override={overrides.animatedFilterGrid}
-                className={classNames("__wab_instance", sty.animatedFilterGrid)}
-                columns={3}
-                duration={0.22}
-                gap={16}
-                layout={"grid"}
-                mobileColumns={1}
-                offsetY={8}
-                tabletColumns={2}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  (() => {
-                    try {
-                      return $q.programs.data.body.data.directions[0]
-                        ?.caseStudies;
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return [];
-                      }
-                      throw e;
-                    }
-                  })()
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const currentItem = __plasmic_item_0;
-                  const currentIndex = __plasmic_idx_0;
-                  return (
-                    <CaseCard
-                      data-plasmic-name={"caseCard"}
-                      data-plasmic-override={overrides.caseCard}
-                      caseData={currentItem}
-                      className={classNames("__wab_instance", sty.caseCard)}
-                      key={currentIndex}
-                    />
-                  );
-                })}
-              </AnimatedFilterGrid>
-            </div>
-          </section>
-          <FormSection
-            data-plasmic-name={"formSection"}
-            data-plasmic-override={overrides.formSection}
-            className={classNames("__wab_instance", sty.formSection)}
-          />
-
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+            }
           />
         </div>
       </div>
@@ -1984,7 +2028,7 @@ function PlasmicDirections__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "communication",
     "h1",
     "btnPrime",
@@ -2008,10 +2052,35 @@ const PlasmicDescendants = {
     "cases",
     "animatedFilterGrid",
     "caseCard",
-    "formSection",
-    "footerSection"
+    "formSection"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "communication",
+    "h1",
+    "btnPrime",
+    "optimizedImage",
+    "challenges",
+    "challengeTabs",
+    "howWeWorkSection",
+    "results",
+    "programs",
+    "scrollSectionHeadings",
+    "scrollStack",
+    "scrollStackCard",
+    "programTopic",
+    "programTopic2",
+    "programTopic3",
+    "programTopic4",
+    "programTopic5",
+    "programTopic6",
+    "formats",
+    "process",
+    "cases",
+    "animatedFilterGrid",
+    "caseCard",
+    "formSection"
+  ],
   communication: ["communication", "h1", "btnPrime", "optimizedImage"],
   h1: ["h1"],
   btnPrime: ["btnPrime"],
@@ -2046,15 +2115,14 @@ const PlasmicDescendants = {
   cases: ["cases", "animatedFilterGrid", "caseCard"],
   animatedFilterGrid: ["animatedFilterGrid", "caseCard"],
   caseCard: ["caseCard"],
-  formSection: ["formSection"],
-  footerSection: ["footerSection"]
+  formSection: ["formSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   communication: "section";
   h1: "h1";
   btnPrime: typeof BtnPrime;
@@ -2079,7 +2147,6 @@ type NodeDefaultElementType = {
   animatedFilterGrid: typeof AnimatedFilterGrid;
   caseCard: typeof CaseCard;
   formSection: typeof FormSection;
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -2144,7 +2211,7 @@ export const PlasmicDirections = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     communication: makeNodeComponent("communication"),
     h1: makeNodeComponent("h1"),
     btnPrime: makeNodeComponent("btnPrime"),
@@ -2169,7 +2236,6 @@ export const PlasmicDirections = Object.assign(
     animatedFilterGrid: makeNodeComponent("animatedFilterGrid"),
     caseCard: makeNodeComponent("caseCard"),
     formSection: makeNodeComponent("formSection"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicDirections
     internalVariantProps: PlasmicDirections__VariantProps,

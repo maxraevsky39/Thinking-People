@@ -59,8 +59,7 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -149,13 +148,12 @@ export const PlasmicPrivacyPolicy__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicPrivacyPolicy__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   main?: Flex__<"main">;
   article?: Flex__<"article">;
   header?: Flex__<"header">;
   h1?: Flex__<"h1">;
   link?: Flex__<"a"> & Partial<LinkProps>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultPrivacyPolicyProps {}
@@ -267,605 +265,607 @@ function PlasmicPrivacyPolicy__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <main
-            data-plasmic-name={"main"}
-            data-plasmic-override={overrides.main}
-            className={classNames("all", sty.main)}
-          >
-            <article
-              data-plasmic-name={"article"}
-              data-plasmic-override={overrides.article}
-              className={classNames("all", sty.article)}
-              lang={"en"}
-            >
-              <header
-                data-plasmic-name={"header"}
-                data-plasmic-override={overrides.header}
-                className={classNames("all", sty.header)}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__wwtjK)}
+                label={"pageContent"}
               >
-                <h1
-                  data-plasmic-name={"h1"}
-                  data-plasmic-override={overrides.h1}
-                  className={classNames(
-                    "all",
-                    "h1",
-                    "h1__5CArW",
-                    "__wab_text",
-                    sty.h1
-                  )}
+                <main
+                  data-plasmic-name={"main"}
+                  data-plasmic-override={overrides.main}
+                  className={classNames("all", sty.main)}
                 >
-                  {"PRIVACY POLICY"}
-                </h1>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__m9E7X
-                  )}
-                >
-                  {"Last Updated: 22.04.2025"}
-                </p>
-              </header>
-              <section className={classNames("all", sty.section___6UnCs)}>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__gBro5
-                  )}
-                >
-                  {
-                    "Thinking People SIA (registration no. 40203473534), located at R\u012bga, \u010ciekurkalna 2. l\u012bnija 30D, LV-1026 (hereafter \u201cThinking People\u201d), is committed to safeguarding your privacy. This policy explains how we collect, use, store, and handle your personal data."
-                  }
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__saZsI
-                  )}
-                >
-                  {
-                    "We only collect information you choose to provide, and our data practices comply with the laws of Latvia and EU regulations."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__ydWaE)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2___1H3El
-                  )}
-                >
-                  {"1. Collection and Use of Personal Data"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__o2Qe7
-                  )}
-                >
-                  {
-                    "Personal data refers to any information you voluntarily provide that helps us establish a relationship, deliver services, or stay in touch."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__pmvz)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__rJ13E
-                  )}
-                >
-                  {"2. How We Collect Personal Data"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__xwN5C
-                  )}
-                >
-                  {"You may share personal information with us by:"}
-                </p>
-                <div
-                  className={classNames("all", sty.freeBox__fZNh8)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox__cyIxy)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
+                  <article
+                    data-plasmic-name={"article"}
+                    data-plasmic-override={overrides.article}
+                    className={classNames("all", sty.article)}
+                    lang={"en"}
                   >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__aMbFw
-                      )}
+                    <header
+                      data-plasmic-name={"header"}
+                      data-plasmic-override={overrides.header}
+                      className={classNames("all", sty.header)}
                     >
-                      {
-                        "Filling out our website contact form (e.g., phone number and email);"
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__domxu)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__kFcks
-                      )}
-                    >
-                      {"Subscribing to our newsletter (email address);"}
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__j0Tg0)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__uyAXm
-                      )}
-                    >
-                      {
-                        "Providing service feedback, including name, surname, job title, and company."
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox___8U8Li)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__gqaYr
-                      )}
-                    >
-                      {
-                        "Requesting a service agreement or invoice, which may require your name, surname, ID number, bank details, address, and phone number;"
-                      }
-                    </span>
-                  </div>
-                </div>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__uDrUj
-                  )}
-                >
-                  {"We also use cookies to enhance website performance."}
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__tGrWd)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2___9BQkA
-                  )}
-                >
-                  {"3. How We Use Personal Data"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__uMiKs
-                  )}
-                >
-                  {
-                    "We use your data to provide updates, maintain communication, and deliver services. You can unsubscribe or resubscribe anytime by emailing: welcome@thinking-people.eu."
-                  }
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__rVlxL
-                  )}
-                >
-                  {
-                    "Website cookies help us understand how visitors use our site (e.g., page views and clicks). This information is not linked to individual users."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__l8YN)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__bYsUm
-                  )}
-                >
-                  {"4. Updating or Withdrawing Your Information"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__jmb7C
-                  )}
-                >
-                  <React.Fragment>
-                    <React.Fragment>
-                      {
-                        "If you wish to update or change your personal data, contact us at: "
-                      }
-                    </React.Fragment>
-                    {
-                      <PlasmicLink__
-                        data-plasmic-name={"link"}
-                        data-plasmic-override={overrides.link}
+                      <h1
+                        data-plasmic-name={"h1"}
+                        data-plasmic-override={overrides.h1}
                         className={classNames(
                           "all",
-                          "a",
-                          "a__5CArW",
+                          "h1",
+                          "h1__5CArW",
                           "__wab_text",
-                          "plasmic_default__inline",
-                          sty.link
+                          sty.h1
                         )}
-                        component={Link}
-                        href={"mailto:welcome@thinking-people.eu"}
-                        legacyBehavior={false}
-                        platform={"nextjs"}
-                        style={{ overflowWrap: "anywhere" }}
                       >
-                        {"welcome@thinking-people.eu"}
-                      </PlasmicLink__>
-                    }
-                    <React.Fragment>{"."}</React.Fragment>
-                  </React.Fragment>
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__wslSg
-                  )}
-                >
-                  {
-                    "You may request to correct, update, stop processing, or delete your personal data if it is incorrect or no longer needed."
-                  }
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p___7Z2KO
-                  )}
-                >
-                  {
-                    "If you are attending a Thinking People event and do not wish to be photographed or filmed, please let us know in advance."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__r4QEt)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__zg7IP
-                  )}
-                >
-                  {"5. Data Protection"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__x9LjI
-                  )}
-                >
-                  {
-                    "We implement strict security measures to protect your data. Only the Thinking People team has access to modify or process your personal information."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__fStr)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__p2ASk
-                  )}
-                >
-                  {"6. Access to Your Data"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__iqfTh
-                  )}
-                >
-                  {
-                    "You can request details about your personal data by submitting a written request, including:"
-                  }
-                </p>
-                <div
-                  className={classNames("all", sty.freeBox__wTkZs)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox__cg2M)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__zkqeX
-                      )}
-                    >
-                      {"What data we have, its source, and any updates;"}
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__r88Cq)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span___5RXl4
-                      )}
-                    >
-                      {"Why it\u2019s processed and who has received it;"}
-                    </span>
-                  </div>
-                </div>
-              </section>
-              <section className={classNames("all", sty.section__yS9Qy)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2___8JzSb
-                  )}
-                >
-                  {"7. Data Security"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__qaEp
-                  )}
-                >
-                  {
-                    "All data collected through our website or during our services is confidential. We guarantee:"
-                  }
-                </p>
-                <div
-                  className={classNames("all", sty.freeBox___8Ric)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox__bRTxl)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__mJj88
-                      )}
-                    >
-                      {"Lawful and transparent data handling;"}
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__gyK6C)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__sPlj1
-                      )}
-                    >
-                      {"Use of data only for relevant, stated purposes;"}
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__rc5Pl)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__lyxLp
-                      )}
-                    >
-                      {"Secure storage with limited access and retention;"}
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__pErs9)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__hjAsN
-                      )}
-                    >
-                      {
-                        "Prompt corrections or deletions of inaccurate or outdated data."
-                      }
-                    </span>
-                  </div>
-                </div>
-              </section>
-              <section className={classNames("all", sty.section___2Df4T)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__ys3Jo
-                  )}
-                >
-                  {"8. Data Disclosure"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__sftMv
-                  )}
-                >
-                  {
-                    "We may share your data with law enforcement or government authorities to meet legal obligations or protect our legal interests."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__f0LyI)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2___0DUl
-                  )}
-                >
-                  {"9. Policy Updates and Contact"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__pAxni
-                  )}
-                >
-                  {
-                    "By using our website, you agree to this Privacy Policy. We may update it by posting a revised version online."
-                  }
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p___0Uj7
-                  )}
-                >
-                  {
-                    "If you believe your rights have been violated, you may file a complaint with the Data State Inspectorate (www.dvi.gov.lv)."
-                  }
-                </p>
-              </section>
-            </article>
-          </main>
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+                        {"PRIVACY POLICY"}
+                      </h1>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__m9E7X
+                        )}
+                      >
+                        {"Last Updated: 22.04.2025"}
+                      </p>
+                    </header>
+                    <section className={classNames("all", sty.section___6UnCs)}>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__gBro5
+                        )}
+                      >
+                        {
+                          "Thinking People SIA (registration no. 40203473534), located at R\u012bga, \u010ciekurkalna 2. l\u012bnija 30D, LV-1026 (hereafter \u201cThinking People\u201d), is committed to safeguarding your privacy. This policy explains how we collect, use, store, and handle your personal data."
+                        }
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__saZsI
+                        )}
+                      >
+                        {
+                          "We only collect information you choose to provide, and our data practices comply with the laws of Latvia and EU regulations."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__ydWaE)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2___1H3El
+                        )}
+                      >
+                        {"1. Collection and Use of Personal Data"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__o2Qe7
+                        )}
+                      >
+                        {
+                          "Personal data refers to any information you voluntarily provide that helps us establish a relationship, deliver services, or stay in touch."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__pmvz)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__rJ13E
+                        )}
+                      >
+                        {"2. How We Collect Personal Data"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__xwN5C
+                        )}
+                      >
+                        {"You may share personal information with us by:"}
+                      </p>
+                      <div
+                        className={classNames("all", sty.freeBox__fZNh8)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox__cyIxy)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__aMbFw
+                            )}
+                          >
+                            {
+                              "Filling out our website contact form (e.g., phone number and email);"
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__domxu)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__kFcks
+                            )}
+                          >
+                            {"Subscribing to our newsletter (email address);"}
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__j0Tg0)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__uyAXm
+                            )}
+                          >
+                            {
+                              "Providing service feedback, including name, surname, job title, and company."
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox___8U8Li)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__gqaYr
+                            )}
+                          >
+                            {
+                              "Requesting a service agreement or invoice, which may require your name, surname, ID number, bank details, address, and phone number;"
+                            }
+                          </span>
+                        </div>
+                      </div>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__uDrUj
+                        )}
+                      >
+                        {"We also use cookies to enhance website performance."}
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__tGrWd)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2___9BQkA
+                        )}
+                      >
+                        {"3. How We Use Personal Data"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__uMiKs
+                        )}
+                      >
+                        {
+                          "We use your data to provide updates, maintain communication, and deliver services. You can unsubscribe or resubscribe anytime by emailing: welcome@thinking-people.eu."
+                        }
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__rVlxL
+                        )}
+                      >
+                        {
+                          "Website cookies help us understand how visitors use our site (e.g., page views and clicks). This information is not linked to individual users."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__l8YN)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__bYsUm
+                        )}
+                      >
+                        {"4. Updating or Withdrawing Your Information"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__jmb7C
+                        )}
+                      >
+                        <React.Fragment>
+                          <React.Fragment>
+                            {
+                              "If you wish to update or change your personal data, contact us at: "
+                            }
+                          </React.Fragment>
+                          {
+                            <PlasmicLink__
+                              data-plasmic-name={"link"}
+                              data-plasmic-override={overrides.link}
+                              className={classNames(
+                                "all",
+                                "a",
+                                "a__5CArW",
+                                "__wab_text",
+                                "plasmic_default__inline",
+                                sty.link
+                              )}
+                              component={Link}
+                              href={"mailto:welcome@thinking-people.eu"}
+                              legacyBehavior={false}
+                              platform={"nextjs"}
+                              style={{ overflowWrap: "anywhere" }}
+                            >
+                              {"welcome@thinking-people.eu"}
+                            </PlasmicLink__>
+                          }
+                          <React.Fragment>{"."}</React.Fragment>
+                        </React.Fragment>
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__wslSg
+                        )}
+                      >
+                        {
+                          "You may request to correct, update, stop processing, or delete your personal data if it is incorrect or no longer needed."
+                        }
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p___7Z2KO
+                        )}
+                      >
+                        {
+                          "If you are attending a Thinking People event and do not wish to be photographed or filmed, please let us know in advance."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__r4QEt)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__zg7IP
+                        )}
+                      >
+                        {"5. Data Protection"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__x9LjI
+                        )}
+                      >
+                        {
+                          "We implement strict security measures to protect your data. Only the Thinking People team has access to modify or process your personal information."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__fStr)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__p2ASk
+                        )}
+                      >
+                        {"6. Access to Your Data"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__iqfTh
+                        )}
+                      >
+                        {
+                          "You can request details about your personal data by submitting a written request, including:"
+                        }
+                      </p>
+                      <div
+                        className={classNames("all", sty.freeBox__wTkZs)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox__cg2M)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__zkqeX
+                            )}
+                          >
+                            {"What data we have, its source, and any updates;"}
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__r88Cq)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span___5RXl4
+                            )}
+                          >
+                            {"Why it\u2019s processed and who has received it;"}
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                    <section className={classNames("all", sty.section__yS9Qy)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2___8JzSb
+                        )}
+                      >
+                        {"7. Data Security"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__qaEp
+                        )}
+                      >
+                        {
+                          "All data collected through our website or during our services is confidential. We guarantee:"
+                        }
+                      </p>
+                      <div
+                        className={classNames("all", sty.freeBox___8Ric)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox__bRTxl)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__mJj88
+                            )}
+                          >
+                            {"Lawful and transparent data handling;"}
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__gyK6C)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__sPlj1
+                            )}
+                          >
+                            {"Use of data only for relevant, stated purposes;"}
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__rc5Pl)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__lyxLp
+                            )}
+                          >
+                            {
+                              "Secure storage with limited access and retention;"
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__pErs9)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__hjAsN
+                            )}
+                          >
+                            {
+                              "Prompt corrections or deletions of inaccurate or outdated data."
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                    <section className={classNames("all", sty.section___2Df4T)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__ys3Jo
+                        )}
+                      >
+                        {"8. Data Disclosure"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__sftMv
+                        )}
+                      >
+                        {
+                          "We may share your data with law enforcement or government authorities to meet legal obligations or protect our legal interests."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__f0LyI)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2___0DUl
+                        )}
+                      >
+                        {"9. Policy Updates and Contact"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__pAxni
+                        )}
+                      >
+                        {
+                          "By using our website, you agree to this Privacy Policy. We may update it by posting a revised version online."
+                        }
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p___0Uj7
+                        )}
+                      >
+                        {
+                          "If you believe your rights have been violated, you may file a complaint with the Data State Inspectorate (www.dvi.gov.lv)."
+                        }
+                      </p>
+                    </section>
+                  </article>
+                </main>
+              </div>
+            }
           />
         </div>
       </div>
@@ -874,36 +874,25 @@ function PlasmicPrivacyPolicy__RenderFunc(props: {
 }
 
 const PlasmicDescendants = {
-  root: [
-    "root",
-    "navbar",
-    "main",
-    "article",
-    "header",
-    "h1",
-    "link",
-    "footerSection"
-  ],
-  navbar: ["navbar"],
+  root: ["root", "pageLayout", "main", "article", "header", "h1", "link"],
+  pageLayout: ["pageLayout", "main", "article", "header", "h1", "link"],
   main: ["main", "article", "header", "h1", "link"],
   article: ["article", "header", "h1", "link"],
   header: ["header", "h1"],
   h1: ["h1"],
-  link: ["link"],
-  footerSection: ["footerSection"]
+  link: ["link"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   main: "main";
   article: "article";
   header: "header";
   h1: "h1";
   link: "a";
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -968,13 +957,12 @@ export const PlasmicPrivacyPolicy = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     main: makeNodeComponent("main"),
     article: makeNodeComponent("article"),
     header: makeNodeComponent("header"),
     h1: makeNodeComponent("h1"),
     link: makeNodeComponent("link"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicPrivacyPolicy
     internalVariantProps: PlasmicPrivacyPolicy__VariantProps,

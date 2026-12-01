@@ -59,7 +59,7 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
@@ -67,7 +67,6 @@ import BasicCard from "../../BasicCard"; // plasmic-import: h1uZWvI2U-SZ/compone
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
 import BtnSecond from "../../BtnSecond"; // plasmic-import: gKCTmQN19iqg/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -156,7 +155,7 @@ export const PlasmicDiagnostics__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicDiagnostics__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   copy1?: Flex__<"h1">;
   copy2?: Flex__<"p">;
   copy3?: Flex__<"span">;
@@ -190,7 +189,6 @@ export type PlasmicDiagnostics__OverridesType = {
   copy29?: Flex__<"p">;
   btnSecond?: Flex__<typeof BtnSecond>;
   text?: Flex__<"div">;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultDiagnosticsProps {}
@@ -302,89 +300,30 @@ function PlasmicDiagnostics__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <section className={classNames("all", sty.section__h0FBj)}>
-            <div className={classNames("all", sty.freeBox__jsy2R)}>
-              <div className={classNames("all", sty.freeBox___4Xo1)}>
-                <div className={classNames("all", sty.freeBox__vw7KW)}>
-                  <h1
-                    data-plasmic-name={"copy1"}
-                    data-plasmic-override={overrides.copy1}
-                    className={classNames(
-                      "all",
-                      "h1",
-                      "h1__5CArW",
-                      "__wab_text",
-                      sty.copy1,
-                      {
-                        [sty.copy1global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Diagnostika: tr\u012bs dom\u0101\u0161anas veidi"
-                      : "Diagnostics: three ways of thinking"}
-                  </h1>
-                  <p
-                    data-plasmic-name={"copy2"}
-                    data-plasmic-override={overrides.copy2}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy2,
-                      {
-                        [sty.copy2global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Nov\u0113rt\u0113jiet komandas dom\u0101\u0161anas prasmes, lai uzlabotu l\u0113mumu kvalit\u0101ti un uz\u0146\u0113muma sniegumu."
-                      : "Assess how your team thinks to improve decisions and business performance."}
-                  </p>
-                  <PlasmicLink__
-                    className={classNames(
-                      "all",
-                      "a",
-                      "a__5CArW",
-                      "__wab_text",
-                      sty.link__cqjuz
-                    )}
-                    component={Link}
-                    href={"#diagnostics-contact"}
-                    legacyBehavior={false}
-                    platform={"nextjs"}
-                  >
-                    <React.Fragment>
-                      <React.Fragment>{""}</React.Fragment>
-                      {
-                        <span
-                          data-plasmic-name={"copy3"}
-                          data-plasmic-override={overrides.copy3}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__ovo7N)}
+                label={"pageContent"}
+              >
+                <section className={classNames("all", sty.section__h0FBj)}>
+                  <div className={classNames("all", sty.freeBox__jsy2R)}>
+                    <div className={classNames("all", sty.freeBox___4Xo1)}>
+                      <div className={classNames("all", sty.freeBox__vw7KW)}>
+                        <h1
+                          data-plasmic-name={"copy1"}
+                          data-plasmic-override={overrides.copy1}
                           className={classNames(
                             "all",
-                            "span",
-                            "span__5CArW",
+                            "h1",
+                            "h1__5CArW",
                             "__wab_text",
-                            "plasmic_default__inline",
-                            sty.copy3,
+                            sty.copy1,
                             {
-                              [sty.copy3global_language_lv]: hasVariant(
+                              [sty.copy1global_language_lv]: hasVariant(
                                 globalVariants,
                                 "language",
                                 "lv"
@@ -393,703 +332,771 @@ function PlasmicDiagnostics__RenderFunc(props: {
                           )}
                         >
                           {hasVariant(globalVariants, "language", "lv")
-                            ? "Pieteikties konsult\u0101cijai"
-                            : "Book a consultation"}
-                        </span>
+                            ? "Diagnostika: tr\u012bs dom\u0101\u0161anas veidi"
+                            : "Diagnostics: three ways of thinking"}
+                        </h1>
+                        <p
+                          data-plasmic-name={"copy2"}
+                          data-plasmic-override={overrides.copy2}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy2,
+                            {
+                              [sty.copy2global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Nov\u0113rt\u0113jiet komandas dom\u0101\u0161anas prasmes, lai uzlabotu l\u0113mumu kvalit\u0101ti un uz\u0146\u0113muma sniegumu."
+                            : "Assess how your team thinks to improve decisions and business performance."}
+                        </p>
+                        <PlasmicLink__
+                          className={classNames(
+                            "all",
+                            "a",
+                            "a__5CArW",
+                            "__wab_text",
+                            sty.link__cqjuz
+                          )}
+                          component={Link}
+                          href={"#diagnostics-contact"}
+                          legacyBehavior={false}
+                          platform={"nextjs"}
+                        >
+                          <React.Fragment>
+                            <React.Fragment>{""}</React.Fragment>
+                            {
+                              <span
+                                data-plasmic-name={"copy3"}
+                                data-plasmic-override={overrides.copy3}
+                                className={classNames(
+                                  "all",
+                                  "span",
+                                  "span__5CArW",
+                                  "__wab_text",
+                                  "plasmic_default__inline",
+                                  sty.copy3,
+                                  {
+                                    [sty.copy3global_language_lv]: hasVariant(
+                                      globalVariants,
+                                      "language",
+                                      "lv"
+                                    )
+                                  }
+                                )}
+                              >
+                                {hasVariant(globalVariants, "language", "lv")
+                                  ? "Pieteikties konsult\u0101cijai"
+                                  : "Book a consultation"}
+                              </span>
+                            }
+                            <React.Fragment>{""}</React.Fragment>
+                          </React.Fragment>
+                        </PlasmicLink__>
+                      </div>
+                      <div
+                        className={classNames("all", sty.freeBox__c5C4)}
+                        style={
+                          hasVariant(globalVariants, "screen", "mobile")
+                            ? { aspectRatio: "1/1" }
+                            : { aspectRatio: "1/1" }
+                        }
+                      >
+                        <OptimizedImage
+                          data-plasmic-name={"optimizedImage"}
+                          data-plasmic-override={overrides.optimizedImage}
+                          alt={""}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.optimizedImage
+                          )}
+                          fill={true}
+                          format={"auto"}
+                          height={600}
+                          loading={"eager"}
+                          objectFit={"contain"}
+                          objectPosition={"center"}
+                          placeholder={"blur"}
+                          quality={75}
+                          sizes={"(max-width: 768px) 100vw, 50vw"}
+                          src={
+                            "https://static.tildacdn.net/tild3263-3138-4330-b431-346638636564/Frame_1.svg"
+                          }
+                          width={800}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section___4Gh4)}>
+                  <div className={classNames("all", sty.freeBox__kC4Bt)}>
+                    <H2
+                      data-plasmic-name={"copy4"}
+                      data-plasmic-override={overrides.copy4}
+                      className={classNames("__wab_instance", sty.copy4, {
+                        [sty.copy4global_language_lv]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Kā domāšanas prasmes uzlabo darba rezultātus"
+                          : "How thinking skills improve performance"
                       }
-                      <React.Fragment>{""}</React.Fragment>
-                    </React.Fragment>
-                  </PlasmicLink__>
-                </div>
+                    />
+
+                    <AnimatedFilterGrid
+                      data-plasmic-name={"thinkingSkills"}
+                      data-plasmic-override={overrides.thinkingSkills}
+                      className={classNames(
+                        "__wab_instance",
+                        sty.thinkingSkills
+                      )}
+                      columns={3}
+                      duration={0.22}
+                      gap={28}
+                      layout={"masonry"}
+                      mobileColumns={1}
+                      offsetY={8}
+                      tabletColumns={2}
+                    >
+                      <BasicCard
+                        data-plasmic-name={"creativeThinking"}
+                        data-plasmic-override={overrides.creativeThinking}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.creativeThinking,
+                          {
+                            [sty.creativeThinkingglobal_language_lv]:
+                              hasVariant(globalVariants, "language", "lv")
+                          }
+                        )}
+                        icon={"icon-1"}
+                        subtitle={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Radiet idejas un pārvērtiet tās praktiskos jauninājumos."
+                            : "Generate ideas and turn them into practical innovations."
+                        }
+                        title={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Radošā domāšana"
+                            : "Creative thinking"
+                        }
+                      />
+
+                      <BasicCard
+                        data-plasmic-name={"criticalThinking"}
+                        data-plasmic-override={overrides.criticalThinking}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.criticalThinking,
+                          {
+                            [sty.criticalThinkingglobal_language_lv]:
+                              hasVariant(globalVariants, "language", "lv")
+                          }
+                        )}
+                        icon={"icon-3"}
+                        subtitle={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Izvērtējiet pierādījumus un pieņemiet pārdomātākus vadības lēmumus."
+                            : "Evaluate evidence and make better management decisions."
+                        }
+                        title={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Kritiskā domāšana"
+                            : "Critical thinking"
+                        }
+                      />
+
+                      <BasicCard
+                        data-plasmic-name={"systemsThinking"}
+                        data-plasmic-override={overrides.systemsThinking}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.systemsThinking,
+                          {
+                            [sty.systemsThinkingglobal_language_lv]: hasVariant(
+                              globalVariants,
+                              "language",
+                              "lv"
+                            )
+                          }
+                        )}
+                        icon={"icon-7"}
+                        subtitle={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Saskatiet lēmumu savstarpējo ietekmi un izvērtējiet jaunus biznesa modeļus."
+                            : "See how decisions interact and evaluate new business models."
+                        }
+                        title={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Sistēmiskā domāšana"
+                            : "Systems thinking"
+                        }
+                      />
+                    </AnimatedFilterGrid>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__vF1H)}>
+                  <div className={classNames("all", sty.freeBox__tdxuN)}>
+                    <H2
+                      data-plasmic-name={"copy11"}
+                      data-plasmic-override={overrides.copy11}
+                      className={classNames("__wab_instance", sty.copy11, {
+                        [sty.copy11global_language_lv]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Kad izmantot diagnostiku"
+                          : "When to use diagnostics"
+                      }
+                    />
+
+                    <div className={classNames("all", sty.freeBox__cjYgg)}>
+                      <div className={classNames("all", sty.freeBox__wDjec)}>
+                        <h3
+                          data-plasmic-name={"copy12"}
+                          data-plasmic-override={overrides.copy12}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy12,
+                            {
+                              [sty.copy12global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Talanti un l\u012bder\u012bba"
+                            : "Talent and leadership"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy13"}
+                          data-plasmic-override={overrides.copy13}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy13,
+                            {
+                              [sty.copy13global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Nov\u0113rt\u0113jiet kandid\u0101tus, atrodiet potenci\u0101los l\u012bderus un veidojiet talantu rezervi."
+                            : "Assess candidates, identify potential leaders and build a talent pool."}
+                        </p>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__yPian)}>
+                        <h3
+                          data-plasmic-name={"copy14"}
+                          data-plasmic-override={overrides.copy14}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy14,
+                            {
+                              [sty.copy14global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Komandas att\u012bst\u012bba"
+                            : "Team development"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy15"}
+                          data-plasmic-override={overrides.copy15}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy15,
+                            {
+                              [sty.copy15global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Veidojiet inov\u0101ciju un p\u0113tniec\u012bbas komandas, atkl\u0101jiet nepiln\u012bbas l\u0113mumu pie\u0146em\u0161an\u0101 un att\u012bstiet kognit\u012bv\u0101s prasmes."
+                            : "Build innovative and R&D teams, identify gaps in decision-making and develop cognitive skills."}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__nuOkQ)}>
+                  <div className={classNames("all", sty.freeBox__kPwaX)}>
+                    <H2
+                      data-plasmic-name={"copy16"}
+                      data-plasmic-override={overrides.copy16}
+                      className={classNames("__wab_instance", sty.copy16, {
+                        [sty.copy16global_language_lv]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Mūsu pieeja"
+                          : "Our approach"
+                      }
+                      white={true}
+                    />
+
+                    <div className={classNames("all", sty.freeBox__itc11)}>
+                      <div className={classNames("all", sty.freeBox__jptC0)}>
+                        <h3
+                          data-plasmic-name={"copy17"}
+                          data-plasmic-override={overrides.copy17}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy17,
+                            {
+                              [sty.copy17global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Atrodam probl\u0113mas c\u0113loni"
+                            : "Find the root cause"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy18"}
+                          data-plasmic-override={overrides.copy18}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy18,
+                            {
+                              [sty.copy18global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Izv\u0113rt\u0113jam situ\u0101ciju kopum\u0101 un izstr\u0101d\u0101jam j\u016bsu vajadz\u012bb\u0101m piem\u0113rotu risin\u0101jumu."
+                            : "We consider the whole situation and design a solution around your needs."}
+                        </p>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__tqDnZ)}>
+                        <h3
+                          data-plasmic-name={"copy19"}
+                          data-plasmic-override={overrides.copy19}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy19,
+                            {
+                              [sty.copy19global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Apvienojam p\u0113tniec\u012bbu un praksi"
+                            : "Combine research and practice"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy20"}
+                          data-plasmic-override={overrides.copy20}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy20,
+                            {
+                              [sty.copy20global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Izmantojam akad\u0113misk\u0101s zin\u0101\u0161anas un praktisko pieredzi, lai izstr\u0101d\u0101tu nov\u0113rt\u0113\u0161anas r\u012bkus."
+                            : "We apply academic expertise and practical experience to develop assessment tools."}
+                        </p>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__kUgnG)}>
+                        <h3
+                          data-plasmic-name={"copy21"}
+                          data-plasmic-override={overrides.copy21}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy21,
+                            {
+                              [sty.copy21global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Koncentr\u0113jamies uz rezult\u0101tiem"
+                            : "Focus on outcomes"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy22"}
+                          data-plasmic-override={overrides.copy22}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy22,
+                            {
+                              [sty.copy22global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Cie\u0161i sadarbojamies ar j\u016bsu komandu un pal\u012bdzam izmantot ieg\u016btos rezult\u0101tus praks\u0113."
+                            : "We work closely with your team and support you as you put the findings into practice."}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section___75AKd)}>
+                  <div className={classNames("all", sty.freeBox__hWj69)}>
+                    <H2
+                      data-plasmic-name={"copy23"}
+                      data-plasmic-override={overrides.copy23}
+                      className={classNames("__wab_instance", sty.copy23, {
+                        [sty.copy23global_language_lv]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Ko sniedz diagnostika"
+                          : "What diagnostics delivers"
+                      }
+                    />
+
+                    <div className={classNames("all", sty.freeBox__fXSmY)}>
+                      <div className={classNames("all", sty.freeBox__kvQBm)}>
+                        <h3
+                          data-plasmic-name={"copy24"}
+                          data-plasmic-override={overrides.copy24}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy24,
+                            {
+                              [sty.copy24global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Uz\u0146\u0113mumam"
+                            : "For the business"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy25"}
+                          data-plasmic-override={overrides.copy25}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy25,
+                            {
+                              [sty.copy25global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Atrodiet l\u012bderus, uzlabojiet anal\u012btisko un strat\u0113\u0123isko darbu, maziniet darb\u012bbas riskus un m\u0113r\u0137tiec\u012bgi ieguldiet apm\u0101c\u012bb\u0101s."
+                            : "Identify leaders, improve analytical and strategic work, reduce operational risks and target training investments."}
+                        </p>
+                      </div>
+                      <div className={classNames("all", sty.freeBox__zOtPk)}>
+                        <h3
+                          data-plasmic-name={"copy26"}
+                          data-plasmic-override={overrides.copy26}
+                          className={classNames(
+                            "all",
+                            "h3",
+                            "h3__5CArW",
+                            "__wab_text",
+                            sty.copy26,
+                            {
+                              [sty.copy26global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Dal\u012bbniekiem"
+                            : "For participants"}
+                        </h3>
+                        <p
+                          data-plasmic-name={"copy27"}
+                          data-plasmic-override={overrides.copy27}
+                          className={classNames(
+                            "all",
+                            "p",
+                            "p__5CArW",
+                            "__wab_text",
+                            sty.copy27,
+                            {
+                              [sty.copy27global_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                        >
+                          {hasVariant(globalVariants, "language", "lv")
+                            ? "Apziniet savas stipr\u0101s puses, nosakiet pilnveidojam\u0101s prasmes un sa\u0146emiet individu\u0101lus ieteikumus."
+                            : "Understand your strengths, identify skills to develop and get individual recommendations."}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
                 <div
-                  className={classNames("all", sty.freeBox__c5C4)}
-                  style={
-                    hasVariant(globalVariants, "screen", "mobile")
-                      ? { aspectRatio: "1/1" }
-                      : { aspectRatio: "1/1" }
-                  }
+                  data-plasmic-name={"contactAnchor"}
+                  data-plasmic-override={overrides.contactAnchor}
+                  className={classNames("all", sty.contactAnchor)}
+                  id={"diagnostics-contact"}
                 >
-                  <OptimizedImage
-                    data-plasmic-name={"optimizedImage"}
-                    data-plasmic-override={overrides.optimizedImage}
-                    alt={""}
-                    className={classNames("__wab_instance", sty.optimizedImage)}
-                    fill={true}
-                    format={"auto"}
-                    height={600}
-                    loading={"eager"}
-                    objectFit={"contain"}
-                    objectPosition={"center"}
-                    placeholder={"blur"}
-                    quality={75}
-                    sizes={"(max-width: 768px) 100vw, 50vw"}
-                    src={
-                      "https://static.tildacdn.net/tild3263-3138-4330-b431-346638636564/Frame_1.svg"
-                    }
-                    width={800}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section___4Gh4)}>
-            <div className={classNames("all", sty.freeBox__kC4Bt)}>
-              <H2
-                data-plasmic-name={"copy4"}
-                data-plasmic-override={overrides.copy4}
-                className={classNames("__wab_instance", sty.copy4, {
-                  [sty.copy4global_language_lv]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Kā domāšanas prasmes uzlabo darba rezultātus"
-                    : "How thinking skills improve performance"
-                }
-              />
-
-              <AnimatedFilterGrid
-                data-plasmic-name={"thinkingSkills"}
-                data-plasmic-override={overrides.thinkingSkills}
-                className={classNames("__wab_instance", sty.thinkingSkills)}
-                columns={3}
-                duration={0.22}
-                gap={28}
-                layout={"masonry"}
-                mobileColumns={1}
-                offsetY={8}
-                tabletColumns={2}
-              >
-                <BasicCard
-                  data-plasmic-name={"creativeThinking"}
-                  data-plasmic-override={overrides.creativeThinking}
-                  className={classNames(
-                    "__wab_instance",
-                    sty.creativeThinking,
-                    {
-                      [sty.creativeThinkingglobal_language_lv]: hasVariant(
-                        globalVariants,
-                        "language",
-                        "lv"
-                      )
-                    }
-                  )}
-                  icon={"icon-1"}
-                  subtitle={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Radiet idejas un pārvērtiet tās praktiskos jauninājumos."
-                      : "Generate ideas and turn them into practical innovations."
-                  }
-                  title={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Radošā domāšana"
-                      : "Creative thinking"
-                  }
-                />
-
-                <BasicCard
-                  data-plasmic-name={"criticalThinking"}
-                  data-plasmic-override={overrides.criticalThinking}
-                  className={classNames(
-                    "__wab_instance",
-                    sty.criticalThinking,
-                    {
-                      [sty.criticalThinkingglobal_language_lv]: hasVariant(
-                        globalVariants,
-                        "language",
-                        "lv"
-                      )
-                    }
-                  )}
-                  icon={"icon-3"}
-                  subtitle={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Izvērtējiet pierādījumus un pieņemiet pārdomātākus vadības lēmumus."
-                      : "Evaluate evidence and make better management decisions."
-                  }
-                  title={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Kritiskā domāšana"
-                      : "Critical thinking"
-                  }
-                />
-
-                <BasicCard
-                  data-plasmic-name={"systemsThinking"}
-                  data-plasmic-override={overrides.systemsThinking}
-                  className={classNames("__wab_instance", sty.systemsThinking, {
-                    [sty.systemsThinkingglobal_language_lv]: hasVariant(
-                      globalVariants,
-                      "language",
-                      "lv"
-                    )
-                  })}
-                  icon={"icon-7"}
-                  subtitle={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Saskatiet lēmumu savstarpējo ietekmi un izvērtējiet jaunus biznesa modeļus."
-                      : "See how decisions interact and evaluate new business models."
-                  }
-                  title={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Sistēmiskā domāšana"
-                      : "Systems thinking"
-                  }
-                />
-              </AnimatedFilterGrid>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__vF1H)}>
-            <div className={classNames("all", sty.freeBox__tdxuN)}>
-              <H2
-                data-plasmic-name={"copy11"}
-                data-plasmic-override={overrides.copy11}
-                className={classNames("__wab_instance", sty.copy11, {
-                  [sty.copy11global_language_lv]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Kad izmantot diagnostiku"
-                    : "When to use diagnostics"
-                }
-              />
-
-              <div className={classNames("all", sty.freeBox__cjYgg)}>
-                <div className={classNames("all", sty.freeBox__wDjec)}>
-                  <h3
-                    data-plasmic-name={"copy12"}
-                    data-plasmic-override={overrides.copy12}
+                  <FormSection
+                    data-plasmic-name={"diagnosticsContact"}
+                    data-plasmic-override={overrides.diagnosticsContact}
                     className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy12,
+                      "__wab_instance",
+                      sty.diagnosticsContact,
                       {
-                        [sty.copy12global_language_lv]: hasVariant(
+                        [sty.diagnosticsContactglobal_language_lv]: hasVariant(
                           globalVariants,
                           "language",
                           "lv"
                         )
                       }
                     )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Talanti un l\u012bder\u012bba"
-                      : "Talent and leadership"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy13"}
-                    data-plasmic-override={overrides.copy13}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy13,
-                      {
-                        [sty.copy13global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Nov\u0113rt\u0113jiet kandid\u0101tus, atrodiet potenci\u0101los l\u012bderus un veidojiet talantu rezervi."
-                      : "Assess candidates, identify potential leaders and build a talent pool."}
-                  </p>
-                </div>
-                <div className={classNames("all", sty.freeBox__yPian)}>
-                  <h3
-                    data-plasmic-name={"copy14"}
-                    data-plasmic-override={overrides.copy14}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy14,
-                      {
-                        [sty.copy14global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Komandas att\u012bst\u012bba"
-                      : "Team development"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy15"}
-                    data-plasmic-override={overrides.copy15}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy15,
-                      {
-                        [sty.copy15global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Veidojiet inov\u0101ciju un p\u0113tniec\u012bbas komandas, atkl\u0101jiet nepiln\u012bbas l\u0113mumu pie\u0146em\u0161an\u0101 un att\u012bstiet kognit\u012bv\u0101s prasmes."
-                      : "Build innovative and R&D teams, identify gaps in decision-making and develop cognitive skills."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__nuOkQ)}>
-            <div className={classNames("all", sty.freeBox__kPwaX)}>
-              <H2
-                data-plasmic-name={"copy16"}
-                data-plasmic-override={overrides.copy16}
-                className={classNames("__wab_instance", sty.copy16, {
-                  [sty.copy16global_language_lv]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Mūsu pieeja"
-                    : "Our approach"
-                }
-                white={true}
-              />
-
-              <div className={classNames("all", sty.freeBox__itc11)}>
-                <div className={classNames("all", sty.freeBox__jptC0)}>
-                  <h3
-                    data-plasmic-name={"copy17"}
-                    data-plasmic-override={overrides.copy17}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy17,
-                      {
-                        [sty.copy17global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Atrodam probl\u0113mas c\u0113loni"
-                      : "Find the root cause"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy18"}
-                    data-plasmic-override={overrides.copy18}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy18,
-                      {
-                        [sty.copy18global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Izv\u0113rt\u0113jam situ\u0101ciju kopum\u0101 un izstr\u0101d\u0101jam j\u016bsu vajadz\u012bb\u0101m piem\u0113rotu risin\u0101jumu."
-                      : "We consider the whole situation and design a solution around your needs."}
-                  </p>
-                </div>
-                <div className={classNames("all", sty.freeBox__tqDnZ)}>
-                  <h3
-                    data-plasmic-name={"copy19"}
-                    data-plasmic-override={overrides.copy19}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy19,
-                      {
-                        [sty.copy19global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Apvienojam p\u0113tniec\u012bbu un praksi"
-                      : "Combine research and practice"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy20"}
-                    data-plasmic-override={overrides.copy20}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy20,
-                      {
-                        [sty.copy20global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Izmantojam akad\u0113misk\u0101s zin\u0101\u0161anas un praktisko pieredzi, lai izstr\u0101d\u0101tu nov\u0113rt\u0113\u0161anas r\u012bkus."
-                      : "We apply academic expertise and practical experience to develop assessment tools."}
-                  </p>
-                </div>
-                <div className={classNames("all", sty.freeBox__kUgnG)}>
-                  <h3
-                    data-plasmic-name={"copy21"}
-                    data-plasmic-override={overrides.copy21}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy21,
-                      {
-                        [sty.copy21global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Koncentr\u0113jamies uz rezult\u0101tiem"
-                      : "Focus on outcomes"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy22"}
-                    data-plasmic-override={overrides.copy22}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy22,
-                      {
-                        [sty.copy22global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Cie\u0161i sadarbojamies ar j\u016bsu komandu un pal\u012bdzam izmantot ieg\u016btos rezult\u0101tus praks\u0113."
-                      : "We work closely with your team and support you as you put the findings into practice."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section___75AKd)}>
-            <div className={classNames("all", sty.freeBox__hWj69)}>
-              <H2
-                data-plasmic-name={"copy23"}
-                data-plasmic-override={overrides.copy23}
-                className={classNames("__wab_instance", sty.copy23, {
-                  [sty.copy23global_language_lv]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Ko sniedz diagnostika"
-                    : "What diagnostics delivers"
-                }
-              />
-
-              <div className={classNames("all", sty.freeBox__fXSmY)}>
-                <div className={classNames("all", sty.freeBox__kvQBm)}>
-                  <h3
-                    data-plasmic-name={"copy24"}
-                    data-plasmic-override={overrides.copy24}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy24,
-                      {
-                        [sty.copy24global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Uz\u0146\u0113mumam"
-                      : "For the business"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy25"}
-                    data-plasmic-override={overrides.copy25}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy25,
-                      {
-                        [sty.copy25global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Atrodiet l\u012bderus, uzlabojiet anal\u012btisko un strat\u0113\u0123isko darbu, maziniet darb\u012bbas riskus un m\u0113r\u0137tiec\u012bgi ieguldiet apm\u0101c\u012bb\u0101s."
-                      : "Identify leaders, improve analytical and strategic work, reduce operational risks and target training investments."}
-                  </p>
-                </div>
-                <div className={classNames("all", sty.freeBox__zOtPk)}>
-                  <h3
-                    data-plasmic-name={"copy26"}
-                    data-plasmic-override={overrides.copy26}
-                    className={classNames(
-                      "all",
-                      "h3",
-                      "h3__5CArW",
-                      "__wab_text",
-                      sty.copy26,
-                      {
-                        [sty.copy26global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Dal\u012bbniekiem"
-                      : "For participants"}
-                  </h3>
-                  <p
-                    data-plasmic-name={"copy27"}
-                    data-plasmic-override={overrides.copy27}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.copy27,
-                      {
-                        [sty.copy27global_language_lv]: hasVariant(
-                          globalVariants,
-                          "language",
-                          "lv"
-                        )
-                      }
-                    )}
-                  >
-                    {hasVariant(globalVariants, "language", "lv")
-                      ? "Apziniet savas stipr\u0101s puses, nosakiet pilnveidojam\u0101s prasmes un sa\u0146emiet individu\u0101lus ieteikumus."
-                      : "Understand your strengths, identify skills to develop and get individual recommendations."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <div
-            data-plasmic-name={"contactAnchor"}
-            data-plasmic-override={overrides.contactAnchor}
-            className={classNames("all", sty.contactAnchor)}
-            id={"diagnostics-contact"}
-          >
-            <FormSection
-              data-plasmic-name={"diagnosticsContact"}
-              data-plasmic-override={overrides.diagnosticsContact}
-              className={classNames("__wab_instance", sty.diagnosticsContact, {
-                [sty.diagnosticsContactglobal_language_lv]: hasVariant(
-                  globalVariants,
-                  "language",
-                  "lv"
-                )
-              })}
-              description={
-                hasVariant(globalVariants, "language", "lv")
-                  ? "Pastāstiet, kā varam palīdzēt jūsu uzņēmumam."
-                  : ""
-              }
-              form={
-                <div
-                  className={classNames("all", sty.freeBox___434Gf, {
-                    [sty.freeBoxglobal_language_lv___434Gfk8AD2]: hasVariant(
-                      globalVariants,
-                      "language",
-                      "lv"
-                    )
-                  })}
-                >
-                  <H2
-                    data-plasmic-name={"copy28"}
-                    data-plasmic-override={overrides.copy28}
-                    className={classNames("__wab_instance", sty.copy28, {
-                      [sty.copy28global_language_lv]: hasVariant(
-                        globalVariants,
-                        "language",
-                        "lv"
-                      )
-                    })}
-                    left={
+                    description={
                       hasVariant(globalVariants, "language", "lv")
-                        ? true
-                        : undefined
+                        ? "Pastāstiet, kā varam palīdzēt jūsu uzņēmumam."
+                        : ""
+                    }
+                    form={
+                      <div
+                        className={classNames("all", sty.freeBox___434Gf, {
+                          [sty.freeBoxglobal_language_lv___434Gfk8AD2]:
+                            hasVariant(globalVariants, "language", "lv")
+                        })}
+                      >
+                        <H2
+                          data-plasmic-name={"copy28"}
+                          data-plasmic-override={overrides.copy28}
+                          className={classNames("__wab_instance", sty.copy28, {
+                            [sty.copy28global_language_lv]: hasVariant(
+                              globalVariants,
+                              "language",
+                              "lv"
+                            )
+                          })}
+                          left={
+                            hasVariant(globalVariants, "language", "lv")
+                              ? true
+                              : undefined
+                          }
+                          title={
+                            hasVariant(globalVariants, "language", "lv")
+                              ? "Izmēģiniet novērtējumu"
+                              : "Get a consultation"
+                          }
+                          white={true}
+                        />
+
+                        <MainForm
+                          data-plasmic-name={"mainForm"}
+                          data-plasmic-override={overrides.mainForm}
+                          className={classNames("__wab_instance", sty.mainForm)}
+                        />
+                      </div>
                     }
                     title={
                       hasVariant(globalVariants, "language", "lv")
-                        ? "Izmēģiniet novērtējumu"
-                        : "Get a consultation"
+                        ? "Kontakti"
+                        : "Try the assessment "
                     }
-                    white={true}
-                  />
-
-                  <MainForm
-                    data-plasmic-name={"mainForm"}
-                    data-plasmic-override={overrides.mainForm}
-                    className={classNames("__wab_instance", sty.mainForm)}
-                  />
+                  >
+                    <div
+                      className={classNames("all", sty.freeBox__gXcgd, {
+                        [sty.freeBoxglobal_language_lv__gXcgdK8AD2]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                    >
+                      <p
+                        data-plasmic-name={"copy29"}
+                        data-plasmic-override={overrides.copy29}
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.copy29,
+                          {
+                            [sty.copy29global_language_lv]: hasVariant(
+                              globalVariants,
+                              "language",
+                              "lv"
+                            )
+                          }
+                        )}
+                      >
+                        {hasVariant(globalVariants, "language", "lv")
+                          ? "Izm\u0113\u0123iniet \u012bso demonstr\u0101cijas versiju. Lai veiktu pilnu nov\u0113rt\u0113jumu, sazinieties ar mums."
+                          : "Take a short demo. Contact us for the full assessment."}
+                      </p>
+                      <PlasmicLink__
+                        className={classNames(
+                          "all",
+                          "a",
+                          "a__5CArW",
+                          sty.link__lJaiZ
+                        )}
+                        component={Link}
+                        href={"https://www.1ka.si/demo-t-a"}
+                        legacyBehavior={false}
+                        platform={"nextjs"}
+                        target={"_blank"}
+                      >
+                        <BtnSecond
+                          data-plasmic-name={"btnSecond"}
+                          data-plasmic-override={overrides.btnSecond}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.btnSecond,
+                            {
+                              [sty.btnSecondglobal_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                          text={
+                            hasVariant(globalVariants, "language", "lv")
+                              ? "Izm\u0113\u0123in\u0101t demonstr\u0101ciju"
+                              : "Try the demo"
+                          }
+                        />
+                      </PlasmicLink__>
+                    </div>
+                    <div
+                      data-plasmic-name={"text"}
+                      data-plasmic-override={overrides.text}
+                      className={classNames("all", "__wab_text", sty.text)}
+                    >
+                      <React.Fragment>
+                        {(() => {
+                          try {
+                            return $props.description;
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return "welcome@thinking-people.eu";
+                            }
+                            throw e;
+                          }
+                        })()}
+                      </React.Fragment>
+                    </div>
+                  </FormSection>
                 </div>
-              }
-              title={
-                hasVariant(globalVariants, "language", "lv")
-                  ? "Kontakti"
-                  : "Try the assessment "
-              }
-            >
-              <div
-                className={classNames("all", sty.freeBox__gXcgd, {
-                  [sty.freeBoxglobal_language_lv__gXcgdK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-              >
-                <p
-                  data-plasmic-name={"copy29"}
-                  data-plasmic-override={overrides.copy29}
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.copy29,
-                    {
-                      [sty.copy29global_language_lv]: hasVariant(
-                        globalVariants,
-                        "language",
-                        "lv"
-                      )
-                    }
-                  )}
-                >
-                  {hasVariant(globalVariants, "language", "lv")
-                    ? "Izm\u0113\u0123iniet \u012bso demonstr\u0101cijas versiju. Lai veiktu pilnu nov\u0113rt\u0113jumu, sazinieties ar mums."
-                    : "Take a short demo. Contact us for the full assessment."}
-                </p>
-                <PlasmicLink__
-                  className={classNames(
-                    "all",
-                    "a",
-                    "a__5CArW",
-                    sty.link__lJaiZ
-                  )}
-                  component={Link}
-                  href={"https://www.1ka.si/demo-t-a"}
-                  legacyBehavior={false}
-                  platform={"nextjs"}
-                  target={"_blank"}
-                >
-                  <BtnSecond
-                    data-plasmic-name={"btnSecond"}
-                    data-plasmic-override={overrides.btnSecond}
-                    className={classNames("__wab_instance", sty.btnSecond, {
-                      [sty.btnSecondglobal_language_lv]: hasVariant(
-                        globalVariants,
-                        "language",
-                        "lv"
-                      )
-                    })}
-                    text={
-                      hasVariant(globalVariants, "language", "lv")
-                        ? "Izm\u0113\u0123in\u0101t demonstr\u0101ciju"
-                        : "Try the demo"
-                    }
-                  />
-                </PlasmicLink__>
               </div>
-              <div
-                data-plasmic-name={"text"}
-                data-plasmic-override={overrides.text}
-                className={classNames("all", "__wab_text", sty.text)}
-              >
-                <React.Fragment>
-                  {(() => {
-                    try {
-                      return $props.description;
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return "welcome@thinking-people.eu";
-                      }
-                      throw e;
-                    }
-                  })()}
-                </React.Fragment>
-              </div>
-            </FormSection>
-          </div>
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+            }
           />
         </div>
       </div>
@@ -1100,7 +1107,7 @@ function PlasmicDiagnostics__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "copy1",
     "copy2",
     "copy3",
@@ -1133,10 +1140,44 @@ const PlasmicDescendants = {
     "mainForm",
     "copy29",
     "btnSecond",
-    "text",
-    "footerSection"
+    "text"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "copy1",
+    "copy2",
+    "copy3",
+    "optimizedImage",
+    "copy4",
+    "thinkingSkills",
+    "creativeThinking",
+    "criticalThinking",
+    "systemsThinking",
+    "copy11",
+    "copy12",
+    "copy13",
+    "copy14",
+    "copy15",
+    "copy16",
+    "copy17",
+    "copy18",
+    "copy19",
+    "copy20",
+    "copy21",
+    "copy22",
+    "copy23",
+    "copy24",
+    "copy25",
+    "copy26",
+    "copy27",
+    "contactAnchor",
+    "diagnosticsContact",
+    "copy28",
+    "mainForm",
+    "copy29",
+    "btnSecond",
+    "text"
+  ],
   copy1: ["copy1"],
   copy2: ["copy2"],
   copy3: ["copy3"],
@@ -1189,15 +1230,14 @@ const PlasmicDescendants = {
   mainForm: ["mainForm"],
   copy29: ["copy29"],
   btnSecond: ["btnSecond"],
-  text: ["text"],
-  footerSection: ["footerSection"]
+  text: ["text"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   copy1: "h1";
   copy2: "p";
   copy3: "span";
@@ -1231,7 +1271,6 @@ type NodeDefaultElementType = {
   copy29: "p";
   btnSecond: typeof BtnSecond;
   text: "div";
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1296,7 +1335,7 @@ export const PlasmicDiagnostics = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     copy1: makeNodeComponent("copy1"),
     copy2: makeNodeComponent("copy2"),
     copy3: makeNodeComponent("copy3"),
@@ -1330,7 +1369,6 @@ export const PlasmicDiagnostics = Object.assign(
     copy29: makeNodeComponent("copy29"),
     btnSecond: makeNodeComponent("btnSecond"),
     text: makeNodeComponent("text"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicDiagnostics
     internalVariantProps: PlasmicDiagnostics__VariantProps,

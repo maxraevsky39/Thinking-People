@@ -59,8 +59,7 @@ import {
   useGlobalActions
 } from "@plasmicapp/react-web/lib/host";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -150,14 +149,13 @@ export const PlasmicTermsAndConditions__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicTermsAndConditions__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   main?: Flex__<"main">;
   article?: Flex__<"article">;
   header?: Flex__<"header">;
   h1?: Flex__<"h1">;
   strong?: Flex__<"strong">;
   link?: Flex__<"a"> & Partial<LinkProps>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultTermsAndConditionsProps {}
@@ -269,406 +267,406 @@ function PlasmicTermsAndConditions__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <main
-            data-plasmic-name={"main"}
-            data-plasmic-override={overrides.main}
-            className={classNames("all", sty.main)}
-          >
-            <article
-              data-plasmic-name={"article"}
-              data-plasmic-override={overrides.article}
-              className={classNames("all", sty.article)}
-              lang={"en"}
-            >
-              <header
-                data-plasmic-name={"header"}
-                data-plasmic-override={overrides.header}
-                className={classNames("all", sty.header)}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__nfxj)}
+                label={"pageContent"}
               >
-                <h1
-                  data-plasmic-name={"h1"}
-                  data-plasmic-override={overrides.h1}
-                  className={classNames(
-                    "all",
-                    "h1",
-                    "h1__5CArW",
-                    "__wab_text",
-                    sty.h1
-                  )}
+                <main
+                  data-plasmic-name={"main"}
+                  data-plasmic-override={overrides.main}
+                  className={classNames("all", sty.main)}
                 >
-                  {"TERMS AND CONDITIONS"}
-                </h1>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p___52P8N
-                  )}
-                >
-                  {"Last Updated: 22.04.2025"}
-                </p>
-              </header>
-              <section className={classNames("all", sty.section__xgb9T)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__mntSs
-                  )}
-                >
-                  {"1. Introduction"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__cdeO
-                  )}
-                >
-                  {
-                    "Welcome to Thinking People! By accessing and using our website (thinking-people.eu), you agree to these Terms & Conditions. If you do not agree, please do not use our website."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section___0ObOj)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__rGDU
-                  )}
-                >
-                  {"2. Use of the Website"}
-                </h2>
-                <div
-                  className={classNames("all", sty.freeBox__h7Bd6)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox__jwSaM)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
+                  <article
+                    data-plasmic-name={"article"}
+                    data-plasmic-override={overrides.article}
+                    className={classNames("all", sty.article)}
+                    lang={"en"}
                   >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__omitM
-                      )}
+                    <header
+                      data-plasmic-name={"header"}
+                      data-plasmic-override={overrides.header}
+                      className={classNames("all", sty.header)}
                     >
-                      {
-                        "You must be at least 18 years old or have parental consent to use this site."
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox___3BNev)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span___9JTfI
-                      )}
-                    >
-                      {
-                        "You agree to use the website lawfully and not engage in any fraudulent or harmful activities."
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__v9Zzt)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__bverH
-                      )}
-                    >
-                      {
-                        "Unauthorized use or distribution of our content is prohibited."
-                      }
-                    </span>
-                  </div>
-                </div>
-              </section>
-              <section className={classNames("all", sty.section__iXwr5)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__wsCb
-                  )}
-                >
-                  {"3. Intellectual Property"}
-                </h2>
-                <div
-                  className={classNames("all", sty.freeBox__vaA5)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox___4UrkI)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__ieOZ
-                      )}
-                    >
-                      {
-                        "All content on this website, including text, graphics, logos, and images, is owned by or licensed to Thinking People."
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox__rw1Tf)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__kozzo
-                      )}
-                    >
-                      {
-                        "You may not copy, reproduce, or distribute any content without written permission."
-                      }
-                    </span>
-                  </div>
-                </div>
-              </section>
-              <section className={classNames("all", sty.section__c0O9W)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__sYYgu
-                  )}
-                >
-                  {"4. Privacy & Cookies"}
-                </h2>
-                <div
-                  className={classNames("all", sty.freeBox__bt2W0)}
-                  role={"list"}
-                  style={{ listStyleType: "disc" }}
-                >
-                  <div
-                    className={classNames("all", sty.freeBox__anPen)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__jc8GN
-                      )}
-                    >
-                      {
-                        "We collect and process personal data as outlined in our Privacy Policy."
-                      }
-                    </span>
-                  </div>
-                  <div
-                    className={classNames("all", sty.freeBox___9SPzC)}
-                    role={"listitem"}
-                    style={{ listStyleType: "disc" }}
-                  >
-                    <span
-                      className={classNames(
-                        "all",
-                        "span",
-                        "span__5CArW",
-                        "__wab_text",
-                        sty.span__gC9Ap
-                      )}
-                    >
-                      {
-                        "Cookies are used to enhance your experience. You can find more information on our Cookie Pop-up."
-                      }
-                    </span>
-                  </div>
-                </div>
-              </section>
-              <section className={classNames("all", sty.section__edeh0)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__uRgF
-                  )}
-                >
-                  {"5. Third-Party Links"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p___2I5Xj
-                  )}
-                >
-                  {
-                    "External links are provided for convenience; we do not endorse or take responsibility for third-party content."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__gIrbS)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2___1Og7W
-                  )}
-                >
-                  {"6. Changes to Terms"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__yzyz3
-                  )}
-                >
-                  {
-                    "We may update these Terms & Conditions from time to time. Continued use of the website means acceptance of the latest version."
-                  }
-                </p>
-              </section>
-              <section className={classNames("all", sty.section__k5IHt)}>
-                <h2
-                  className={classNames(
-                    "all",
-                    "h2",
-                    "h2__5CArW",
-                    "__wab_text",
-                    sty.h2__owg9U
-                  )}
-                >
-                  {"7. Contact Us"}
-                </h2>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__j0Cjg
-                  )}
-                >
-                  {
-                    "For any questions regarding these Terms & Conditions, contact us at:"
-                  }
-                </p>
-                <p
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.p__pbPug
-                  )}
-                >
-                  <React.Fragment>
-                    <React.Fragment>{""}</React.Fragment>
-                    {
-                      <strong
-                        data-plasmic-name={"strong"}
-                        data-plasmic-override={overrides.strong}
+                      <h1
+                        data-plasmic-name={"h1"}
+                        data-plasmic-override={overrides.h1}
                         className={classNames(
                           "all",
-                          "strong",
-                          "strong__5CArW",
+                          "h1",
+                          "h1__5CArW",
                           "__wab_text",
-                          "plasmic_default__inline",
-                          sty.strong
+                          sty.h1
                         )}
                       >
-                        {"Email:"}
-                      </strong>
-                    }
-                    <React.Fragment> </React.Fragment>
-                    {
-                      <PlasmicLink__
-                        data-plasmic-name={"link"}
-                        data-plasmic-override={overrides.link}
+                        {"TERMS AND CONDITIONS"}
+                      </h1>
+                      <p
                         className={classNames(
                           "all",
-                          "a",
-                          "a__5CArW",
+                          "p",
+                          "p__5CArW",
                           "__wab_text",
-                          "plasmic_default__inline",
-                          sty.link
+                          sty.p___52P8N
                         )}
-                        component={Link}
-                        href={"mailto:welcome@thinking-people.eu"}
-                        legacyBehavior={false}
-                        platform={"nextjs"}
-                        style={{ overflowWrap: "anywhere" }}
                       >
-                        {"welcome@thinking-people.eu"}
-                      </PlasmicLink__>
-                    }
-                    <React.Fragment>{""}</React.Fragment>
-                  </React.Fragment>
-                </p>
-              </section>
-            </article>
-          </main>
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+                        {"Last Updated: 22.04.2025"}
+                      </p>
+                    </header>
+                    <section className={classNames("all", sty.section__xgb9T)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__mntSs
+                        )}
+                      >
+                        {"1. Introduction"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__cdeO
+                        )}
+                      >
+                        {
+                          "Welcome to Thinking People! By accessing and using our website (thinking-people.eu), you agree to these Terms & Conditions. If you do not agree, please do not use our website."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section___0ObOj)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__rGDU
+                        )}
+                      >
+                        {"2. Use of the Website"}
+                      </h2>
+                      <div
+                        className={classNames("all", sty.freeBox__h7Bd6)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox__jwSaM)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__omitM
+                            )}
+                          >
+                            {
+                              "You must be at least 18 years old or have parental consent to use this site."
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox___3BNev)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span___9JTfI
+                            )}
+                          >
+                            {
+                              "You agree to use the website lawfully and not engage in any fraudulent or harmful activities."
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__v9Zzt)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__bverH
+                            )}
+                          >
+                            {
+                              "Unauthorized use or distribution of our content is prohibited."
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                    <section className={classNames("all", sty.section__iXwr5)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__wsCb
+                        )}
+                      >
+                        {"3. Intellectual Property"}
+                      </h2>
+                      <div
+                        className={classNames("all", sty.freeBox__vaA5)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox___4UrkI)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__ieOZ
+                            )}
+                          >
+                            {
+                              "All content on this website, including text, graphics, logos, and images, is owned by or licensed to Thinking People."
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox__rw1Tf)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__kozzo
+                            )}
+                          >
+                            {
+                              "You may not copy, reproduce, or distribute any content without written permission."
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                    <section className={classNames("all", sty.section__c0O9W)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__sYYgu
+                        )}
+                      >
+                        {"4. Privacy & Cookies"}
+                      </h2>
+                      <div
+                        className={classNames("all", sty.freeBox__bt2W0)}
+                        role={"list"}
+                        style={{ listStyleType: "disc" }}
+                      >
+                        <div
+                          className={classNames("all", sty.freeBox__anPen)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__jc8GN
+                            )}
+                          >
+                            {
+                              "We collect and process personal data as outlined in our Privacy Policy."
+                            }
+                          </span>
+                        </div>
+                        <div
+                          className={classNames("all", sty.freeBox___9SPzC)}
+                          role={"listitem"}
+                          style={{ listStyleType: "disc" }}
+                        >
+                          <span
+                            className={classNames(
+                              "all",
+                              "span",
+                              "span__5CArW",
+                              "__wab_text",
+                              sty.span__gC9Ap
+                            )}
+                          >
+                            {
+                              "Cookies are used to enhance your experience. You can find more information on our Cookie Pop-up."
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </section>
+                    <section className={classNames("all", sty.section__edeh0)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__uRgF
+                        )}
+                      >
+                        {"5. Third-Party Links"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p___2I5Xj
+                        )}
+                      >
+                        {
+                          "External links are provided for convenience; we do not endorse or take responsibility for third-party content."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__gIrbS)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2___1Og7W
+                        )}
+                      >
+                        {"6. Changes to Terms"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__yzyz3
+                        )}
+                      >
+                        {
+                          "We may update these Terms & Conditions from time to time. Continued use of the website means acceptance of the latest version."
+                        }
+                      </p>
+                    </section>
+                    <section className={classNames("all", sty.section__k5IHt)}>
+                      <h2
+                        className={classNames(
+                          "all",
+                          "h2",
+                          "h2__5CArW",
+                          "__wab_text",
+                          sty.h2__owg9U
+                        )}
+                      >
+                        {"7. Contact Us"}
+                      </h2>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__j0Cjg
+                        )}
+                      >
+                        {
+                          "For any questions regarding these Terms & Conditions, contact us at:"
+                        }
+                      </p>
+                      <p
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.p__pbPug
+                        )}
+                      >
+                        <React.Fragment>
+                          <React.Fragment>{""}</React.Fragment>
+                          {
+                            <strong
+                              data-plasmic-name={"strong"}
+                              data-plasmic-override={overrides.strong}
+                              className={classNames(
+                                "all",
+                                "strong",
+                                "strong__5CArW",
+                                "__wab_text",
+                                "plasmic_default__inline",
+                                sty.strong
+                              )}
+                            >
+                              {"Email:"}
+                            </strong>
+                          }
+                          <React.Fragment> </React.Fragment>
+                          {
+                            <PlasmicLink__
+                              data-plasmic-name={"link"}
+                              data-plasmic-override={overrides.link}
+                              className={classNames(
+                                "all",
+                                "a",
+                                "a__5CArW",
+                                "__wab_text",
+                                "plasmic_default__inline",
+                                sty.link
+                              )}
+                              component={Link}
+                              href={"mailto:welcome@thinking-people.eu"}
+                              legacyBehavior={false}
+                              platform={"nextjs"}
+                              style={{ overflowWrap: "anywhere" }}
+                            >
+                              {"welcome@thinking-people.eu"}
+                            </PlasmicLink__>
+                          }
+                          <React.Fragment>{""}</React.Fragment>
+                        </React.Fragment>
+                      </p>
+                    </section>
+                  </article>
+                </main>
+              </div>
+            }
           />
         </div>
       </div>
@@ -679,37 +677,42 @@ function PlasmicTermsAndConditions__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "main",
     "article",
     "header",
     "h1",
     "strong",
-    "link",
-    "footerSection"
+    "link"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "main",
+    "article",
+    "header",
+    "h1",
+    "strong",
+    "link"
+  ],
   main: ["main", "article", "header", "h1", "strong", "link"],
   article: ["article", "header", "h1", "strong", "link"],
   header: ["header", "h1"],
   h1: ["h1"],
   strong: ["strong"],
-  link: ["link"],
-  footerSection: ["footerSection"]
+  link: ["link"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   main: "main";
   article: "article";
   header: "header";
   h1: "h1";
   strong: "strong";
   link: "a";
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -774,14 +777,13 @@ export const PlasmicTermsAndConditions = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     main: makeNodeComponent("main"),
     article: makeNodeComponent("article"),
     header: makeNodeComponent("header"),
     h1: makeNodeComponent("h1"),
     strong: makeNodeComponent("strong"),
     link: makeNodeComponent("link"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicTermsAndConditions
     internalVariantProps: PlasmicTermsAndConditions__VariantProps,

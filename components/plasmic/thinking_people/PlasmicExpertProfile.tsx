@@ -68,14 +68,13 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { OptimizedImage } from "../../OptimizedImage"; // plasmic-import: 2sAw0k_qEFgf/codeComponent
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
 import CaseCard from "../../CaseCard"; // plasmic-import: aNWZrHM0kBmf/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 import { strapiUrl as $dataTokens_5CArW_strapiUrl } from "./plasmic-data-tokens"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/dataTokens
@@ -218,7 +217,7 @@ export const PlasmicExpertProfile__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicExpertProfile__OverridesType = {
   expertNode1?: Flex__<"div">;
-  expertNode2?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   expertHero?: Flex__<"section">;
   expertNode4?: Flex__<"div">;
   expertNode5?: Flex__<"p">;
@@ -233,7 +232,6 @@ export type PlasmicExpertProfile__OverridesType = {
   expertNode17?: Flex__<"div">;
   expertNode18?: Flex__<typeof H2>;
   watchExpertDemo?: Flex__<"a"> & Partial<LinkProps>;
-  freeBox?: Flex__<"div">;
   demoThumbnail?: Flex__<typeof OptimizedImage>;
   span?: Flex__<"span">;
   expertPrograms?: Flex__<"section">;
@@ -261,7 +259,6 @@ export type PlasmicExpertProfile__OverridesType = {
   expertNode48?: Flex__<"p">;
   expertNode49?: Flex__<"span">;
   expertNode50?: Flex__<typeof FormSection>;
-  expertNode51?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultExpertProfileProps {}
@@ -414,554 +411,584 @@ function PlasmicExpertProfile__RenderFunc(props: {
             sty.expertNode1
           )}
         >
-          <Navbar
-            data-plasmic-name={"expertNode2"}
-            data-plasmic-override={overrides.expertNode2}
-            className={classNames("__wab_instance", sty.expertNode2)}
-            noAnimation={true}
-          />
-
-          <section
-            data-plasmic-name={"expertHero"}
-            data-plasmic-override={overrides.expertHero}
-            className={classNames("all", sty.expertHero)}
-          >
-            <div
-              data-plasmic-name={"expertNode4"}
-              data-plasmic-override={overrides.expertNode4}
-              className={classNames("all", sty.expertNode4)}
-            >
-              <p
-                data-plasmic-name={"expertNode5"}
-                data-plasmic-override={overrides.expertNode5}
-                className={classNames(
-                  "all",
-                  "p",
-                  "p__5CArW",
-                  "__wab_text",
-                  sty.expertNode5
-                )}
-                style={{ fontStyle: "normal" }}
-              >
-                {"OUR EXPERTS"}
-              </p>
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
               <div
-                data-plasmic-name={"expertHeroRow"}
-                data-plasmic-override={overrides.expertHeroRow}
-                className={classNames("all", sty.expertHeroRow)}
+                className={classNames("all", sty.freeBox___2M3Xj)}
+                label={"pageContent"}
               >
-                <div
-                  data-plasmic-name={"expertHeroText"}
-                  data-plasmic-override={overrides.expertHeroText}
-                  className={classNames("all", sty.expertHeroText)}
+                <section
+                  data-plasmic-name={"expertHero"}
+                  data-plasmic-override={overrides.expertHero}
+                  className={classNames("all", sty.expertHero)}
                 >
-                  <h1
-                    data-plasmic-name={"expertNode8"}
-                    data-plasmic-override={overrides.expertNode8}
-                    className={classNames(
-                      "all",
-                      "h1",
-                      "h1__5CArW",
-                      "__wab_text",
-                      sty.expertNode8
-                    )}
-                    style={{ fontStyle: "normal" }}
+                  <div
+                    data-plasmic-name={"expertNode4"}
+                    data-plasmic-override={overrides.expertNode4}
+                    className={classNames("all", sty.expertNode4)}
                   >
-                    <React.Fragment>
-                      {$q.experts.data?.body?.data?.experts?.[0]?.name ?? ""}
-                    </React.Fragment>
-                  </h1>
-                  <p
-                    data-plasmic-name={"expertNode9"}
-                    data-plasmic-override={overrides.expertNode9}
-                    className={classNames(
-                      "all",
-                      "p",
-                      "p__5CArW",
-                      "__wab_text",
-                      sty.expertNode9
-                    )}
-                    style={{ fontStyle: "normal" }}
-                  >
-                    <React.Fragment>
-                      {$q.experts.data?.body?.data?.experts?.[0]?.role ?? ""}
-                    </React.Fragment>
-                  </p>
-                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                    $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
-                      c => c.__typename === "ComponentContentRichText"
-                    )?.body ?? []
-                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                    const bioParagraph = __plasmic_item_0;
-                    const currentIndex = __plasmic_idx_0;
-                    return (
-                      <p
-                        data-plasmic-name={"expertBiographyParagraph"}
-                        data-plasmic-override={
-                          overrides.expertBiographyParagraph
-                        }
-                        className={classNames(
-                          "all",
-                          "p",
-                          "p__5CArW",
-                          "__wab_text",
-                          sty.expertBiographyParagraph
-                        )}
-                        key={currentIndex}
-                        style={{ fontStyle: "normal" }}
-                      >
-                        <React.Fragment>
-                          {(bioParagraph.children ?? [])
-                            .map(c => c.text ?? "")
-                            .join("")}
-                        </React.Fragment>
-                      </p>
-                    );
-                  })}
-                </div>
-                <div
-                  data-plasmic-name={"expertPortrait"}
-                  data-plasmic-override={overrides.expertPortrait}
-                  className={classNames("all", sty.expertPortrait)}
-                  style={
-                    hasVariant(globalVariants, "screen", "mobile")
-                      ? { aspectRatio: "2/3" }
-                      : { aspectRatio: "2/3" }
-                  }
-                >
-                  <OptimizedImage
-                    data-plasmic-name={"expertNode11"}
-                    data-plasmic-override={overrides.expertNode11}
-                    alt={$q.experts.data?.body?.data?.experts?.[0]?.name ?? ""}
-                    className={classNames("__wab_instance", sty.expertNode11)}
-                    fill={true}
-                    format={"auto"}
-                    height={1416}
-                    loading={"eager"}
-                    objectFit={"cover"}
-                    objectPosition={"center"}
-                    placeholder={"blur"}
-                    quality={75}
-                    sizes={"(max-width: 511px) 100vw, 40vw"}
-                    src={
-                      (
-                        $q.experts.data?.body?.data?.experts?.[0]?.photo?.url ??
-                        ""
-                      ).startsWith("/")
-                        ? $dataTokens_5CArW_strapiUrl +
-                          $q.experts.data?.body?.data?.experts?.[0]?.photo?.url
-                        : ($q.experts.data?.body?.data?.experts?.[0]?.photo
-                            ?.url ?? "")
-                    }
-                    width={944}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"expertDemo"}
-            data-plasmic-override={overrides.expertDemo}
-            className={classNames("all", sty.expertDemo)}
-          >
-            <div
-              data-plasmic-name={"expertNode17"}
-              data-plasmic-override={overrides.expertNode17}
-              className={classNames("all", sty.expertNode17)}
-            >
-              <H2
-                data-plasmic-name={"expertNode18"}
-                data-plasmic-override={overrides.expertNode18}
-                className={classNames("__wab_instance", sty.expertNode18)}
-                left={true}
-                title={"Expert’s demo"}
-              />
-
-              <PlasmicLink__
-                data-plasmic-name={"watchExpertDemo"}
-                data-plasmic-override={overrides.watchExpertDemo}
-                className={classNames(
-                  "all",
-                  "a",
-                  "a__5CArW",
-                  sty.watchExpertDemo
-                )}
-                component={Link}
-                href={
-                  $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
-                    c => c.__typename === "ComponentContentVideo"
-                  )?.url ?? ""
-                }
-                legacyBehavior={false}
-                platform={"nextjs"}
-                rel={"noopener noreferrer"}
-                target={"_blank"}
-              >
-                <div
-                  data-plasmic-name={"freeBox"}
-                  data-plasmic-override={overrides.freeBox}
-                  className={classNames("all", sty.freeBox)}
-                  style={{ aspectRatio: "16/9" }}
-                >
-                  <OptimizedImage
-                    data-plasmic-name={"demoThumbnail"}
-                    data-plasmic-override={overrides.demoThumbnail}
-                    alt={"Watch the expert’s demo"}
-                    className={classNames("__wab_instance", sty.demoThumbnail)}
-                    fill={true}
-                    format={"auto"}
-                    height={600}
-                    loading={"lazy"}
-                    objectFit={"cover"}
-                    objectPosition={"center"}
-                    placeholder={"blur"}
-                    quality={75}
-                    sizes={"(max-width: 768px) 100vw, 50vw"}
-                    src={
-                      "https://i.ytimg.com/vi/" +
-                      (
-                        $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
-                          c => c.__typename === "ComponentContentVideo"
-                        )?.url ?? ""
-                      )
-                        .split("v=")[1]
-                        ?.split("&")[0] +
-                      "/hqdefault.jpg"
-                    }
-                    width={800}
-                  />
-                </div>
-                <span
-                  data-plasmic-name={"span"}
-                  data-plasmic-override={overrides.span}
-                  className={classNames(
-                    "all",
-                    "span",
-                    "span__5CArW",
-                    "__wab_text",
-                    sty.span
-                  )}
-                >
-                  {"\u25b6 Watch demo on YouTube \u2197"}
-                </span>
-              </PlasmicLink__>
-            </div>
-          </section>
-          <section
-            data-plasmic-name={"expertPrograms"}
-            data-plasmic-override={overrides.expertPrograms}
-            className={classNames("all", sty.expertPrograms)}
-          >
-            <div
-              data-plasmic-name={"expertNode21"}
-              data-plasmic-override={overrides.expertNode21}
-              className={classNames("all", sty.expertNode21)}
-            >
-              <H2
-                data-plasmic-name={"expertNode22"}
-                data-plasmic-override={overrides.expertNode22}
-                className={classNames("__wab_instance", sty.expertNode22)}
-                left={true}
-                title={"Expert’s programs"}
-              />
-
-              <div
-                data-plasmic-name={"expertNode23"}
-                data-plasmic-override={overrides.expertNode23}
-                className={classNames("all", sty.expertNode23)}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  (
-                    $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
-                      (c, i, a) => c.body?.[0]?.type === "list"
-                    )?.body?.[0]?.children ?? []
-                  )
-                    .map(c => c.children?.find(n => n.type === "link"))
-                    .filter(Boolean)
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const program = __plasmic_item_0;
-                  const caseIndex = __plasmic_idx_0;
-                  return (
-                    <PlasmicLink__
-                      data-plasmic-name={"expertProgramCard"}
-                      data-plasmic-override={overrides.expertProgramCard}
+                    <p
+                      data-plasmic-name={"expertNode5"}
+                      data-plasmic-override={overrides.expertNode5}
                       className={classNames(
                         "all",
-                        "a",
-                        "a__5CArW",
-                        sty.expertProgramCard,
-                        "card-basic card-link"
+                        "p",
+                        "p__5CArW",
+                        "__wab_text",
+                        sty.expertNode5
                       )}
-                      component={Link}
-                      href={program.url}
-                      key={caseIndex}
-                      legacyBehavior={false}
-                      platform={"nextjs"}
+                      style={{ fontStyle: "normal" }}
+                    >
+                      {"OUR EXPERTS"}
+                    </p>
+                    <div
+                      data-plasmic-name={"expertHeroRow"}
+                      data-plasmic-override={overrides.expertHeroRow}
+                      className={classNames("all", sty.expertHeroRow)}
                     >
                       <div
-                        data-plasmic-name={"expertNode25"}
-                        data-plasmic-override={overrides.expertNode25}
-                        className={classNames("all", sty.expertNode25)}
+                        data-plasmic-name={"expertHeroText"}
+                        data-plasmic-override={overrides.expertHeroText}
+                        className={classNames("all", sty.expertHeroText)}
                       >
-                        <h3
-                          data-plasmic-name={"expertNode26"}
-                          data-plasmic-override={overrides.expertNode26}
+                        <h1
+                          data-plasmic-name={"expertNode8"}
+                          data-plasmic-override={overrides.expertNode8}
                           className={classNames(
                             "all",
-                            "h3",
-                            "h3__5CArW",
+                            "h1",
+                            "h1__5CArW",
                             "__wab_text",
-                            sty.expertNode26
+                            sty.expertNode8
                           )}
                           style={{ fontStyle: "normal" }}
                         >
                           <React.Fragment>
-                            {(program.children ?? [])
-                              .map(c => c.text ?? "")
-                              .join("")}
+                            {$q.experts.data?.body?.data?.experts?.[0]?.name ??
+                              ""}
                           </React.Fragment>
-                        </h3>
-                        <span
-                          data-plasmic-name={"expertNode27"}
-                          data-plasmic-override={overrides.expertNode27}
+                        </h1>
+                        <p
+                          data-plasmic-name={"expertNode9"}
+                          data-plasmic-override={overrides.expertNode9}
                           className={classNames(
                             "all",
-                            "span",
-                            "span__5CArW",
+                            "p",
+                            "p__5CArW",
                             "__wab_text",
-                            sty.expertNode27
+                            sty.expertNode9
                           )}
                           style={{ fontStyle: "normal" }}
                         >
-                          {"Explore program \u2192"}
-                        </span>
+                          <React.Fragment>
+                            {$q.experts.data?.body?.data?.experts?.[0]?.role ??
+                              ""}
+                          </React.Fragment>
+                        </p>
+                        {(_par =>
+                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                          $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
+                            c => c.__typename === "ComponentContentRichText"
+                          )?.body ?? []
+                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                          const bioParagraph = __plasmic_item_0;
+                          const currentIndex = __plasmic_idx_0;
+                          return (
+                            <p
+                              data-plasmic-name={"expertBiographyParagraph"}
+                              data-plasmic-override={
+                                overrides.expertBiographyParagraph
+                              }
+                              className={classNames(
+                                "all",
+                                "p",
+                                "p__5CArW",
+                                "__wab_text",
+                                sty.expertBiographyParagraph
+                              )}
+                              key={currentIndex}
+                              style={{ fontStyle: "normal" }}
+                            >
+                              <React.Fragment>
+                                {(bioParagraph.children ?? [])
+                                  .map(c => c.text ?? "")
+                                  .join("")}
+                              </React.Fragment>
+                            </p>
+                          );
+                        })}
                       </div>
-                    </PlasmicLink__>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          {!!$q.experts.data?.body?.data?.experts?.[0]?.caseStudies?.length ? (
-            <section
-              data-plasmic-name={"expertCases"}
-              data-plasmic-override={overrides.expertCases}
-              className={classNames("all", sty.expertCases)}
-            >
-              <div
-                data-plasmic-name={"expertNode29"}
-                data-plasmic-override={overrides.expertNode29}
-                className={classNames("all", sty.expertNode29)}
-              >
-                <H2
-                  data-plasmic-name={"expertNode30"}
-                  data-plasmic-override={overrides.expertNode30}
-                  className={classNames("__wab_instance", sty.expertNode30)}
-                  left={true}
-                  title={"Cases"}
-                />
-
-                <AnimatedFilterGrid
-                  data-plasmic-name={"casesMasonry"}
-                  data-plasmic-override={overrides.casesMasonry}
-                  className={classNames("__wab_instance", sty.casesMasonry)}
-                  columns={3}
-                  duration={0.22}
-                  gap={24}
-                  layout={"masonry"}
-                  mobileColumns={1}
-                  offsetY={8}
-                  tabletColumns={2}
+                      <div
+                        data-plasmic-name={"expertPortrait"}
+                        data-plasmic-override={overrides.expertPortrait}
+                        className={classNames("all", sty.expertPortrait)}
+                        style={
+                          hasVariant(globalVariants, "screen", "mobile")
+                            ? { aspectRatio: "2/3" }
+                            : { aspectRatio: "2/3" }
+                        }
+                      >
+                        <OptimizedImage
+                          data-plasmic-name={"expertNode11"}
+                          data-plasmic-override={overrides.expertNode11}
+                          alt={
+                            $q.experts.data?.body?.data?.experts?.[0]?.name ??
+                            ""
+                          }
+                          className={classNames(
+                            "__wab_instance",
+                            sty.expertNode11
+                          )}
+                          fill={true}
+                          format={"auto"}
+                          height={1416}
+                          loading={"eager"}
+                          objectFit={"cover"}
+                          objectPosition={"center"}
+                          placeholder={"blur"}
+                          quality={75}
+                          sizes={"(max-width: 511px) 100vw, 40vw"}
+                          src={
+                            (
+                              $q.experts.data?.body?.data?.experts?.[0]?.photo
+                                ?.url ?? ""
+                            ).startsWith("/")
+                              ? $dataTokens_5CArW_strapiUrl +
+                                $q.experts.data?.body?.data?.experts?.[0]?.photo
+                                  ?.url
+                              : ($q.experts.data?.body?.data?.experts?.[0]
+                                  ?.photo?.url ?? "")
+                          }
+                          width={944}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"expertDemo"}
+                  data-plasmic-override={overrides.expertDemo}
+                  className={classNames("all", sty.expertDemo)}
                 >
-                  {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                    $q.experts.data?.body?.data?.experts?.[0]?.caseStudies ?? []
-                  ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                    const caseItem = __plasmic_item_0;
-                    const caseIndex = __plasmic_idx_0;
-                    return (
-                      <CaseCard
-                        data-plasmic-name={"expertCaseCard"}
-                        data-plasmic-override={overrides.expertCaseCard}
-                        caseData={caseItem}
-                        className={classNames(
-                          "__wab_instance",
-                          sty.expertCaseCard
-                        )}
-                        key={caseIndex}
-                      />
-                    );
-                  })}
-                </AnimatedFilterGrid>
-              </div>
-            </section>
-          ) : null}
-          <section
-            data-plasmic-name={"otherExperts"}
-            data-plasmic-override={overrides.otherExperts}
-            className={classNames("all", sty.otherExperts)}
-          >
-            <div
-              data-plasmic-name={"expertNode40"}
-              data-plasmic-override={overrides.expertNode40}
-              className={classNames("all", sty.expertNode40)}
-            >
-              <H2
-                data-plasmic-name={"expertNode41"}
-                data-plasmic-override={overrides.expertNode41}
-                className={classNames("__wab_instance", sty.expertNode41)}
-                left={true}
-                title={"Other experts"}
-              />
+                  <div
+                    data-plasmic-name={"expertNode17"}
+                    data-plasmic-override={overrides.expertNode17}
+                    className={classNames("all", sty.expertNode17)}
+                  >
+                    <H2
+                      data-plasmic-name={"expertNode18"}
+                      data-plasmic-override={overrides.expertNode18}
+                      className={classNames("__wab_instance", sty.expertNode18)}
+                      left={true}
+                      title={"Expert’s demo"}
+                    />
 
-              <div
-                data-plasmic-name={"expertNode42"}
-                data-plasmic-override={overrides.expertNode42}
-                className={classNames("all", sty.expertNode42)}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  (() => {
-                    try {
-                      return ($q.experts.data?.body?.data?.otherExperts ?? [])
-                        .filter(e => e.hasProfilePage)
-                        .slice(0, 3);
-                    } catch (e) {
-                      if (
-                        e instanceof TypeError ||
-                        e?.plasmicType === "PlasmicUndefinedDataError"
-                      ) {
-                        return [];
-                      }
-                      throw e;
-                    }
-                  })()
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const expertItem = __plasmic_item_0;
-                  const caseIndex = __plasmic_idx_0;
-                  return (
                     <PlasmicLink__
-                      data-plasmic-name={"otherExpertCard"}
-                      data-plasmic-override={overrides.otherExpertCard}
+                      data-plasmic-name={"watchExpertDemo"}
+                      data-plasmic-override={overrides.watchExpertDemo}
                       className={classNames(
                         "all",
                         "a",
                         "a__5CArW",
-                        sty.otherExpertCard,
-                        "card-basic card-link"
+                        sty.watchExpertDemo
                       )}
                       component={Link}
                       href={
-                        "/" + $ctx.params.locale + "/experts/" + expertItem.slug
+                        $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
+                          c => c.__typename === "ComponentContentVideo"
+                        )?.url ?? ""
                       }
-                      key={caseIndex}
                       legacyBehavior={false}
                       platform={"nextjs"}
+                      rel={"noopener noreferrer"}
+                      target={"_blank"}
                     >
                       <div
-                        data-plasmic-name={"expertNode44"}
-                        data-plasmic-override={overrides.expertNode44}
-                        className={classNames("all", sty.expertNode44)}
-                        style={{ aspectRatio: "4/5" }}
+                        className={classNames("all", sty.freeBox___8U3NM)}
+                        style={{ aspectRatio: "16/9" }}
                       >
                         <OptimizedImage
-                          data-plasmic-name={"expertNode45"}
-                          data-plasmic-override={overrides.expertNode45}
-                          alt={expertItem.name}
+                          data-plasmic-name={"demoThumbnail"}
+                          data-plasmic-override={overrides.demoThumbnail}
+                          alt={"Watch the expert’s demo"}
                           className={classNames(
                             "__wab_instance",
-                            sty.expertNode45
+                            sty.demoThumbnail
                           )}
                           fill={true}
                           format={"auto"}
                           height={600}
                           loading={"lazy"}
                           objectFit={"cover"}
-                          objectPosition={"center top"}
+                          objectPosition={"center"}
                           placeholder={"blur"}
                           quality={75}
                           sizes={"(max-width: 768px) 100vw, 50vw"}
                           src={
+                            "https://i.ytimg.com/vi/" +
                             (
-                              (expertItem.cardPhoto || expertItem.photo)?.url ??
-                              ""
-                            ).startsWith("/")
-                              ? $dataTokens_5CArW_strapiUrl +
-                                (expertItem.cardPhoto || expertItem.photo).url
-                              : ((expertItem.cardPhoto || expertItem.photo)
-                                  ?.url ?? "")
+                              $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
+                                c => c.__typename === "ComponentContentVideo"
+                              )?.url ?? ""
+                            )
+                              .split("v=")[1]
+                              ?.split("&")[0] +
+                            "/hqdefault.jpg"
                           }
                           width={800}
                         />
                       </div>
-                      <div
-                        data-plasmic-name={"expertNode46"}
-                        data-plasmic-override={overrides.expertNode46}
-                        className={classNames("all", sty.expertNode46)}
+                      <span
+                        data-plasmic-name={"span"}
+                        data-plasmic-override={overrides.span}
+                        className={classNames(
+                          "all",
+                          "span",
+                          "span__5CArW",
+                          "__wab_text",
+                          sty.span
+                        )}
                       >
-                        <h3
-                          data-plasmic-name={"expertNode47"}
-                          data-plasmic-override={overrides.expertNode47}
-                          className={classNames(
-                            "all",
-                            "h3",
-                            "h3__5CArW",
-                            "__wab_text",
-                            sty.expertNode47
-                          )}
-                          style={{ fontStyle: "normal" }}
-                        >
-                          <React.Fragment>{expertItem.name}</React.Fragment>
-                        </h3>
-                        <p
-                          data-plasmic-name={"expertNode48"}
-                          data-plasmic-override={overrides.expertNode48}
-                          className={classNames(
-                            "all",
-                            "p",
-                            "p__5CArW",
-                            "__wab_text",
-                            sty.expertNode48
-                          )}
-                          style={{ fontStyle: "normal" }}
-                        >
-                          <React.Fragment>
-                            {expertItem.role ||
-                              expertItem.shortDescription ||
-                              ""}
-                          </React.Fragment>
-                        </p>
-                        <span
-                          data-plasmic-name={"expertNode49"}
-                          data-plasmic-override={overrides.expertNode49}
-                          className={classNames(
-                            "all",
-                            "span",
-                            "span__5CArW",
-                            "__wab_text",
-                            sty.expertNode49
-                          )}
-                          style={{ fontStyle: "normal" }}
-                        >
-                          {"Meet the expert \u2192"}
-                        </span>
-                      </div>
+                        {"\u25b6 Watch demo on YouTube \u2197"}
+                      </span>
                     </PlasmicLink__>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-          <FormSection
-            data-plasmic-name={"expertNode50"}
-            data-plasmic-override={overrides.expertNode50}
-            className={classNames("__wab_instance", sty.expertNode50)}
-            description={"Tell us about your business challenge."}
-            title={"Contacts"}
-          />
+                  </div>
+                </section>
+                <section
+                  data-plasmic-name={"expertPrograms"}
+                  data-plasmic-override={overrides.expertPrograms}
+                  className={classNames("all", sty.expertPrograms)}
+                >
+                  <div
+                    data-plasmic-name={"expertNode21"}
+                    data-plasmic-override={overrides.expertNode21}
+                    className={classNames("all", sty.expertNode21)}
+                  >
+                    <H2
+                      data-plasmic-name={"expertNode22"}
+                      data-plasmic-override={overrides.expertNode22}
+                      className={classNames("__wab_instance", sty.expertNode22)}
+                      left={true}
+                      title={"Expert’s programs"}
+                    />
 
-          <FooterSection
-            data-plasmic-name={"expertNode51"}
-            data-plasmic-override={overrides.expertNode51}
-            className={classNames("__wab_instance", sty.expertNode51)}
+                    <div
+                      data-plasmic-name={"expertNode23"}
+                      data-plasmic-override={overrides.expertNode23}
+                      className={classNames("all", sty.expertNode23)}
+                    >
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        (
+                          $q.experts.data?.body?.data?.experts?.[0]?.content?.find(
+                            (c, i, a) => c.body?.[0]?.type === "list"
+                          )?.body?.[0]?.children ?? []
+                        )
+                          .map(c => c.children?.find(n => n.type === "link"))
+                          .filter(Boolean)
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const program = __plasmic_item_0;
+                        const caseIndex = __plasmic_idx_0;
+                        return (
+                          <PlasmicLink__
+                            data-plasmic-name={"expertProgramCard"}
+                            data-plasmic-override={overrides.expertProgramCard}
+                            className={classNames(
+                              "all",
+                              "a",
+                              "a__5CArW",
+                              sty.expertProgramCard,
+                              "card-basic card-link"
+                            )}
+                            component={Link}
+                            href={program.url}
+                            key={caseIndex}
+                            legacyBehavior={false}
+                            platform={"nextjs"}
+                          >
+                            <div
+                              data-plasmic-name={"expertNode25"}
+                              data-plasmic-override={overrides.expertNode25}
+                              className={classNames("all", sty.expertNode25)}
+                            >
+                              <h3
+                                data-plasmic-name={"expertNode26"}
+                                data-plasmic-override={overrides.expertNode26}
+                                className={classNames(
+                                  "all",
+                                  "h3",
+                                  "h3__5CArW",
+                                  "__wab_text",
+                                  sty.expertNode26
+                                )}
+                                style={{ fontStyle: "normal" }}
+                              >
+                                <React.Fragment>
+                                  {(program.children ?? [])
+                                    .map(c => c.text ?? "")
+                                    .join("")}
+                                </React.Fragment>
+                              </h3>
+                              <span
+                                data-plasmic-name={"expertNode27"}
+                                data-plasmic-override={overrides.expertNode27}
+                                className={classNames(
+                                  "all",
+                                  "span",
+                                  "span__5CArW",
+                                  "__wab_text",
+                                  sty.expertNode27
+                                )}
+                                style={{ fontStyle: "normal" }}
+                              >
+                                {"Explore program \u2192"}
+                              </span>
+                            </div>
+                          </PlasmicLink__>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+                {!!$q.experts.data?.body?.data?.experts?.[0]?.caseStudies
+                  ?.length ? (
+                  <section
+                    data-plasmic-name={"expertCases"}
+                    data-plasmic-override={overrides.expertCases}
+                    className={classNames("all", sty.expertCases)}
+                  >
+                    <div
+                      data-plasmic-name={"expertNode29"}
+                      data-plasmic-override={overrides.expertNode29}
+                      className={classNames("all", sty.expertNode29)}
+                    >
+                      <H2
+                        data-plasmic-name={"expertNode30"}
+                        data-plasmic-override={overrides.expertNode30}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.expertNode30
+                        )}
+                        left={true}
+                        title={"Cases"}
+                      />
+
+                      <AnimatedFilterGrid
+                        data-plasmic-name={"casesMasonry"}
+                        data-plasmic-override={overrides.casesMasonry}
+                        className={classNames(
+                          "__wab_instance",
+                          sty.casesMasonry
+                        )}
+                        columns={3}
+                        duration={0.22}
+                        gap={24}
+                        layout={"masonry"}
+                        mobileColumns={1}
+                        offsetY={8}
+                        tabletColumns={2}
+                      >
+                        {(_par =>
+                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                          $q.experts.data?.body?.data?.experts?.[0]
+                            ?.caseStudies ?? []
+                        ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                          const caseItem = __plasmic_item_0;
+                          const caseIndex = __plasmic_idx_0;
+                          return (
+                            <CaseCard
+                              data-plasmic-name={"expertCaseCard"}
+                              data-plasmic-override={overrides.expertCaseCard}
+                              caseData={caseItem}
+                              className={classNames(
+                                "__wab_instance",
+                                sty.expertCaseCard
+                              )}
+                              key={caseIndex}
+                            />
+                          );
+                        })}
+                      </AnimatedFilterGrid>
+                    </div>
+                  </section>
+                ) : null}
+                <section
+                  data-plasmic-name={"otherExperts"}
+                  data-plasmic-override={overrides.otherExperts}
+                  className={classNames("all", sty.otherExperts)}
+                >
+                  <div
+                    data-plasmic-name={"expertNode40"}
+                    data-plasmic-override={overrides.expertNode40}
+                    className={classNames("all", sty.expertNode40)}
+                  >
+                    <H2
+                      data-plasmic-name={"expertNode41"}
+                      data-plasmic-override={overrides.expertNode41}
+                      className={classNames("__wab_instance", sty.expertNode41)}
+                      left={true}
+                      title={"Other experts"}
+                    />
+
+                    <div
+                      data-plasmic-name={"expertNode42"}
+                      data-plasmic-override={overrides.expertNode42}
+                      className={classNames("all", sty.expertNode42)}
+                    >
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        (() => {
+                          try {
+                            return (
+                              $q.experts.data?.body?.data?.otherExperts ?? []
+                            )
+                              .filter(e => e.hasProfilePage)
+                              .slice(0, 3);
+                          } catch (e) {
+                            if (
+                              e instanceof TypeError ||
+                              e?.plasmicType === "PlasmicUndefinedDataError"
+                            ) {
+                              return [];
+                            }
+                            throw e;
+                          }
+                        })()
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const expertItem = __plasmic_item_0;
+                        const caseIndex = __plasmic_idx_0;
+                        return (
+                          <PlasmicLink__
+                            data-plasmic-name={"otherExpertCard"}
+                            data-plasmic-override={overrides.otherExpertCard}
+                            className={classNames(
+                              "all",
+                              "a",
+                              "a__5CArW",
+                              sty.otherExpertCard,
+                              "card-basic card-link"
+                            )}
+                            component={Link}
+                            href={
+                              "/" +
+                              $ctx.params.locale +
+                              "/experts/" +
+                              expertItem.slug
+                            }
+                            key={caseIndex}
+                            legacyBehavior={false}
+                            platform={"nextjs"}
+                          >
+                            <div
+                              data-plasmic-name={"expertNode44"}
+                              data-plasmic-override={overrides.expertNode44}
+                              className={classNames("all", sty.expertNode44)}
+                              style={{ aspectRatio: "4/5" }}
+                            >
+                              <OptimizedImage
+                                data-plasmic-name={"expertNode45"}
+                                data-plasmic-override={overrides.expertNode45}
+                                alt={expertItem.name}
+                                className={classNames(
+                                  "__wab_instance",
+                                  sty.expertNode45
+                                )}
+                                fill={true}
+                                format={"auto"}
+                                height={600}
+                                loading={"lazy"}
+                                objectFit={"cover"}
+                                objectPosition={"center top"}
+                                placeholder={"blur"}
+                                quality={75}
+                                sizes={"(max-width: 768px) 100vw, 50vw"}
+                                src={
+                                  (
+                                    (expertItem.cardPhoto || expertItem.photo)
+                                      ?.url ?? ""
+                                  ).startsWith("/")
+                                    ? $dataTokens_5CArW_strapiUrl +
+                                      (expertItem.cardPhoto || expertItem.photo)
+                                        .url
+                                    : ((
+                                        expertItem.cardPhoto || expertItem.photo
+                                      )?.url ?? "")
+                                }
+                                width={800}
+                              />
+                            </div>
+                            <div
+                              data-plasmic-name={"expertNode46"}
+                              data-plasmic-override={overrides.expertNode46}
+                              className={classNames("all", sty.expertNode46)}
+                            >
+                              <h3
+                                data-plasmic-name={"expertNode47"}
+                                data-plasmic-override={overrides.expertNode47}
+                                className={classNames(
+                                  "all",
+                                  "h3",
+                                  "h3__5CArW",
+                                  "__wab_text",
+                                  sty.expertNode47
+                                )}
+                                style={{ fontStyle: "normal" }}
+                              >
+                                <React.Fragment>
+                                  {expertItem.name}
+                                </React.Fragment>
+                              </h3>
+                              <p
+                                data-plasmic-name={"expertNode48"}
+                                data-plasmic-override={overrides.expertNode48}
+                                className={classNames(
+                                  "all",
+                                  "p",
+                                  "p__5CArW",
+                                  "__wab_text",
+                                  sty.expertNode48
+                                )}
+                                style={{ fontStyle: "normal" }}
+                              >
+                                <React.Fragment>
+                                  {expertItem.role ||
+                                    expertItem.shortDescription ||
+                                    ""}
+                                </React.Fragment>
+                              </p>
+                              <span
+                                data-plasmic-name={"expertNode49"}
+                                data-plasmic-override={overrides.expertNode49}
+                                className={classNames(
+                                  "all",
+                                  "span",
+                                  "span__5CArW",
+                                  "__wab_text",
+                                  sty.expertNode49
+                                )}
+                                style={{ fontStyle: "normal" }}
+                              >
+                                {"Meet the expert \u2192"}
+                              </span>
+                            </div>
+                          </PlasmicLink__>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </section>
+                <FormSection
+                  data-plasmic-name={"expertNode50"}
+                  data-plasmic-override={overrides.expertNode50}
+                  className={classNames("__wab_instance", sty.expertNode50)}
+                  description={"Tell us about your business challenge."}
+                  title={"Contacts"}
+                />
+              </div>
+            }
           />
         </div>
       </div>
@@ -972,7 +999,7 @@ function PlasmicExpertProfile__RenderFunc(props: {
 const PlasmicDescendants = {
   expertNode1: [
     "expertNode1",
-    "expertNode2",
+    "pageLayout",
     "expertHero",
     "expertNode4",
     "expertNode5",
@@ -987,7 +1014,6 @@ const PlasmicDescendants = {
     "expertNode17",
     "expertNode18",
     "watchExpertDemo",
-    "freeBox",
     "demoThumbnail",
     "span",
     "expertPrograms",
@@ -1014,10 +1040,52 @@ const PlasmicDescendants = {
     "expertNode47",
     "expertNode48",
     "expertNode49",
-    "expertNode50",
-    "expertNode51"
+    "expertNode50"
   ],
-  expertNode2: ["expertNode2"],
+  pageLayout: [
+    "pageLayout",
+    "expertHero",
+    "expertNode4",
+    "expertNode5",
+    "expertHeroRow",
+    "expertHeroText",
+    "expertNode8",
+    "expertNode9",
+    "expertBiographyParagraph",
+    "expertPortrait",
+    "expertNode11",
+    "expertDemo",
+    "expertNode17",
+    "expertNode18",
+    "watchExpertDemo",
+    "demoThumbnail",
+    "span",
+    "expertPrograms",
+    "expertNode21",
+    "expertNode22",
+    "expertNode23",
+    "expertProgramCard",
+    "expertNode25",
+    "expertNode26",
+    "expertNode27",
+    "expertCases",
+    "expertNode29",
+    "expertNode30",
+    "casesMasonry",
+    "expertCaseCard",
+    "otherExperts",
+    "expertNode40",
+    "expertNode41",
+    "expertNode42",
+    "otherExpertCard",
+    "expertNode44",
+    "expertNode45",
+    "expertNode46",
+    "expertNode47",
+    "expertNode48",
+    "expertNode49",
+    "expertNode50"
+  ],
   expertHero: [
     "expertHero",
     "expertNode4",
@@ -1067,7 +1135,6 @@ const PlasmicDescendants = {
     "expertNode17",
     "expertNode18",
     "watchExpertDemo",
-    "freeBox",
     "demoThumbnail",
     "span"
   ],
@@ -1075,13 +1142,11 @@ const PlasmicDescendants = {
     "expertNode17",
     "expertNode18",
     "watchExpertDemo",
-    "freeBox",
     "demoThumbnail",
     "span"
   ],
   expertNode18: ["expertNode18"],
-  watchExpertDemo: ["watchExpertDemo", "freeBox", "demoThumbnail", "span"],
-  freeBox: ["freeBox", "demoThumbnail"],
+  watchExpertDemo: ["watchExpertDemo", "demoThumbnail", "span"],
   demoThumbnail: ["demoThumbnail"],
   span: ["span"],
   expertPrograms: [
@@ -1192,15 +1257,14 @@ const PlasmicDescendants = {
   expertNode47: ["expertNode47"],
   expertNode48: ["expertNode48"],
   expertNode49: ["expertNode49"],
-  expertNode50: ["expertNode50"],
-  expertNode51: ["expertNode51"]
+  expertNode50: ["expertNode50"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   expertNode1: "div";
-  expertNode2: typeof Navbar;
+  pageLayout: typeof PageLayout;
   expertHero: "section";
   expertNode4: "div";
   expertNode5: "p";
@@ -1215,7 +1279,6 @@ type NodeDefaultElementType = {
   expertNode17: "div";
   expertNode18: typeof H2;
   watchExpertDemo: "a";
-  freeBox: "div";
   demoThumbnail: typeof OptimizedImage;
   span: "span";
   expertPrograms: "section";
@@ -1243,7 +1306,6 @@ type NodeDefaultElementType = {
   expertNode48: "p";
   expertNode49: "span";
   expertNode50: typeof FormSection;
-  expertNode51: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1308,7 +1370,7 @@ export const PlasmicExpertProfile = Object.assign(
   makeNodeComponent("expertNode1"),
   {
     // Helper components rendering sub-elements
-    expertNode2: makeNodeComponent("expertNode2"),
+    pageLayout: makeNodeComponent("pageLayout"),
     expertHero: makeNodeComponent("expertHero"),
     expertNode4: makeNodeComponent("expertNode4"),
     expertNode5: makeNodeComponent("expertNode5"),
@@ -1323,7 +1385,6 @@ export const PlasmicExpertProfile = Object.assign(
     expertNode17: makeNodeComponent("expertNode17"),
     expertNode18: makeNodeComponent("expertNode18"),
     watchExpertDemo: makeNodeComponent("watchExpertDemo"),
-    freeBox: makeNodeComponent("freeBox"),
     demoThumbnail: makeNodeComponent("demoThumbnail"),
     span: makeNodeComponent("span"),
     expertPrograms: makeNodeComponent("expertPrograms"),
@@ -1351,7 +1412,6 @@ export const PlasmicExpertProfile = Object.assign(
     expertNode48: makeNodeComponent("expertNode48"),
     expertNode49: makeNodeComponent("expertNode49"),
     expertNode50: makeNodeComponent("expertNode50"),
-    expertNode51: makeNodeComponent("expertNode51"),
 
     // Metadata about props expected for PlasmicExpertProfile
     internalVariantProps: PlasmicExpertProfile__VariantProps,

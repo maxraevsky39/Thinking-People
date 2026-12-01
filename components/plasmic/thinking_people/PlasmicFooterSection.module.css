@@ -118,6 +118,19 @@
   left: auto;
   top: auto;
 }
+.button {
+  display: block;
+  min-height: 32px;
+  color: var(--token-IT77AyB9SmEq);
+  font-family: var(--token-NyfZrcORdatl);
+  font-size: var(--token-iV7pzmTyxly4);
+  line-height: var(--token-W_DKt57Icmo_);
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  padding: 0px;
+  border-width: 0px;
+}
 .freeBox__ysoH8 {
   display: flex;
   flex-direction: column;

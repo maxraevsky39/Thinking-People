@@ -68,7 +68,7 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import { ContactSheet } from "../../ContactSheet"; // plasmic-import: A9lCeBSgsYEF/codeComponent
 import BtnPrime from "../../BtnPrime"; // plasmic-import: lXQZo507qQoe/component
 import HowWeWorkSection from "../../HowWeWorkSection"; // plasmic-import: SQRx18Lz1hYn/component
@@ -80,7 +80,6 @@ import { About13 } from "../../About13"; // plasmic-import: w2c8KkWos3P4/codeCom
 import BasicCard from "../../BasicCard"; // plasmic-import: h1uZWvI2U-SZ/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 import { strapiUrl as $dataTokens_5CArW_strapiUrl } from "./plasmic-data-tokens"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/dataTokens
@@ -172,7 +171,7 @@ export const PlasmicHomepage__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicHomepage__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   heroSection?: Flex__<"div">;
   contactSheet?: Flex__<typeof ContactSheet>;
   content?: Flex__<"div">;
@@ -191,7 +190,6 @@ export type PlasmicHomepage__OverridesType = {
   cardWrapper?: Flex__<"div">;
   basicCard?: Flex__<typeof BasicCard>;
   formSection?: Flex__<typeof FormSection>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultHomepageProps {}
@@ -373,425 +371,384 @@ function PlasmicHomepage__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar, {
-              [sty.navbarglobal_language_lv]: hasVariant(
-                globalVariants,
-                "language",
-                "lv"
-              )
-            })}
-            noAnimation={
-              hasVariant(globalVariants, "screen", "mobile") ? true : undefined
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            animatedNavbar={
+              hasVariant(globalVariants, "screen", "mobile") ? undefined : true
             }
-          />
-
-          <div
-            data-plasmic-name={"heroSection"}
-            data-plasmic-override={overrides.heroSection}
-            className={classNames("all", sty.heroSection, "heroSection")}
-            id={"heroSection"}
-          >
-            <ContactSheet
-              data-plasmic-name={"contactSheet"}
-              data-plasmic-override={overrides.contactSheet}
-              aspect={0.8}
-              backgroundColor={"transparent"}
-              blankArea={0.35}
-              border={0}
-              borderColor={"#ffffff"}
-              captions={true}
-              catchOnHover={false}
-              className={classNames("__wab_instance", sty.contactSheet, {
-                [sty.contactSheetglobal_language_lv]: hasVariant(
-                  globalVariants,
-                  "language",
-                  "lv"
-                )
-              })}
-              count={12}
-              develop={0}
-              dpr={2}
-              draggable={false}
-              edgeFade={0}
-              hoverSlow={0}
-              items={($q.experts.data?.body?.data?.experts ?? [])
-                .filter(expert => expert.hasProfilePage)
-                .flatMap(expert =>
-                  (expert.photo ?? [])
-                    .filter(photo => photo?.url)
-                    .map(photo => ({
-                      src: photo.url.startsWith("/")
-                        ? $dataTokens_5CArW_strapiUrl + photo.url
-                        : photo.url,
-                      alt: expert.name,
-                      title: expert.name
-                    }))
-                )}
-              paused={false}
-              radius={0}
-              rim={0.12}
-              roll={0}
-              rush={0.35}
-              shadow={0.1}
-              size={0.17}
-              sizeVariance={0.25}
-              speed={0.05}
-              spiral={0}
-              wheel={false}
-            />
-
-            <div
-              data-plasmic-name={"content"}
-              data-plasmic-override={overrides.content}
-              className={classNames("all", sty.content)}
-            >
-              <div className={classNames("all", sty.freeBox__tCfO1)}>
-                <div
-                  className={classNames("all", "__wab_text", sty.text___66Va5, {
-                    [sty.textglobal_language_lv___66Va5K8AD2]: hasVariant(
-                      globalVariants,
-                      "language",
-                      "lv"
-                    )
-                  })}
-                >
-                  {hasVariant(globalVariants, "language", "lv")
-                    ? "Butika tipa apm\u0101c\u012bbu uz\u0146\u0113mums"
-                    : "Boutique Training Company"}
-                </div>
-              </div>
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
               <div
-                className={classNames("all", "__wab_text", sty.text__rxP2X, {
-                  [sty.textglobal_language_lv__rxP2XK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
+                className={classNames("all", sty.freeBox__tfAE)}
+                label={"pageContent"}
+                style={{ alignContent: "flex-start", justifyItems: "center" }}
               >
-                {hasVariant(globalVariants, "language", "lv")
-                  ? "Individu\u0101li risin\u0101jumi j\u016bsu komandu un vad\u012bt\u0101ju att\u012bst\u012bbai"
-                  : "Bespoke leadership development, built around your business goal"}
-              </div>
-              <PlasmicLink__
-                className={classNames("all", "a", "a__5CArW", sty.link__dqG5S)}
-                component={Link}
-                href={"#form"}
-                legacyBehavior={false}
-                platform={"nextjs"}
-              >
-                <BtnPrime
-                  data-plasmic-name={"btnPrime"}
-                  data-plasmic-override={overrides.btnPrime}
-                  className={classNames("__wab_instance", sty.btnPrime, {
-                    [sty.btnPrimeglobal_language_lv]: hasVariant(
-                      globalVariants,
-                      "language",
-                      "lv"
-                    )
-                  })}
-                  link={"#form"}
-                  text={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Sa\u0146emt konsult\u0101ciju"
-                      : undefined
-                  }
-                />
-              </PlasmicLink__>
-            </div>
-          </div>
-          <HowWeWorkSection
-            data-plasmic-name={"howWeWorkSection"}
-            data-plasmic-override={overrides.howWeWorkSection}
-            className={classNames("__wab_instance", sty.howWeWorkSection, {
-              [sty.howWeWorkSectionglobal_language_lv]: hasVariant(
-                globalVariants,
-                "language",
-                "lv"
-              )
-            })}
-          />
+                <div
+                  data-plasmic-name={"heroSection"}
+                  data-plasmic-override={overrides.heroSection}
+                  className={classNames("all", sty.heroSection, "heroSection")}
+                  id={"heroSection"}
+                >
+                  <ContactSheet
+                    data-plasmic-name={"contactSheet"}
+                    data-plasmic-override={overrides.contactSheet}
+                    aspect={0.8}
+                    backgroundColor={"transparent"}
+                    blankArea={0.35}
+                    border={0}
+                    borderColor={"#ffffff"}
+                    captions={true}
+                    catchOnHover={false}
+                    className={classNames("__wab_instance", sty.contactSheet, {
+                      [sty.contactSheetglobal_language_lv]: hasVariant(
+                        globalVariants,
+                        "language",
+                        "lv"
+                      )
+                    })}
+                    count={12}
+                    develop={0}
+                    dpr={2}
+                    draggable={false}
+                    edgeFade={0}
+                    hoverSlow={0}
+                    items={($q.experts.data?.body?.data?.experts ?? [])
+                      .filter(expert => expert.hasProfilePage)
+                      .flatMap(expert =>
+                        (expert.photo ?? [])
+                          .filter(photo => photo?.url)
+                          .map(photo => ({
+                            src: photo.url.startsWith("/")
+                              ? $dataTokens_5CArW_strapiUrl + photo.url
+                              : photo.url,
+                            alt: expert.name,
+                            title: expert.name
+                          }))
+                      )}
+                    paused={false}
+                    radius={0}
+                    rim={0.12}
+                    roll={0}
+                    rush={0.35}
+                    shadow={0.1}
+                    size={0.17}
+                    sizeVariance={0.25}
+                    speed={0.05}
+                    spiral={0}
+                    wheel={false}
+                  />
 
-          <div
-            data-plasmic-name={"basicCardSection2"}
-            data-plasmic-override={overrides.basicCardSection2}
-            className={classNames("all", sty.basicCardSection2)}
-          >
-            <div className={classNames("all", sty.freeBox__rFdqE)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__hO5Tr, {
-                  [sty.h2global_language_lv__hO5TrK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Galvenās kompetences jomas"
-                    : "Key Areas of Expertise"
-                }
-              />
-            </div>
-            <div
-              data-plasmic-name={"cardWrapper2"}
-              data-plasmic-override={overrides.cardWrapper2}
-              className={classNames("all", sty.cardWrapper2)}
-              style={
-                hasVariant(globalVariants, "screen", "mobile")
-                  ? { gridTemplateColumns: "1fr" }
-                  : undefined
-              }
-            >
-              {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                (() => {
-                  try {
-                    return [
-                      {
-                        title: {
-                          en: "Business Communication",
-                          lv: "Biznesa komunikācija"
-                        },
-                        description: {
-                          en: "Helping people understand each other faster and solve work-related challenges more effectively.",
-                          lv: "Palīdzam cilvēkiem ātrāk saprast vienam otru un efektīvāk risināt darba izaicinājumus."
-                        },
-                        topics: [
-                          {
-                            en: "Negotiation",
-                            lv: "Pārrunas"
-                          },
-                          {
-                            en: "Feedback",
-                            lv: "Atgriezeniskā saite"
-                          },
-                          {
-                            en: "Public Speaking",
-                            lv: "Publiskā uzstāšanās"
-                          }
-                        ]
-                      },
-                      {
-                        title: {
-                          en: "Cognitive Skills",
-                          lv: "Kognitīvās prasmes"
-                        },
-                        description: {
-                          en: "Helping teams think more clearly, analyze information, and make better decisions.",
-                          lv: "Palīdzam komandām domāt skaidrāk, analizēt informāciju un pieņemt labākus lēmumus."
-                        },
-                        topics: [
-                          {
-                            en: "Critical Thinking",
-                            lv: "Kritiskā domāšana"
-                          },
-                          {
-                            en: "Cognitive Skills",
-                            lv: "Kognitīvās prasmes"
-                          },
-                          {
-                            en: "Decision-Making",
-                            lv: "Lēmumu pieņemšana"
-                          }
-                        ]
-                      },
-                      {
-                        title: {
-                          en: "Leadership and Management Skills",
-                          lv: "Līderības un vadības prasmes"
-                        },
-                        description: {
-                          en: "Helping strong professionals become effective leaders.",
-                          lv: "Palīdzam spēcīgiem profesionāļiem kļūt par efektīviem vadītājiem."
-                        },
-                        topics: [
-                          {
-                            en: "Team Management",
-                            lv: "Komandas vadība"
-                          },
-                          {
-                            en: "Delegation",
-                            lv: "Deleģēšana"
-                          },
-                          {
-                            en: "Leading Through Change",
-                            lv: "Vadība pārmaiņu laikā"
-                          }
-                        ]
-                      }
-                    ];
-                  } catch (e) {
-                    if (
-                      e instanceof TypeError ||
-                      e?.plasmicType === "PlasmicUndefinedDataError"
-                    ) {
-                      return [];
-                    }
-                    throw e;
-                  }
-                })()
-              ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                const currentItem = __plasmic_item_0;
-                const currentIndex = __plasmic_idx_0;
-                return (
-                  <MotionScrollSection
-                    data-plasmic-name={"motionScrollSection"}
-                    data-plasmic-override={overrides.motionScrollSection}
-                    className={classNames(
-                      "__wab_instance",
-                      sty.motionScrollSection
-                    )}
-                    ease={"sine.inOut"}
-                    fromBlur={0}
-                    fromOpacity={0}
-                    fromRotation={0}
-                    fromRotationX={0}
-                    fromRotationY={0}
-                    fromScale={0.95}
-                    fromX={0}
-                    fromY={(() => {
-                      try {
-                        return currentIndex === 0
-                          ? 210
-                          : currentIndex === 1
-                            ? 160
-                            : 80;
-                      } catch (e) {
-                        if (
-                          e instanceof TypeError ||
-                          e?.plasmicType === "PlasmicUndefinedDataError"
-                        ) {
-                          return 80;
-                        }
-                        throw e;
-                      }
-                    })()}
-                    key={currentIndex}
-                    offsetEnd={"start 50%"}
-                    offsetStart={"start 95%"}
-                    perspective={1000}
-                    smoothing={0.1}
-                    toBlur={0}
-                    toOpacity={1}
-                    toRotation={0}
-                    toRotationX={0}
-                    toRotationY={0}
-                    toScale={1}
-                    toX={0}
-                    toY={
-                      hasVariant(globalVariants, "screen", "mobile")
-                        ? (() => {
-                            try {
-                              return 0;
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return 0;
-                              }
-                              throw e;
-                            }
-                          })()
-                        : (() => {
-                            try {
-                              return currentIndex === 0
-                                ? 40
-                                : currentIndex === 1
-                                  ? 20
-                                  : 0;
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return 0;
-                              }
-                              throw e;
-                            }
-                          })()
-                    }
-                    trackContentSize={false}
-                    transformOrigin={"center center"}
+                  <div
+                    data-plasmic-name={"content"}
+                    data-plasmic-override={overrides.content}
+                    className={classNames("all", sty.content)}
                   >
+                    <div className={classNames("all", sty.freeBox__tCfO1)}>
+                      <div
+                        className={classNames(
+                          "all",
+                          "__wab_text",
+                          sty.text___66Va5,
+                          {
+                            [sty.textglobal_language_lv___66Va5K8AD2]:
+                              hasVariant(globalVariants, "language", "lv")
+                          }
+                        )}
+                      >
+                        {hasVariant(globalVariants, "language", "lv")
+                          ? "Butika tipa apm\u0101c\u012bbu uz\u0146\u0113mums"
+                          : "Boutique Training Company"}
+                      </div>
+                    </div>
+                    <div
+                      className={classNames(
+                        "all",
+                        "__wab_text",
+                        sty.text__rxP2X,
+                        {
+                          [sty.textglobal_language_lv__rxP2XK8AD2]: hasVariant(
+                            globalVariants,
+                            "language",
+                            "lv"
+                          )
+                        }
+                      )}
+                    >
+                      {hasVariant(globalVariants, "language", "lv")
+                        ? "Individu\u0101li risin\u0101jumi j\u016bsu komandu un vad\u012bt\u0101ju att\u012bst\u012bbai"
+                        : "Bespoke leadership development, built around your business goal"}
+                    </div>
                     <PlasmicLink__
-                      data-plasmic-name={"card2"}
-                      data-plasmic-override={overrides.card2}
                       className={classNames(
                         "all",
                         "a",
                         "a__5CArW",
-                        sty.card2,
-                        "card-basic  card-link"
+                        sty.link__dqG5S
                       )}
                       component={Link}
-                      href={`/${encodeURIComponent("en")}/learning/${encodeURIComponent(
-                        (() => {
-                          try {
-                            return $q.strapi.data.body.data.directions[
-                              currentIndex
-                            ].slug;
-                          } catch (e) {
-                            if (
-                              e instanceof TypeError ||
-                              e?.plasmicType === "PlasmicUndefinedDataError"
-                            ) {
-                              return undefined;
-                            }
-                            throw e;
-                          }
-                        })()
-                      )}`}
+                      href={"#form"}
                       legacyBehavior={false}
                       platform={"nextjs"}
                     >
-                      <div className={classNames("all", sty.freeBox__aiMu1)}>
-                        <div className={classNames("all", sty.freeBox__bgWCj)}>
-                          <div
-                            data-plasmic-name={"point"}
-                            data-plasmic-override={overrides.point}
-                            className={classNames(
-                              "all",
-                              sty.point,
-                              "nice-trans-1"
-                            )}
-                          >
-                            <div
-                              className={classNames(
-                                "all",
-                                "__wab_text",
-                                sty.text__eZvw6
-                              )}
-                            >
-                              <React.Fragment>
-                                {(() => {
+                      <BtnPrime
+                        data-plasmic-name={"btnPrime"}
+                        data-plasmic-override={overrides.btnPrime}
+                        className={classNames("__wab_instance", sty.btnPrime, {
+                          [sty.btnPrimeglobal_language_lv]: hasVariant(
+                            globalVariants,
+                            "language",
+                            "lv"
+                          )
+                        })}
+                        link={"#form"}
+                        text={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Sa\u0146emt konsult\u0101ciju"
+                            : undefined
+                        }
+                      />
+                    </PlasmicLink__>
+                  </div>
+                </div>
+                <HowWeWorkSection
+                  data-plasmic-name={"howWeWorkSection"}
+                  data-plasmic-override={overrides.howWeWorkSection}
+                  className={classNames(
+                    "__wab_instance",
+                    sty.howWeWorkSection,
+                    {
+                      [sty.howWeWorkSectionglobal_language_lv]: hasVariant(
+                        globalVariants,
+                        "language",
+                        "lv"
+                      )
+                    }
+                  )}
+                />
+
+                <div
+                  data-plasmic-name={"basicCardSection2"}
+                  data-plasmic-override={overrides.basicCardSection2}
+                  className={classNames("all", sty.basicCardSection2)}
+                >
+                  <div className={classNames("all", sty.freeBox__rFdqE)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__hO5Tr, {
+                        [sty.h2global_language_lv__hO5TrK8AD2]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Galvenās kompetences jomas"
+                          : "Key Areas of Expertise"
+                      }
+                    />
+                  </div>
+                  <div
+                    data-plasmic-name={"cardWrapper2"}
+                    data-plasmic-override={overrides.cardWrapper2}
+                    className={classNames("all", sty.cardWrapper2)}
+                    style={
+                      hasVariant(globalVariants, "screen", "mobile")
+                        ? { gridTemplateColumns: "1fr" }
+                        : undefined
+                    }
+                  >
+                    {(_par =>
+                      !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                      (() => {
+                        try {
+                          return [
+                            {
+                              title: {
+                                en: "Business Communication",
+                                lv: "Biznesa komunikācija"
+                              },
+                              description: {
+                                en: "Helping people understand each other faster and solve work-related challenges more effectively.",
+                                lv: "Palīdzam cilvēkiem ātrāk saprast vienam otru un efektīvāk risināt darba izaicinājumus."
+                              },
+                              topics: [
+                                {
+                                  en: "Negotiation",
+                                  lv: "Pārrunas"
+                                },
+                                {
+                                  en: "Feedback",
+                                  lv: "Atgriezeniskā saite"
+                                },
+                                {
+                                  en: "Public Speaking",
+                                  lv: "Publiskā uzstāšanās"
+                                }
+                              ]
+                            },
+                            {
+                              title: {
+                                en: "Cognitive Skills",
+                                lv: "Kognitīvās prasmes"
+                              },
+                              description: {
+                                en: "Helping teams think more clearly, analyze information, and make better decisions.",
+                                lv: "Palīdzam komandām domāt skaidrāk, analizēt informāciju un pieņemt labākus lēmumus."
+                              },
+                              topics: [
+                                {
+                                  en: "Critical Thinking",
+                                  lv: "Kritiskā domāšana"
+                                },
+                                {
+                                  en: "Cognitive Skills",
+                                  lv: "Kognitīvās prasmes"
+                                },
+                                {
+                                  en: "Decision-Making",
+                                  lv: "Lēmumu pieņemšana"
+                                }
+                              ]
+                            },
+                            {
+                              title: {
+                                en: "Leadership and Management Skills",
+                                lv: "Līderības un vadības prasmes"
+                              },
+                              description: {
+                                en: "Helping strong professionals become effective leaders.",
+                                lv: "Palīdzam spēcīgiem profesionāļiem kļūt par efektīviem vadītājiem."
+                              },
+                              topics: [
+                                {
+                                  en: "Team Management",
+                                  lv: "Komandas vadība"
+                                },
+                                {
+                                  en: "Delegation",
+                                  lv: "Deleģēšana"
+                                },
+                                {
+                                  en: "Leading Through Change",
+                                  lv: "Vadība pārmaiņu laikā"
+                                }
+                              ]
+                            }
+                          ];
+                        } catch (e) {
+                          if (
+                            e instanceof TypeError ||
+                            e?.plasmicType === "PlasmicUndefinedDataError"
+                          ) {
+                            return [];
+                          }
+                          throw e;
+                        }
+                      })()
+                    ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                      const currentItem = __plasmic_item_0;
+                      const currentIndex = __plasmic_idx_0;
+                      return (
+                        <MotionScrollSection
+                          data-plasmic-name={"motionScrollSection"}
+                          data-plasmic-override={overrides.motionScrollSection}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.motionScrollSection
+                          )}
+                          ease={"sine.inOut"}
+                          fromBlur={0}
+                          fromOpacity={0}
+                          fromRotation={0}
+                          fromRotationX={0}
+                          fromRotationY={0}
+                          fromScale={0.95}
+                          fromX={0}
+                          fromY={(() => {
+                            try {
+                              return currentIndex === 0
+                                ? 210
+                                : currentIndex === 1
+                                  ? 160
+                                  : 80;
+                            } catch (e) {
+                              if (
+                                e instanceof TypeError ||
+                                e?.plasmicType === "PlasmicUndefinedDataError"
+                              ) {
+                                return 80;
+                              }
+                              throw e;
+                            }
+                          })()}
+                          key={currentIndex}
+                          offsetEnd={"start 50%"}
+                          offsetStart={"start 95%"}
+                          perspective={1000}
+                          smoothing={0.1}
+                          toBlur={0}
+                          toOpacity={1}
+                          toRotation={0}
+                          toRotationX={0}
+                          toRotationY={0}
+                          toScale={1}
+                          toX={0}
+                          toY={
+                            hasVariant(globalVariants, "screen", "mobile")
+                              ? (() => {
                                   try {
-                                    return currentIndex + 1;
+                                    return 0;
                                   } catch (e) {
                                     if (
                                       e instanceof TypeError ||
                                       e?.plasmicType ===
                                         "PlasmicUndefinedDataError"
                                     ) {
-                                      return "1";
+                                      return 0;
                                     }
                                     throw e;
                                   }
-                                })()}
-                              </React.Fragment>
-                            </div>
-                            <OptimizedImage
-                              data-plasmic-name={"optimizedImage"}
-                              data-plasmic-override={overrides.optimizedImage}
-                              alt={""}
-                              blurDataURL={(() => {
+                                })()
+                              : (() => {
+                                  try {
+                                    return currentIndex === 0
+                                      ? 40
+                                      : currentIndex === 1
+                                        ? 20
+                                        : 0;
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return 0;
+                                    }
+                                    throw e;
+                                  }
+                                })()
+                          }
+                          trackContentSize={false}
+                          transformOrigin={"center center"}
+                        >
+                          <PlasmicLink__
+                            data-plasmic-name={"card2"}
+                            data-plasmic-override={overrides.card2}
+                            className={classNames(
+                              "all",
+                              "a",
+                              "a__5CArW",
+                              sty.card2,
+                              "card-basic  card-link"
+                            )}
+                            component={Link}
+                            href={`/${encodeURIComponent("en")}/learning/${encodeURIComponent(
+                              (() => {
                                 try {
                                   return $q.strapi.data.body.data.directions[
                                     currentIndex
-                                  ].hero.image.blurDataURL;
+                                  ].slug;
                                 } catch (e) {
                                   if (
                                     e instanceof TypeError ||
@@ -802,134 +759,164 @@ function PlasmicHomepage__RenderFunc(props: {
                                   }
                                   throw e;
                                 }
-                              })()}
-                              className={classNames(
-                                "__wab_instance",
-                                sty.optimizedImage
-                              )}
-                              fill={true}
-                              format={"auto"}
-                              height={(() => {
-                                try {
-                                  return $q.strapi.data.body.data.directions[
-                                    currentIndex
-                                  ].hero.image.height;
-                                } catch (e) {
-                                  if (
-                                    e instanceof TypeError ||
-                                    e?.plasmicType ===
-                                      "PlasmicUndefinedDataError"
-                                  ) {
-                                    return 600;
-                                  }
-                                  throw e;
-                                }
-                              })()}
-                              loading={"lazy"}
-                              objectFit={"cover"}
-                              objectPosition={"center"}
-                              placeholder={"blur"}
-                              quality={75}
-                              sizes={"(max-width: 768px) 100vw, 50vw"}
-                              src={
-                                $dataTokens_5CArW_strapiUrl +
-                                $q.strapi.data.body.data.directions[
-                                  currentIndex
-                                ].hero.image.url
-                              }
-                              width={(() => {
-                                try {
-                                  return $q.strapi.data.body.data.directions[
-                                    currentIndex
-                                  ].hero.image.width;
-                                } catch (e) {
-                                  if (
-                                    e instanceof TypeError ||
-                                    e?.plasmicType ===
-                                      "PlasmicUndefinedDataError"
-                                  ) {
-                                    return 800;
-                                  }
-                                  throw e;
-                                }
-                              })()}
-                            />
-                          </div>
-                          <div
-                            className={classNames(
-                              "all",
-                              "__wab_text",
-                              sty.text__lJv4R,
-                              {
-                                [sty.textglobal_language_lv__lJv4Rk8AD2]:
-                                  hasVariant(globalVariants, "language", "lv")
-                              }
-                            )}
+                              })()
+                            )}`}
+                            legacyBehavior={false}
+                            platform={"nextjs"}
                           >
-                            {hasVariant(globalVariants, "language", "lv") ? (
-                              <React.Fragment>
-                                {currentItem.title.lv}
-                              </React.Fragment>
-                            ) : (
-                              <React.Fragment>
-                                {currentItem.title.en}
-                              </React.Fragment>
-                            )}
-                          </div>
-                        </div>
-                        <div
-                          className={classNames(
-                            "all",
-                            "__wab_text",
-                            sty.text__gEyUt,
-                            {
-                              [sty.textglobal_language_lv__gEyUtK8AD2]:
-                                hasVariant(globalVariants, "language", "lv")
-                            }
-                          )}
-                        >
-                          {hasVariant(globalVariants, "language", "lv") ? (
-                            <React.Fragment>
-                              {currentItem.description.lv}
-                            </React.Fragment>
-                          ) : (
-                            <React.Fragment>
-                              {currentItem.description.en}
-                            </React.Fragment>
-                          )}
-                        </div>
-                      </div>
-                      <div className={classNames("all", sty.freeBox__cGo4B)}>
-                        {(_par =>
-                          !_par ? [] : Array.isArray(_par) ? _par : [_par])(
-                          (() => {
-                            try {
-                              return currentItem.topics;
-                            } catch (e) {
-                              if (
-                                e instanceof TypeError ||
-                                e?.plasmicType === "PlasmicUndefinedDataError"
-                              ) {
-                                return [];
-                              }
-                              throw e;
-                            }
-                          })()
-                        ).map((__plasmic_item_1, __plasmic_idx_1) => {
-                          const currentItem = __plasmic_item_1;
-                          const currentIndex = __plasmic_idx_1;
-                          return (
                             <div
-                              className={classNames("all", sty.freeBox__kOc0G)}
-                              key={currentIndex}
+                              className={classNames("all", sty.freeBox__aiMu1)}
                             >
                               <div
                                 className={classNames(
                                   "all",
+                                  sty.freeBox__bgWCj
+                                )}
+                              >
+                                <div
+                                  data-plasmic-name={"point"}
+                                  data-plasmic-override={overrides.point}
+                                  className={classNames(
+                                    "all",
+                                    sty.point,
+                                    "nice-trans-1"
+                                  )}
+                                >
+                                  <div
+                                    className={classNames(
+                                      "all",
+                                      "__wab_text",
+                                      sty.text__eZvw6
+                                    )}
+                                  >
+                                    <React.Fragment>
+                                      {(() => {
+                                        try {
+                                          return currentIndex + 1;
+                                        } catch (e) {
+                                          if (
+                                            e instanceof TypeError ||
+                                            e?.plasmicType ===
+                                              "PlasmicUndefinedDataError"
+                                          ) {
+                                            return "1";
+                                          }
+                                          throw e;
+                                        }
+                                      })()}
+                                    </React.Fragment>
+                                  </div>
+                                  <OptimizedImage
+                                    data-plasmic-name={"optimizedImage"}
+                                    data-plasmic-override={
+                                      overrides.optimizedImage
+                                    }
+                                    alt={""}
+                                    blurDataURL={(() => {
+                                      try {
+                                        return $q.strapi.data.body.data
+                                          .directions[currentIndex].hero.image
+                                          .blurDataURL;
+                                      } catch (e) {
+                                        if (
+                                          e instanceof TypeError ||
+                                          e?.plasmicType ===
+                                            "PlasmicUndefinedDataError"
+                                        ) {
+                                          return undefined;
+                                        }
+                                        throw e;
+                                      }
+                                    })()}
+                                    className={classNames(
+                                      "__wab_instance",
+                                      sty.optimizedImage
+                                    )}
+                                    fill={true}
+                                    format={"auto"}
+                                    height={(() => {
+                                      try {
+                                        return $q.strapi.data.body.data
+                                          .directions[currentIndex].hero.image
+                                          .height;
+                                      } catch (e) {
+                                        if (
+                                          e instanceof TypeError ||
+                                          e?.plasmicType ===
+                                            "PlasmicUndefinedDataError"
+                                        ) {
+                                          return 600;
+                                        }
+                                        throw e;
+                                      }
+                                    })()}
+                                    loading={"lazy"}
+                                    objectFit={"cover"}
+                                    objectPosition={"center"}
+                                    placeholder={"blur"}
+                                    quality={75}
+                                    sizes={"(max-width: 768px) 100vw, 50vw"}
+                                    src={
+                                      $dataTokens_5CArW_strapiUrl +
+                                      $q.strapi.data.body.data.directions[
+                                        currentIndex
+                                      ].hero.image.url
+                                    }
+                                    width={(() => {
+                                      try {
+                                        return $q.strapi.data.body.data
+                                          .directions[currentIndex].hero.image
+                                          .width;
+                                      } catch (e) {
+                                        if (
+                                          e instanceof TypeError ||
+                                          e?.plasmicType ===
+                                            "PlasmicUndefinedDataError"
+                                        ) {
+                                          return 800;
+                                        }
+                                        throw e;
+                                      }
+                                    })()}
+                                  />
+                                </div>
+                                <div
+                                  className={classNames(
+                                    "all",
+                                    "__wab_text",
+                                    sty.text__lJv4R,
+                                    {
+                                      [sty.textglobal_language_lv__lJv4Rk8AD2]:
+                                        hasVariant(
+                                          globalVariants,
+                                          "language",
+                                          "lv"
+                                        )
+                                    }
+                                  )}
+                                >
+                                  {hasVariant(
+                                    globalVariants,
+                                    "language",
+                                    "lv"
+                                  ) ? (
+                                    <React.Fragment>
+                                      {currentItem.title.lv}
+                                    </React.Fragment>
+                                  ) : (
+                                    <React.Fragment>
+                                      {currentItem.title.en}
+                                    </React.Fragment>
+                                  )}
+                                </div>
+                              </div>
+                              <div
+                                className={classNames(
+                                  "all",
                                   "__wab_text",
-                                  sty.text__hsHci,
+                                  sty.text__gEyUt,
                                   {
-                                    [sty.textglobal_language_lv__hsHciK8AD2]:
+                                    [sty.textglobal_language_lv__gEyUtK8AD2]:
                                       hasVariant(
                                         globalVariants,
                                         "language",
@@ -944,329 +931,406 @@ function PlasmicHomepage__RenderFunc(props: {
                                   "lv"
                                 ) ? (
                                   <React.Fragment>
-                                    {currentItem.lv}
+                                    {currentItem.description.lv}
                                   </React.Fragment>
                                 ) : (
                                   <React.Fragment>
-                                    {currentItem.en}
+                                    {currentItem.description.en}
                                   </React.Fragment>
                                 )}
                               </div>
                             </div>
-                          );
-                        })}
-                      </div>
-                    </PlasmicLink__>
-                  </MotionScrollSection>
-                );
-              })}
-            </div>
-          </div>
-          <div
-            data-plasmic-name={"leadershipSection2"}
-            data-plasmic-override={overrides.leadershipSection2}
-            className={classNames("all", sty.leadershipSection2)}
-          >
-            <div className={classNames("all", sty.freeBox__u1YL)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__ieUqs, {
-                  [sty.h2global_language_lv__ieUqsK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "Līderības modelis"
-                    : "Leadership Model"
-                }
-                white={true}
-              />
+                            <div
+                              className={classNames("all", sty.freeBox__cGo4B)}
+                            >
+                              {(_par =>
+                                !_par
+                                  ? []
+                                  : Array.isArray(_par)
+                                    ? _par
+                                    : [_par])(
+                                (() => {
+                                  try {
+                                    return currentItem.topics;
+                                  } catch (e) {
+                                    if (
+                                      e instanceof TypeError ||
+                                      e?.plasmicType ===
+                                        "PlasmicUndefinedDataError"
+                                    ) {
+                                      return [];
+                                    }
+                                    throw e;
+                                  }
+                                })()
+                              ).map((__plasmic_item_1, __plasmic_idx_1) => {
+                                const currentItem = __plasmic_item_1;
+                                const currentIndex = __plasmic_idx_1;
+                                return (
+                                  <div
+                                    className={classNames(
+                                      "all",
+                                      sty.freeBox__kOc0G
+                                    )}
+                                    key={currentIndex}
+                                  >
+                                    <div
+                                      className={classNames(
+                                        "all",
+                                        "__wab_text",
+                                        sty.text__hsHci,
+                                        {
+                                          [sty.textglobal_language_lv__hsHciK8AD2]:
+                                            hasVariant(
+                                              globalVariants,
+                                              "language",
+                                              "lv"
+                                            )
+                                        }
+                                      )}
+                                    >
+                                      {hasVariant(
+                                        globalVariants,
+                                        "language",
+                                        "lv"
+                                      ) ? (
+                                        <React.Fragment>
+                                          {currentItem.lv}
+                                        </React.Fragment>
+                                      ) : (
+                                        <React.Fragment>
+                                          {currentItem.en}
+                                        </React.Fragment>
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </PlasmicLink__>
+                        </MotionScrollSection>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div
+                  data-plasmic-name={"leadershipSection2"}
+                  data-plasmic-override={overrides.leadershipSection2}
+                  className={classNames("all", sty.leadershipSection2)}
+                >
+                  <div className={classNames("all", sty.freeBox__u1YL)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__ieUqs, {
+                        [sty.h2global_language_lv__ieUqsK8AD2]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "Līderības modelis"
+                          : "Leadership Model"
+                      }
+                      white={true}
+                    />
 
-              <PlasmicLink__
-                className={classNames("all", "a", "a__5CArW", sty.link__kmdTn, {
-                  [sty.linkglobal_language_lv__kmdTnK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                component={Link}
-                href={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? `/${encodeURIComponent("lv")}/leadership-model`
-                    : `/${encodeURIComponent("en")}/leadership-model`
-                }
-                legacyBehavior={false}
-                platform={"nextjs"}
-              >
-                <BtnSecond
-                  data-plasmic-name={"btnSecond"}
-                  data-plasmic-override={overrides.btnSecond}
-                  className={classNames("__wab_instance", sty.btnSecond, {
-                    [sty.btnSecondglobal_language_lv]: hasVariant(
-                      globalVariants,
-                      "language",
-                      "lv"
-                    )
-                  })}
-                  text={
-                    hasVariant(globalVariants, "language", "lv")
-                      ? "Kā tas darbojas?"
-                      : "How it works?"
-                  }
-                />
-              </PlasmicLink__>
-            </div>
-            <div className={classNames("all", sty.freeBox__hAl2B)}>
-              <div
-                className={classNames("all", "__wab_text", sty.text__suEgl, {
-                  [sty.textglobal_language_lv__suEglK8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-              >
-                {hasVariant(globalVariants, "language", "lv")
-                  ? "Vad\u012bt\u0101ja efektivit\u0101te ir atkar\u012bga ne tikai no vi\u0146a kompetenc\u0113m, bet ar\u012b no vides, kur\u0101 vi\u0146\u0161 darbojas. Vienas komandas vad\u012b\u0161ana stabil\u0101 vid\u0113 prasa cit\u0101du pieeju nek\u0101 vair\u0101ku noda\u013cu vad\u012b\u0161ana p\u0101rmai\u0146u laik\u0101.\n\nModelis \u201cL\u012bdera ce\u013c\u0161\u201d \u0146em v\u0113r\u0101 divus faktorus: vad\u012bt\u0101ja p\u0101rzi\u0146\u0101 eso\u0161o komandu skaitu un nenoteikt\u012bbas l\u012bmeni, ar k\u0101du vi\u0146\u0161 saskaras. Kop\u0101 \u0161ie faktori nosaka \u010detras l\u012bder\u012bbas lomas."
-                  : "A leader's effectiveness depends not only on their competencies but also on the environment in which they operate. Managing a single team in a stable environment requires a different approach from leading multiple departments through change.\n\nThe Leader's Path model considers two factors: the number of teams a leader manages and the level of uncertainty they face. Together, these factors define four leadership roles."}
-              </div>
-            </div>
-            <About13
-              data-plasmic-name={"about13"}
-              data-plasmic-override={overrides.about13}
-              activeLineClassName={classNames({
-                [sty["pcls_2oowlfKAtC2I"]]: true
-              })}
-              activeNameClassName={classNames({
-                [sty["pcls_04imm0v2BAJK"]]: true
-              })}
-              ariaLabel={
-                hasVariant(globalVariants, "language", "lv")
-                  ? "Četras līderības lomas"
-                  : "Our values"
-              }
-              className={classNames("__wab_instance", sty.about13, {
-                [sty.about13global_language_lv]: hasVariant(
-                  globalVariants,
-                  "language",
-                  "lv"
-                )
-              })}
-              description={
-                hasVariant(globalVariants, "language", "lv")
-                  ? "Četras līderības lomas"
-                  : "Four Leadership Roles"
-              }
-              descriptionClassName={classNames({
-                [sty["pcls_PrMwwPQyqmKe"]]: true
-              })}
-              duration={1.1}
-              entranceAnimation={true}
-              flashDark={true ? "#FFFFFF" : undefined}
-              flashLight={true ? "#FFFFFF" : undefined}
-              goo={0.1}
-              heading={""}
-              interval={3.6}
-              lineClassName={classNames({ [sty["pcls_te6jZ0lSotSP"]]: true })}
-              nameClassName={classNames({ [sty["pcls_UutrmF3L93_p"]]: true })}
-              pauseOnHover={false}
-              paused={false}
-              progressClassName={classNames({
-                [sty["pcls_nMi8GutvW4Qv"]]: true
-              })}
-              softness={0.8}
-              stagger={0.25}
-              swell={0.02}
-              tint={0.45}
-              travel={0.5}
-              values={
-                hasVariant(globalVariants, "language", "lv")
-                  ? [
-                      {
-                        word: "Koordinators",
-                        name: "Koordinators",
-                        line: "Nodrošina komandas produktivitāti. Organizē darbu, sadala uzdevumus, uzrauga rezultātus, kā arī motivē un attīsta darbiniekus."
-                      },
-                      {
-                        word: "Integrators",
-                        name: "Integrators",
-                        line: "Apvieno komandas kopīgu mērķu sasniegšanai. Saskaņo nodaļu intereses, veido efektīvu sadarbību un nodrošina saskaņotu komandu darbu."
-                      },
-                      {
-                        word: "Navigators",
-                        name: "Navigators",
-                        line: "Vada komandas cauri pārmaiņām. Palīdz saglabāt skaidru virzienu, ātri pielāgoties un pieņemt lēmumus nenoteiktības apstākļos."
-                      },
-                      {
-                        word: "Uzņēmējs",
-                        name: "Uzņēmējs",
-                        line: "Saskata jaunas biznesa izaugsmes iespējas. Veido stratēģisko redzējumu, nosaka izaugsmes prioritātes un iesaista komandas jaunu ideju īstenošanā."
+                    <PlasmicLink__
+                      className={classNames(
+                        "all",
+                        "a",
+                        "a__5CArW",
+                        sty.link__kmdTn,
+                        {
+                          [sty.linkglobal_language_lv__kmdTnK8AD2]: hasVariant(
+                            globalVariants,
+                            "language",
+                            "lv"
+                          )
+                        }
+                      )}
+                      component={Link}
+                      href={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? `/${encodeURIComponent("lv")}/leadership-model`
+                          : `/${encodeURIComponent("en")}/leadership-model`
                       }
-                    ]
-                  : [
-                      {
-                        word: "Coordinator",
-                        name: "Coordinator",
-                        line: "Ensures team productivity. Organizes work, assigns tasks, monitors results, and motivates and develops employees."
-                      },
-                      {
-                        word: "Integrator",
-                        name: "Integrator",
-                        line: "Brings teams together to achieve shared goals. Aligns departmental interests, builds effective collaboration, and ensures coordinated teamwork."
-                      },
-                      {
-                        word: "Navigator",
-                        name: "Navigator",
-                        line: "Leads teams through change. Helps maintain a clear direction, adapt quickly, and make decisions under uncertainty."
-                      },
-                      {
-                        word: "Entrepreneur",
-                        name: "Entrepreneur",
-                        line: "Identifies new opportunities for business growth. Develops a strategic vision, defines growth priorities, and engages teams in bringing new ideas to life."
-                      }
-                    ]
-              }
-              valuesClassName={classNames({ [sty["pcls_-WPBQt4ciS2E"]]: true })}
-              wordClassName={classNames({
-                [sty["pcls_HY93NId03wbx"]]: hasVariant(
-                  globalVariants,
-                  "screen",
-                  "mobile"
-                ),
-                [sty["pcls_LI1AlQPfbOpX"]]: true
-              })}
-              zoom={0.04}
-            />
-          </div>
-          <div
-            data-plasmic-name={"basicCardSection"}
-            data-plasmic-override={overrides.basicCardSection}
-            className={classNames("all", sty.basicCardSection)}
-          >
-            <div className={classNames("all", sty.freeBox__dJnP)}>
-              <H2
-                className={classNames("__wab_instance", sty.h2__vND8, {
-                  [sty.h2global_language_lv__vND8K8AD2]: hasVariant(
-                    globalVariants,
-                    "language",
-                    "lv"
-                  )
-                })}
-                title={
-                  hasVariant(globalVariants, "language", "lv")
-                    ? "4 iemesli izvēlēties Thinking People"
-                    : "4 Reasons to Choose Thinking People"
-                }
-              />
-            </div>
-            <div
-              data-plasmic-name={"cardWrapper"}
-              data-plasmic-override={overrides.cardWrapper}
-              className={classNames("all", sty.cardWrapper)}
-            >
-              {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))([
-                {
-                  title: {
-                    en: "A Solution Tailored to Your Needs",
-                    lv: "Risinājums, kas pielāgots jūsu vajadzībām"
-                  },
-                  description: {
-                    en: "We don't simply adapt an existing training program by replacing case studies and logos. We design the content, format, and learning methods around your specific challenges, audience, and company context.",
-                    lv: "Mēs nepielāgojam esošu apmācību programmu, vienkārši nomainot gadījumu piemērus un logotipus. Saturu, formātu un mācību metodes mēs veidojam, balstoties uz jūsu konkrētajiem izaicinājumiem, auditoriju un uzņēmuma kontekstu."
-                  }
-                },
-                {
-                  title: {
-                    en: "Experts with Real-World Experience",
-                    lv: "Eksperti ar reālu praktisko pieredzi"
-                  },
-                  description: {
-                    en: "Every topic is delivered by a specialist with deep expertise and hands-on experience in addressing the challenges they teach.",
-                    lv: "Katru tēmu vada speciālists ar dziļām zināšanām un praktisku pieredzi tieši to izaicinājumu risināšanā, par kuriem viņš māca."
-                  }
-                },
-                {
-                  title: {
-                    en: "Focus on Outcomes, Not Training Hours",
-                    lv: "Fokuss uz rezultātiem, nevis apmācību stundām"
-                  },
-                  description: {
-                    en: "We define what needs to change after the program and design the learning experience around the desired behaviors and business outcomes.",
-                    lv: "Mēs nosakām, kam jāmainās pēc programmas, un veidojam mācību procesu ap vēlamo uzvedību un biznesa rezultātiem."
-                  }
-                },
-                {
-                  title: {
-                    en: "Research-Backed Practices",
-                    lv: "Pētījumos balstītas prakses"
-                  },
-                  description: {
-                    en: "We use scientific evidence where it helps distinguish effective approaches from popular but unproven concepts.",
-                    lv: "Mēs izmantojam zinātniskus pierādījumus tur, kur tie palīdz atšķirt efektīvas pieejas no populāriem, bet nepierādītiem konceptiem."
-                  }
-                }
-              ]).map((__plasmic_item_0, __plasmic_idx_0) => {
-                const currentItem = __plasmic_item_0;
-                const currentIndex = __plasmic_idx_0;
-                return (
-                  <BasicCard
-                    data-plasmic-name={"basicCard"}
-                    data-plasmic-override={overrides.basicCard}
-                    className={classNames("__wab_instance", sty.basicCard, {
-                      [sty.basicCardglobal_language_lv]: hasVariant(
+                      legacyBehavior={false}
+                      platform={"nextjs"}
+                    >
+                      <BtnSecond
+                        data-plasmic-name={"btnSecond"}
+                        data-plasmic-override={overrides.btnSecond}
+                        className={classNames("__wab_instance", sty.btnSecond, {
+                          [sty.btnSecondglobal_language_lv]: hasVariant(
+                            globalVariants,
+                            "language",
+                            "lv"
+                          )
+                        })}
+                        text={
+                          hasVariant(globalVariants, "language", "lv")
+                            ? "Kā tas darbojas?"
+                            : "How it works?"
+                        }
+                      />
+                    </PlasmicLink__>
+                  </div>
+                  <div className={classNames("all", sty.freeBox__hAl2B)}>
+                    <div
+                      className={classNames(
+                        "all",
+                        "__wab_text",
+                        sty.text__suEgl,
+                        {
+                          [sty.textglobal_language_lv__suEglK8AD2]: hasVariant(
+                            globalVariants,
+                            "language",
+                            "lv"
+                          )
+                        }
+                      )}
+                    >
+                      {hasVariant(globalVariants, "language", "lv")
+                        ? "Vad\u012bt\u0101ja efektivit\u0101te ir atkar\u012bga ne tikai no vi\u0146a kompetenc\u0113m, bet ar\u012b no vides, kur\u0101 vi\u0146\u0161 darbojas. Vienas komandas vad\u012b\u0161ana stabil\u0101 vid\u0113 prasa cit\u0101du pieeju nek\u0101 vair\u0101ku noda\u013cu vad\u012b\u0161ana p\u0101rmai\u0146u laik\u0101.\n\nModelis \u201cL\u012bdera ce\u013c\u0161\u201d \u0146em v\u0113r\u0101 divus faktorus: vad\u012bt\u0101ja p\u0101rzi\u0146\u0101 eso\u0161o komandu skaitu un nenoteikt\u012bbas l\u012bmeni, ar k\u0101du vi\u0146\u0161 saskaras. Kop\u0101 \u0161ie faktori nosaka \u010detras l\u012bder\u012bbas lomas."
+                        : "A leader's effectiveness depends not only on their competencies but also on the environment in which they operate. Managing a single team in a stable environment requires a different approach from leading multiple departments through change.\n\nThe Leader's Path model considers two factors: the number of teams a leader manages and the level of uncertainty they face. Together, these factors define four leadership roles."}
+                    </div>
+                  </div>
+                  <About13
+                    data-plasmic-name={"about13"}
+                    data-plasmic-override={overrides.about13}
+                    activeLineClassName={classNames({
+                      [sty["pcls_2oowlfKAtC2I"]]: true
+                    })}
+                    activeNameClassName={classNames({
+                      [sty["pcls_04imm0v2BAJK"]]: true
+                    })}
+                    ariaLabel={
+                      hasVariant(globalVariants, "language", "lv")
+                        ? "Četras līderības lomas"
+                        : "Our values"
+                    }
+                    className={classNames("__wab_instance", sty.about13, {
+                      [sty.about13global_language_lv]: hasVariant(
                         globalVariants,
                         "language",
                         "lv"
                       )
                     })}
-                    icon={"icon-" + (currentIndex + 1)}
-                    key={currentIndex}
-                    subtitle={
+                    description={
                       hasVariant(globalVariants, "language", "lv")
-                        ? currentItem.description.lv
-                        : currentItem.description.en
+                        ? "Četras līderības lomas"
+                        : "Four Leadership Roles"
                     }
-                    title={
+                    descriptionClassName={classNames({
+                      [sty["pcls_PrMwwPQyqmKe"]]: true
+                    })}
+                    duration={1.1}
+                    entranceAnimation={true}
+                    flashDark={true ? "#FFFFFF" : undefined}
+                    flashLight={true ? "#FFFFFF" : undefined}
+                    goo={0.1}
+                    heading={""}
+                    interval={3.6}
+                    lineClassName={classNames({
+                      [sty["pcls_te6jZ0lSotSP"]]: true
+                    })}
+                    nameClassName={classNames({
+                      [sty["pcls_UutrmF3L93_p"]]: true
+                    })}
+                    pauseOnHover={false}
+                    paused={false}
+                    progressClassName={classNames({
+                      [sty["pcls_nMi8GutvW4Qv"]]: true
+                    })}
+                    softness={0.8}
+                    stagger={0.25}
+                    swell={0.02}
+                    tint={0.45}
+                    travel={0.5}
+                    values={
                       hasVariant(globalVariants, "language", "lv")
-                        ? currentItem.title.lv
-                        : currentItem.title.en
+                        ? [
+                            {
+                              word: "Koordinators",
+                              name: "Koordinators",
+                              line: "Nodrošina komandas produktivitāti. Organizē darbu, sadala uzdevumus, uzrauga rezultātus, kā arī motivē un attīsta darbiniekus."
+                            },
+                            {
+                              word: "Integrators",
+                              name: "Integrators",
+                              line: "Apvieno komandas kopīgu mērķu sasniegšanai. Saskaņo nodaļu intereses, veido efektīvu sadarbību un nodrošina saskaņotu komandu darbu."
+                            },
+                            {
+                              word: "Navigators",
+                              name: "Navigators",
+                              line: "Vada komandas cauri pārmaiņām. Palīdz saglabāt skaidru virzienu, ātri pielāgoties un pieņemt lēmumus nenoteiktības apstākļos."
+                            },
+                            {
+                              word: "Uzņēmējs",
+                              name: "Uzņēmējs",
+                              line: "Saskata jaunas biznesa izaugsmes iespējas. Veido stratēģisko redzējumu, nosaka izaugsmes prioritātes un iesaista komandas jaunu ideju īstenošanā."
+                            }
+                          ]
+                        : [
+                            {
+                              word: "Coordinator",
+                              name: "Coordinator",
+                              line: "Ensures team productivity. Organizes work, assigns tasks, monitors results, and motivates and develops employees."
+                            },
+                            {
+                              word: "Integrator",
+                              name: "Integrator",
+                              line: "Brings teams together to achieve shared goals. Aligns departmental interests, builds effective collaboration, and ensures coordinated teamwork."
+                            },
+                            {
+                              word: "Navigator",
+                              name: "Navigator",
+                              line: "Leads teams through change. Helps maintain a clear direction, adapt quickly, and make decisions under uncertainty."
+                            },
+                            {
+                              word: "Entrepreneur",
+                              name: "Entrepreneur",
+                              line: "Identifies new opportunities for business growth. Develops a strategic vision, defines growth priorities, and engages teams in bringing new ideas to life."
+                            }
+                          ]
                     }
+                    valuesClassName={classNames({
+                      [sty["pcls_-WPBQt4ciS2E"]]: true
+                    })}
+                    wordClassName={classNames({
+                      [sty["pcls_HY93NId03wbx"]]: hasVariant(
+                        globalVariants,
+                        "screen",
+                        "mobile"
+                      ),
+                      [sty["pcls_LI1AlQPfbOpX"]]: true
+                    })}
+                    zoom={0.04}
                   />
-                );
-              })}
-            </div>
-          </div>
-          <FormSection
-            data-plasmic-name={"formSection"}
-            data-plasmic-override={overrides.formSection}
-            className={classNames("__wab_instance", sty.formSection, {
-              [sty.formSectionglobal_language_lv]: hasVariant(
-                globalVariants,
-                "language",
-                "lv"
-              )
-            })}
-            description={"welcome@thinking-people.eu"}
-            title={
-              hasVariant(globalVariants, "language", "lv")
-                ? "Kontakti"
-                : undefined
+                </div>
+                <div
+                  data-plasmic-name={"basicCardSection"}
+                  data-plasmic-override={overrides.basicCardSection}
+                  className={classNames("all", sty.basicCardSection)}
+                >
+                  <div className={classNames("all", sty.freeBox__dJnP)}>
+                    <H2
+                      className={classNames("__wab_instance", sty.h2__vND8, {
+                        [sty.h2global_language_lv__vND8K8AD2]: hasVariant(
+                          globalVariants,
+                          "language",
+                          "lv"
+                        )
+                      })}
+                      title={
+                        hasVariant(globalVariants, "language", "lv")
+                          ? "4 iemesli izvēlēties Thinking People"
+                          : "4 Reasons to Choose Thinking People"
+                      }
+                    />
+                  </div>
+                  <div
+                    data-plasmic-name={"cardWrapper"}
+                    data-plasmic-override={overrides.cardWrapper}
+                    className={classNames("all", sty.cardWrapper)}
+                  >
+                    {(_par =>
+                      !_par ? [] : Array.isArray(_par) ? _par : [_par])([
+                      {
+                        title: {
+                          en: "A Solution Tailored to Your Needs",
+                          lv: "Risinājums, kas pielāgots jūsu vajadzībām"
+                        },
+                        description: {
+                          en: "We don't simply adapt an existing training program by replacing case studies and logos. We design the content, format, and learning methods around your specific challenges, audience, and company context.",
+                          lv: "Mēs nepielāgojam esošu apmācību programmu, vienkārši nomainot gadījumu piemērus un logotipus. Saturu, formātu un mācību metodes mēs veidojam, balstoties uz jūsu konkrētajiem izaicinājumiem, auditoriju un uzņēmuma kontekstu."
+                        }
+                      },
+                      {
+                        title: {
+                          en: "Experts with Real-World Experience",
+                          lv: "Eksperti ar reālu praktisko pieredzi"
+                        },
+                        description: {
+                          en: "Every topic is delivered by a specialist with deep expertise and hands-on experience in addressing the challenges they teach.",
+                          lv: "Katru tēmu vada speciālists ar dziļām zināšanām un praktisku pieredzi tieši to izaicinājumu risināšanā, par kuriem viņš māca."
+                        }
+                      },
+                      {
+                        title: {
+                          en: "Focus on Outcomes, Not Training Hours",
+                          lv: "Fokuss uz rezultātiem, nevis apmācību stundām"
+                        },
+                        description: {
+                          en: "We define what needs to change after the program and design the learning experience around the desired behaviors and business outcomes.",
+                          lv: "Mēs nosakām, kam jāmainās pēc programmas, un veidojam mācību procesu ap vēlamo uzvedību un biznesa rezultātiem."
+                        }
+                      },
+                      {
+                        title: {
+                          en: "Research-Backed Practices",
+                          lv: "Pētījumos balstītas prakses"
+                        },
+                        description: {
+                          en: "We use scientific evidence where it helps distinguish effective approaches from popular but unproven concepts.",
+                          lv: "Mēs izmantojam zinātniskus pierādījumus tur, kur tie palīdz atšķirt efektīvas pieejas no populāriem, bet nepierādītiem konceptiem."
+                        }
+                      }
+                    ]).map((__plasmic_item_0, __plasmic_idx_0) => {
+                      const currentItem = __plasmic_item_0;
+                      const currentIndex = __plasmic_idx_0;
+                      return (
+                        <BasicCard
+                          data-plasmic-name={"basicCard"}
+                          data-plasmic-override={overrides.basicCard}
+                          className={classNames(
+                            "__wab_instance",
+                            sty.basicCard,
+                            {
+                              [sty.basicCardglobal_language_lv]: hasVariant(
+                                globalVariants,
+                                "language",
+                                "lv"
+                              )
+                            }
+                          )}
+                          icon={"icon-" + (currentIndex + 1)}
+                          key={currentIndex}
+                          subtitle={
+                            hasVariant(globalVariants, "language", "lv")
+                              ? currentItem.description.lv
+                              : currentItem.description.en
+                          }
+                          title={
+                            hasVariant(globalVariants, "language", "lv")
+                              ? currentItem.title.lv
+                              : currentItem.title.en
+                          }
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+                <FormSection
+                  data-plasmic-name={"formSection"}
+                  data-plasmic-override={overrides.formSection}
+                  className={classNames("__wab_instance", sty.formSection, {
+                    [sty.formSectionglobal_language_lv]: hasVariant(
+                      globalVariants,
+                      "language",
+                      "lv"
+                    )
+                  })}
+                  description={"welcome@thinking-people.eu"}
+                  title={
+                    hasVariant(globalVariants, "language", "lv")
+                      ? "Kontakti"
+                      : undefined
+                  }
+                />
+              </div>
             }
-          />
-
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection, {
-              [sty.footerSectionglobal_language_lv]: hasVariant(
-                globalVariants,
-                "language",
-                "lv"
-              )
-            })}
           />
         </div>
       </div>
@@ -1277,7 +1341,7 @@ function PlasmicHomepage__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "heroSection",
     "contactSheet",
     "content",
@@ -1295,10 +1359,29 @@ const PlasmicDescendants = {
     "basicCardSection",
     "cardWrapper",
     "basicCard",
-    "formSection",
-    "footerSection"
+    "formSection"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "heroSection",
+    "contactSheet",
+    "content",
+    "btnPrime",
+    "howWeWorkSection",
+    "basicCardSection2",
+    "cardWrapper2",
+    "motionScrollSection",
+    "card2",
+    "point",
+    "optimizedImage",
+    "leadershipSection2",
+    "btnSecond",
+    "about13",
+    "basicCardSection",
+    "cardWrapper",
+    "basicCard",
+    "formSection"
+  ],
   heroSection: ["heroSection", "contactSheet", "content", "btnPrime"],
   contactSheet: ["contactSheet"],
   content: ["content", "btnPrime"],
@@ -1334,15 +1417,14 @@ const PlasmicDescendants = {
   basicCardSection: ["basicCardSection", "cardWrapper", "basicCard"],
   cardWrapper: ["cardWrapper", "basicCard"],
   basicCard: ["basicCard"],
-  formSection: ["formSection"],
-  footerSection: ["footerSection"]
+  formSection: ["formSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   heroSection: "div";
   contactSheet: typeof ContactSheet;
   content: "div";
@@ -1361,7 +1443,6 @@ type NodeDefaultElementType = {
   cardWrapper: "div";
   basicCard: typeof BasicCard;
   formSection: typeof FormSection;
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -1426,7 +1507,7 @@ export const PlasmicHomepage = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     heroSection: makeNodeComponent("heroSection"),
     contactSheet: makeNodeComponent("contactSheet"),
     content: makeNodeComponent("content"),
@@ -1445,7 +1526,6 @@ export const PlasmicHomepage = Object.assign(
     cardWrapper: makeNodeComponent("cardWrapper"),
     basicCard: makeNodeComponent("basicCard"),
     formSection: makeNodeComponent("formSection"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicHomepage
     internalVariantProps: PlasmicHomepage__VariantProps,

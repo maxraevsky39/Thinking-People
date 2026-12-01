@@ -80,6 +80,8 @@ export const PlasmicFooterSection__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicFooterSection__OverridesType = {
   footer?: Flex__<"div">;
+  button?: Flex__<"button">;
+  span?: Flex__<"span">;
   fb?: Flex__<"div">;
   ig?: Flex__<"div">;
   ld?: Flex__<"div">;
@@ -199,6 +201,43 @@ function PlasmicFooterSection__RenderFunc(props: {
                   : "Privacy Policy"}
               </div>
             </PlasmicLink__>
+            <button
+              data-plasmic-name={"button"}
+              data-plasmic-override={overrides.button}
+              className={classNames(
+                "all",
+                "button",
+                "button__5CArW",
+                sty.button
+              )}
+              data-cookie-action={"settings"}
+              label={"cookieFooterSettings"}
+              style={{ textUnderlineOffset: "3px" }}
+              type={"button"}
+            >
+              <span
+                data-plasmic-name={"span"}
+                data-plasmic-override={overrides.span}
+                className={classNames(
+                  "all",
+                  "span",
+                  "span__5CArW",
+                  "__wab_text",
+                  sty.span,
+                  {
+                    [sty.spanglobal_language_lv]: hasVariant(
+                      globalVariants,
+                      "language",
+                      "lv"
+                    )
+                  }
+                )}
+              >
+                {hasVariant(globalVariants, "language", "lv")
+                  ? "S\u012bkdat\u0146u iestat\u012bjumi"
+                  : "Cookie settings"}
+              </span>
+            </button>
           </div>
         </div>
         <div className={classNames("all", sty.freeBox__ysoH8)}>
@@ -323,7 +362,9 @@ function PlasmicFooterSection__RenderFunc(props: {
 }
 
 const PlasmicDescendants = {
-  footer: ["footer", "fb", "ig", "ld"],
+  footer: ["footer", "button", "span", "fb", "ig", "ld"],
+  button: ["button", "span"],
+  span: ["span"],
   fb: ["fb"],
   ig: ["ig"],
   ld: ["ld"]
@@ -333,6 +374,8 @@ type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   footer: "div";
+  button: "button";
+  span: "span";
   fb: "div";
   ig: "div";
   ld: "div";
@@ -400,6 +443,8 @@ export const PlasmicFooterSection = Object.assign(
   makeNodeComponent("footer"),
   {
     // Helper components rendering sub-elements
+    button: makeNodeComponent("button"),
+    span: makeNodeComponent("span"),
     fb: makeNodeComponent("fb"),
     ig: makeNodeComponent("ig"),
     ld: makeNodeComponent("ld"),

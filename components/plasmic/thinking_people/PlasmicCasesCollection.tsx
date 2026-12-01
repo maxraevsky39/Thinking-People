@@ -68,13 +68,12 @@ import type {
 } from "@plasmicapp/react-web/lib/data-sources";
 import type { QueryComponentNode } from "@plasmicapp/react-web/lib/data-sources";
 
-import Navbar from "../../Navbar"; // plasmic-import: 7oIiUelc00Y9/component
+import PageLayout from "../../PageLayout"; // plasmic-import: OZzX0FqoAhVG/component
 import H2 from "../../H2"; // plasmic-import: Yl_PbqD71djV/component
 import { AnimatedFilterGrid } from "../../AnimatedFilterGrid"; // plasmic-import: 9eRmd_u_ufIl/codeComponent
 import CaseCard from "../../CaseCard"; // plasmic-import: aNWZrHM0kBmf/component
 import FormSection from "../../FormSection"; // plasmic-import: fw8uA1_Fbkxj/component
 import MainForm from "../../MainForm"; // plasmic-import: WC23AdBWqnVp/component
-import FooterSection from "../../FooterSection"; // plasmic-import: DEX99TX1WJZn/component
 import { _useGlobalVariants } from "./plasmic"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/projectModule
 import { _useStyleTokens } from "./PlasmicStyleTokensProvider"; // plasmic-import: 5CArWwg3qxRa1A2Avpz5j5/styleTokensProvider
 
@@ -166,7 +165,7 @@ export const PlasmicCasesCollection__ArgProps = new Array<ArgPropType>();
 
 export type PlasmicCasesCollection__OverridesType = {
   root?: Flex__<"div">;
-  navbar?: Flex__<typeof Navbar>;
+  pageLayout?: Flex__<typeof PageLayout>;
   h1?: Flex__<"h1">;
   p?: Flex__<"p">;
   h2?: Flex__<typeof H2>;
@@ -174,7 +173,6 @@ export type PlasmicCasesCollection__OverridesType = {
   animatedFilterGrid?: Flex__<typeof AnimatedFilterGrid>;
   caseCard?: Flex__<typeof CaseCard>;
   formSection?: Flex__<typeof FormSection>;
-  footerSection?: Flex__<typeof FooterSection>;
 };
 
 export interface DefaultCasesCollectionProps {}
@@ -324,149 +322,156 @@ function PlasmicCasesCollection__RenderFunc(props: {
             sty.root
           )}
         >
-          <Navbar
-            data-plasmic-name={"navbar"}
-            data-plasmic-override={overrides.navbar}
-            className={classNames("__wab_instance", sty.navbar)}
-            noAnimation={true}
-          />
-
-          <section className={classNames("all", sty.section__nLeG4)}>
-            <div className={classNames("all", sty.freeBox__d1ChW)}>
-              <h1
-                data-plasmic-name={"h1"}
-                data-plasmic-override={overrides.h1}
-                className={classNames("all", "h1", "h1__5CArW", sty.h1)}
+          <PageLayout
+            data-plasmic-name={"pageLayout"}
+            data-plasmic-override={overrides.pageLayout}
+            className={classNames("__wab_instance", sty.pageLayout)}
+            content={
+              <div
+                className={classNames("all", sty.freeBox__gjgWh)}
+                label={"pageContent"}
               >
-                <span
-                  className={classNames(
-                    "all",
-                    "span",
-                    "span__5CArW",
-                    "__wab_text",
-                    sty.span__qfW3E
-                  )}
-                >
-                  {"Real challenges."}
-                </span>
-                <span
-                  className={classNames(
-                    "all",
-                    "span",
-                    "span__5CArW",
-                    "__wab_text",
-                    sty.span__wBno2
-                  )}
-                >
-                  {"Meaningful change."}
-                </span>
-              </h1>
-              <p
-                data-plasmic-name={"p"}
-                data-plasmic-override={overrides.p}
-                className={classNames(
-                  "all",
-                  "p",
-                  "p__5CArW",
-                  "__wab_text",
-                  sty.p
-                )}
-              >
-                {
-                  "Explore how we help teams communicate, lead and think better \u2014 through learning built around their business challenges."
-                }
-              </p>
-            </div>
-          </section>
-          <section className={classNames("all", sty.section__lYsLp)}>
-            <div className={classNames("all", sty.freeBox___4XVdF)}>
-              <H2
-                data-plasmic-name={"h2"}
-                data-plasmic-override={overrides.h2}
-                className={classNames("__wab_instance", sty.h2)}
-                left={true}
-                title={"Our cases"}
-              />
-
-              {$q.cases.isLoading ||
-              !!$q.cases.error ||
-              !!$q.cases.data?.body?.errors?.length ||
-              !$q.cases.data?.body?.data?.caseStudies?.length ? (
-                <p
-                  data-plasmic-name={"queryStatus"}
-                  data-plasmic-override={overrides.queryStatus}
-                  className={classNames(
-                    "all",
-                    "p",
-                    "p__5CArW",
-                    "__wab_text",
-                    sty.queryStatus
-                  )}
-                >
-                  <React.Fragment>
-                    {$q.cases.isLoading
-                      ? "Loading cases…"
-                      : $q.cases.error || $q.cases.data?.body?.errors?.length
-                        ? "Unable to load cases. Please refresh the page."
-                        : "No cases available in this language yet."}
-                  </React.Fragment>
-                </p>
-              ) : null}
-              <AnimatedFilterGrid
-                data-plasmic-name={"animatedFilterGrid"}
-                data-plasmic-override={overrides.animatedFilterGrid}
-                className={classNames("__wab_instance", sty.animatedFilterGrid)}
-                columns={3}
-                duration={0.22}
-                gap={16}
-                layout={"masonry"}
-                mobileColumns={1}
-                offsetY={8}
-                tabletColumns={2}
-              >
-                {(_par => (!_par ? [] : Array.isArray(_par) ? _par : [_par]))(
-                  $q.cases.data?.body?.data?.caseStudies ?? []
-                ).map((__plasmic_item_0, __plasmic_idx_0) => {
-                  const caseItem = __plasmic_item_0;
-                  const caseIndex = __plasmic_idx_0;
-                  return (
-                    <CaseCard
-                      data-plasmic-name={"caseCard"}
-                      data-plasmic-override={overrides.caseCard}
-                      caseData={caseItem}
-                      className={classNames("__wab_instance", sty.caseCard)}
-                      key={caseIndex}
-                      odd={(() => {
-                        try {
-                          return caseIndex % 2 === 0;
-                        } catch (e) {
-                          if (
-                            e instanceof TypeError ||
-                            e?.plasmicType === "PlasmicUndefinedDataError"
-                          ) {
-                            return [];
-                          }
-                          throw e;
-                        }
-                      })()}
+                <section className={classNames("all", sty.section__nLeG4)}>
+                  <div className={classNames("all", sty.freeBox__d1ChW)}>
+                    <h1
+                      data-plasmic-name={"h1"}
+                      data-plasmic-override={overrides.h1}
+                      className={classNames("all", "h1", "h1__5CArW", sty.h1)}
+                    >
+                      <span
+                        className={classNames(
+                          "all",
+                          "span",
+                          "span__5CArW",
+                          "__wab_text",
+                          sty.span__qfW3E
+                        )}
+                      >
+                        {"Real challenges."}
+                      </span>
+                      <span
+                        className={classNames(
+                          "all",
+                          "span",
+                          "span__5CArW",
+                          "__wab_text",
+                          sty.span__wBno2
+                        )}
+                      >
+                        {"Meaningful change."}
+                      </span>
+                    </h1>
+                    <p
+                      data-plasmic-name={"p"}
+                      data-plasmic-override={overrides.p}
+                      className={classNames(
+                        "all",
+                        "p",
+                        "p__5CArW",
+                        "__wab_text",
+                        sty.p
+                      )}
+                    >
+                      {
+                        "Explore how we help teams communicate, lead and think better \u2014 through learning built around their business challenges."
+                      }
+                    </p>
+                  </div>
+                </section>
+                <section className={classNames("all", sty.section__lYsLp)}>
+                  <div className={classNames("all", sty.freeBox___4XVdF)}>
+                    <H2
+                      data-plasmic-name={"h2"}
+                      data-plasmic-override={overrides.h2}
+                      className={classNames("__wab_instance", sty.h2)}
+                      left={true}
+                      title={"Our cases"}
                     />
-                  );
-                })}
-              </AnimatedFilterGrid>
-            </div>
-          </section>
-          <FormSection
-            data-plasmic-name={"formSection"}
-            data-plasmic-override={overrides.formSection}
-            className={classNames("__wab_instance", sty.formSection)}
-            description={"Tell us about your business challenge."}
-            title={"Contacts"}
-          />
 
-          <FooterSection
-            data-plasmic-name={"footerSection"}
-            data-plasmic-override={overrides.footerSection}
-            className={classNames("__wab_instance", sty.footerSection)}
+                    {$q.cases.isLoading ||
+                    !!$q.cases.error ||
+                    !!$q.cases.data?.body?.errors?.length ||
+                    !$q.cases.data?.body?.data?.caseStudies?.length ? (
+                      <p
+                        data-plasmic-name={"queryStatus"}
+                        data-plasmic-override={overrides.queryStatus}
+                        className={classNames(
+                          "all",
+                          "p",
+                          "p__5CArW",
+                          "__wab_text",
+                          sty.queryStatus
+                        )}
+                      >
+                        <React.Fragment>
+                          {$q.cases.isLoading
+                            ? "Loading cases…"
+                            : $q.cases.error ||
+                                $q.cases.data?.body?.errors?.length
+                              ? "Unable to load cases. Please refresh the page."
+                              : "No cases available in this language yet."}
+                        </React.Fragment>
+                      </p>
+                    ) : null}
+                    <AnimatedFilterGrid
+                      data-plasmic-name={"animatedFilterGrid"}
+                      data-plasmic-override={overrides.animatedFilterGrid}
+                      className={classNames(
+                        "__wab_instance",
+                        sty.animatedFilterGrid
+                      )}
+                      columns={3}
+                      duration={0.22}
+                      gap={16}
+                      layout={"masonry"}
+                      mobileColumns={1}
+                      offsetY={8}
+                      tabletColumns={2}
+                    >
+                      {(_par =>
+                        !_par ? [] : Array.isArray(_par) ? _par : [_par])(
+                        $q.cases.data?.body?.data?.caseStudies ?? []
+                      ).map((__plasmic_item_0, __plasmic_idx_0) => {
+                        const caseItem = __plasmic_item_0;
+                        const caseIndex = __plasmic_idx_0;
+                        return (
+                          <CaseCard
+                            data-plasmic-name={"caseCard"}
+                            data-plasmic-override={overrides.caseCard}
+                            caseData={caseItem}
+                            className={classNames(
+                              "__wab_instance",
+                              sty.caseCard
+                            )}
+                            key={caseIndex}
+                            odd={(() => {
+                              try {
+                                return caseIndex % 2 === 0;
+                              } catch (e) {
+                                if (
+                                  e instanceof TypeError ||
+                                  e?.plasmicType === "PlasmicUndefinedDataError"
+                                ) {
+                                  return [];
+                                }
+                                throw e;
+                              }
+                            })()}
+                          />
+                        );
+                      })}
+                    </AnimatedFilterGrid>
+                  </div>
+                </section>
+                <FormSection
+                  data-plasmic-name={"formSection"}
+                  data-plasmic-override={overrides.formSection}
+                  className={classNames("__wab_instance", sty.formSection)}
+                  description={"Tell us about your business challenge."}
+                  title={"Contacts"}
+                />
+              </div>
+            }
           />
         </div>
       </div>
@@ -477,32 +482,39 @@ function PlasmicCasesCollection__RenderFunc(props: {
 const PlasmicDescendants = {
   root: [
     "root",
-    "navbar",
+    "pageLayout",
     "h1",
     "p",
     "h2",
     "queryStatus",
     "animatedFilterGrid",
     "caseCard",
-    "formSection",
-    "footerSection"
+    "formSection"
   ],
-  navbar: ["navbar"],
+  pageLayout: [
+    "pageLayout",
+    "h1",
+    "p",
+    "h2",
+    "queryStatus",
+    "animatedFilterGrid",
+    "caseCard",
+    "formSection"
+  ],
   h1: ["h1"],
   p: ["p"],
   h2: ["h2"],
   queryStatus: ["queryStatus"],
   animatedFilterGrid: ["animatedFilterGrid", "caseCard"],
   caseCard: ["caseCard"],
-  formSection: ["formSection"],
-  footerSection: ["footerSection"]
+  formSection: ["formSection"]
 } as const;
 type NodeNameType = keyof typeof PlasmicDescendants;
 type DescendantsType<T extends NodeNameType> =
   (typeof PlasmicDescendants)[T][number];
 type NodeDefaultElementType = {
   root: "div";
-  navbar: typeof Navbar;
+  pageLayout: typeof PageLayout;
   h1: "h1";
   p: "p";
   h2: typeof H2;
@@ -510,7 +522,6 @@ type NodeDefaultElementType = {
   animatedFilterGrid: typeof AnimatedFilterGrid;
   caseCard: typeof CaseCard;
   formSection: typeof FormSection;
-  footerSection: typeof FooterSection;
 };
 
 type ReservedPropsType = "variants" | "args" | "overrides";
@@ -575,7 +586,7 @@ export const PlasmicCasesCollection = Object.assign(
   makeNodeComponent("root"),
   {
     // Helper components rendering sub-elements
-    navbar: makeNodeComponent("navbar"),
+    pageLayout: makeNodeComponent("pageLayout"),
     h1: makeNodeComponent("h1"),
     p: makeNodeComponent("p"),
     h2: makeNodeComponent("h2"),
@@ -583,7 +594,6 @@ export const PlasmicCasesCollection = Object.assign(
     animatedFilterGrid: makeNodeComponent("animatedFilterGrid"),
     caseCard: makeNodeComponent("caseCard"),
     formSection: makeNodeComponent("formSection"),
-    footerSection: makeNodeComponent("footerSection"),
 
     // Metadata about props expected for PlasmicCasesCollection
     internalVariantProps: PlasmicCasesCollection__VariantProps,
