@@ -1,6 +1,6 @@
 # Cookie consent — Thinking People
 
-На всех страницах подключён CookieConsentProvider. Пока на странице нет CookiePopup в режиме consent, отображается готовый баннер EN/LV. Кнопка Cookie settings / Sīkdatņu iestatījumi в правом нижнем углу всегда позволяет открыть настройки повторно.
+На всех страницах подключён CookieConsentProvider. Пока на странице нет CookiePopup в режиме consent, отображается готовый баннер EN/LV. Повторное открытие настроек — через кнопку в футере с data-cookie-action="settings"; фиксированной кнопки нет.
 
 ## Что происходит
 
@@ -32,7 +32,7 @@
 | back | Вернуться к баннеру без сохранения |
 | toggle-analytics | Переключить черновик аналитики; для доступности предпочтительнее CookieAnalyticsToggle |
 
-Добавить ссылку в footer можно кнопкой с `data-cookie-action="settings"`. В коде доступна функция `openCookieSettings()` из components/CookieConsent. Встроенная кнопка остаётся доступна на всех страницах.
+Добавить ссылку в footer можно кнопкой с `data-cookie-action="settings"`. В коде доступна функция `openCookieSettings()` из components/CookieConsent. Фиксированная кнопка удалена. Кнопка в футере должна быть доступна на всех страницах.
 
 В слотах доступен контекст `$ctx.cookieConsent`:
 - `screen`: banner или settings;

@@ -116,7 +116,6 @@ export function CookieConsentProvider({ children }: { children: React.ReactNode 
   const model: Model = { view, analytics, consent, ready, locale, action, setAnalytics, register };
   return <Context.Provider value={model}>{children}{!host && ready && <>
     {!instances && <ConsentPanel fallback />}
-    <button type="button" className="tp-cookie-reopen" onClick={() => action('settings')}>{copy[locale].reopen}</button>
   </>}</Context.Provider>;
 }
 export function ConsentPanel({ children, settings, className, fallback = false, previewScreen = 'banner' }: {
