@@ -152,7 +152,7 @@ function PlasmicFooterSection__RenderFunc(props: {
       <div className={classNames("all", sty.freeBox__hNdBr)}>
         <div className={classNames("all", sty.freeBox__xwG0L)}>
           <div className={classNames("all", "__wab_text", sty.text__kLs40)}>
-            {"\u00a9 2023 \u2014 2025, Thinking People"}
+            {"\u00a9 2023 \u2014 2026, Thinking People"}
           </div>
           <div className={classNames("all", sty.freeBox__um6Bp)}>
             <PlasmicLink__
