@@ -1,7 +1,11 @@
 import * as React from "react";
+import { ConsentPanel } from "./CookieConsent";
 import { usePlasmicCanvasContext } from "@plasmicapp/host";
 
 export interface CookiePopupProps {
+  mode?: "popup" | "consent";
+  settings?: React.ReactNode;
+  previewScreen?: "banner" | "settings";
   children?: React.ReactNode;
   className?: string;
   animationClassName?: string;
@@ -36,7 +40,7 @@ function isCookieTrue(cookieName: string): boolean {
   });
 }
 
-export const CookiePopup = React.forwardRef<HTMLDivElement, CookiePopupProps>(
+const LegacyCookiePopup = React.forwardRef<HTMLDivElement, CookiePopupProps>(
   function CookiePopup(
     {
       children,
@@ -122,4 +126,10 @@ export const CookiePopup = React.forwardRef<HTMLDivElement, CookiePopupProps>(
   }
 );
 
+export const CookiePopup = React.forwardRef<HTMLDivElement, CookiePopupProps>(
+  function CookiePopup(props, ref) {
+    if (props.mode === "consent") return <ConsentPanel children={props.children} settings={props.settings} className={props.className} previewScreen={props.previewScreen} />;
+    return <LegacyCookiePopup {...props} ref={ref} />;
+  }
+);
 CookiePopup.displayName = "CookiePopup";

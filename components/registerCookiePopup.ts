@@ -1,5 +1,6 @@
 import { registerComponent } from "@plasmicapp/react-web/lib/host";
-import { CookiePopup } from "./CookiePopup";
+import { CookiePopup, type CookiePopupProps } from "./CookiePopup";
+import { CookieAnalyticsToggle } from "./CookieConsent";
 
 let registered = false;
 
@@ -12,10 +13,18 @@ export function registerCookiePopup() {
     displayName: "Cookie / delayed popup",
     importPath: "./components/CookiePopup",
     importName: "CookiePopup",
+    providesData: true,
     defaultStyles: {
       width: "100%",
     },
     props: {
+      mode: {
+        type: "choice", options: [{label: "Обычный попап", value: "popup"}, {label: "Согласие на cookie", value: "consent"}],
+        defaultValue: "popup", displayName: "Режим",
+        description: "В режиме согласия используйте на кнопках data-cookie-action: accept, reject, settings, save, close. Старые cookie не разрешают аналитику.",
+      },
+      settings: { type: "slot", displayName: "Экран настроек cookie", hidden: (props: CookiePopupProps) => props.mode !== "consent" },
+      previewScreen: { type: "choice", options: ["banner", "settings"], defaultValue: "banner", displayName: "Экран на холсте", hidden: (props: CookiePopupProps) => props.mode !== "consent" },
       children: {
         type: "slot",
         displayName: "Содержимое",
@@ -36,6 +45,7 @@ export function registerCookiePopup() {
         },
       },
       cookieName: {
+        hidden: (props: CookiePopupProps) => props.mode === "consent",
         type: "string",
         displayName: "Название cookie",
         defaultValue: "cookieSoglasie",
@@ -56,6 +66,7 @@ export function registerCookiePopup() {
         advanced: true,
       },
       delaySeconds: {
+        hidden: (props: CookiePopupProps) => props.mode === "consent",
         type: "number",
         displayName: "Задержка, секунд",
         defaultValue: 0,
@@ -94,5 +105,10 @@ export function registerCookiePopup() {
         onChangeProp: "onOpenChange",
       },
     },
+  });
+  registerComponent(CookieAnalyticsToggle, {
+    name: "CookieAnalyticsToggle", displayName: "Cookie: переключатель аналитики",
+    importPath: "./components/CookieConsent", importName: "CookieAnalyticsToggle",
+    props: { label: { type: "string", defaultValue: "Google Analytics", displayName: "Подпись" } },
   });
 }

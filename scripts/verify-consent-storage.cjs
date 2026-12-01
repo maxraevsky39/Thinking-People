@@ -1,0 +1,18 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const source = fs.readFileSync('lib/consent-storage.ts', 'utf8');
+const context = { exports: {} };
+vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, context);
+const { readConsent, consentCookie, CONSENT_DAYS } = context.exports;
+const now = Date.now();
+assert.equal(readConsent('cookieSoglasie=true', now), null);
+assert.equal(readConsent('tp_cookie_consent=%bad', now), null);
+assert.equal(readConsent(consentCookie(true, now), now).analytics, true);
+assert.equal(readConsent(consentCookie(false, now), now).analytics, false);
+assert.equal(readConsent(consentCookie(true, now), now + CONSENT_DAYS * 86400000), null);
+assert.equal(readConsent(consentCookie(true, now + 1000), now), null);
+assert.equal(readConsent(consentCookie(true, now).replace('%22version%22%3A1', '%22version%22%3A2'), now), null);
+assert.equal(readConsent(consentCookie(true, now).replace('%22analytics%22%3Atrue', '%22analytics%22%3A%22true%22'), now), null);
+console.log('Consent storage: 8 checks passed');
