@@ -20,6 +20,14 @@ if [[ $command == status ]]; then
   done
   exit 0
 fi
+service=tp-site
+[[ $command == stage ]] && service=tp-site-staging
+for operation in restart stop; do
+  sudo -n -l /usr/bin/systemctl "$operation" "$service" >/dev/null 2>&1 || {
+    echo "Missing sudo permission: systemctl $operation $service. Ask the server administrator to configure deployment permissions." >&2
+    exit 1
+  }
+done
 exec 9>"$SHARED/tp-site/build.lock"
 flock -n 9 || { echo 'Another stage/promote/rollback operation is running'; exit 1; }
 valid_id() { [[ $1 =~ ^[0-9]{14}-[a-f0-9]{12}(-local)?$ ]]; }
