@@ -28,7 +28,23 @@ function removeAnalyticsCookies() {
     }
   }
 }
+let analyticsAllowed = false;
+let analyticsConfigRequest: Promise<void> | null = null;
 function loadAnalytics() {
+  if (!analyticsAllowed) {
+    if (!analyticsConfigRequest) {
+      analyticsConfigRequest = fetch('/api/runtime-config/', { cache: 'no-store' })
+        .then(response => { if (!response.ok) throw new Error('Runtime config unavailable'); return response.json(); })
+        .then(config => {
+          analyticsAllowed = config.environment === 'production' && config.analyticsEnabled === true;
+          if (analyticsAllowed && readConsent(document.cookie)?.analytics && !location.pathname.startsWith('/plasmic-host')) loadAnalytics();
+        })
+        .catch(() => { analyticsConfigRequest = null; });
+    }
+    return;
+  }
+  // Recheck consent after the asynchronous configuration request.
+  if (!readConsent(document.cookie)?.analytics || location.pathname.startsWith('/plasmic-host')) return;
   if (document.getElementById('tp-google-tag-manager')) return;
   const w = window as any;
   w.dataLayer = w.dataLayer || [];

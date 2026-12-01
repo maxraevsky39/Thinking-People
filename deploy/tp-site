@@ -1,0 +1,148 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+[[ $(id -un) == bsadmin ]] || { echo 'Run as bsadmin'; exit 1; }
+BASE=/home/bsadmin
+SOURCE=$BASE/tp_site
+ARTIFACTS=$BASE/releases/tp-site-artifacts
+RUNTIME=$BASE/runtime
+SHARED=$BASE/shared
+mkdir -p "$ARTIFACTS" "$RUNTIME"
+command=${1:-stage}; shift || true
+if [[ $command == --local ]]; then command=stage; set -- --local "$@"; fi
+case "$command" in stage|promote|rollback|status) ;; *) echo 'Usage: tp-site [stage [--local]|promote RELEASE_ID|rollback|status]'; exit 2;; esac
+if [[ $command == status ]]; then
+  for env in staging production; do
+    service=tp-site; [[ $env == staging ]] && service=tp-site-staging
+    echo "$env: $(readlink -f "$RUNTIME/$service" || true)"
+    cat "$RUNTIME/$service.release.json" 2>/dev/null || true
+    systemctl is-active "$service" || true
+  done
+  exit 0
+fi
+exec 9>"$SHARED/tp-site/build.lock"
+flock -n 9 || { echo 'Another stage/promote/rollback operation is running'; exit 1; }
+valid_id() { [[ $1 =~ ^[0-9]{14}-[a-f0-9]{12}(-local)?$ ]]; }
+healthy() {
+  local port=$1
+  for attempt in $(seq 1 30); do
+    if { [[ ! -f "$2/.next/server/pages/api/runtime-config.js" ]] || curl -fsS --max-time 5 "http://127.0.0.1:$port/api/runtime-config/" >/dev/null; } &&
+       curl -fsS --max-time 5 "http://127.0.0.1:$port/en/" >/dev/null &&
+       curl -fsS --max-time 5 "http://127.0.0.1:$port/lv/" >/dev/null; then return 0; fi
+    sleep 2
+  done
+  return 1
+}
+link_to() { ln -sfn "$2" "$1.next"; mv -Tf "$1.next" "$1"; }
+activate() {
+  local env=$1 target=$2 metadata=$3 service=tp-site port=3000 previous
+  [[ $env == staging ]] && { service=tp-site-staging; port=3001; }
+  local link="$RUNTIME/$service"
+  previous=$(readlink -f "$link" || true)
+  link_to "$link" "$target"
+  if ! sudo -n systemctl restart "$service" || ! healthy "$port" "$target"; then
+    echo 'Health check failed; restoring previous runtime' >&2
+    if [[ -n $previous && -f $previous/server.js ]]; then
+      link_to "$link" "$previous"
+      sudo -n systemctl restart "$service"
+    else
+      sudo -n systemctl stop "$service"
+      rm -f "$link"
+    fi
+    return 1
+  fi
+  if [[ -n $previous && $previous != "$target" ]]; then
+    printf '%s\n' "$previous" > "$link.previous"
+    [[ ! -f $link.release.json ]] || cp "$link.release.json" "$link.previous.json"
+  fi
+  cp "$metadata" "$link.release.json"
+  echo "Active $env: $target"
+}
+install_runtime() {
+  local env=$1 id=$2 artifact="$ARTIFACTS/$2" service=tp-site
+  [[ $env == staging ]] && service=tp-site-staging
+  local target="$BASE/releases/tp-site-$env/$id"
+  (cd "$artifact"; sha256sum -c runtime.sha256)
+  if [[ ! -d $target ]]; then
+    mkdir -p "$target.next"
+    tar -xzf "$artifact/runtime.tar.gz" -C "$target.next"
+    mkdir -p "$target.next/.next/cache" "$SHARED/$service/image-cache"
+    ln -s "$SHARED/$service/image-cache" "$target.next/.next/cache/images"
+    mv "$target.next" "$target"
+  fi
+  # Hashed static assets from both environments stay available to open browser tabs.
+  mkdir -p "/var/www/tp-static-assets"
+  rsync -a "$target/.next/static/" "/var/www/tp-static-assets/"
+  chmod -R a+rX /var/www/tp-static-assets
+  activate "$env" "$target" "$artifact/release.json"
+}
+cleanup() {
+  python3 - "$BASE" <<'PY'
+import pathlib,sys,json,shutil,re
+b=pathlib.Path(sys.argv[1]); keep=set()
+for env,service in [('staging','tp-site-staging'),('production','tp-site')]:
+ root=b/'releases'/('tp-site-'+env)
+ for meta in [b/'runtime'/(service+'.release.json'),b/'runtime'/(service+'.previous.json')]:
+  if meta.exists():keep.add(json.loads(meta.read_text())['id'])
+ dirs=sorted((p for p in root.glob('*') if re.fullmatch(r'\d{14}-[a-f0-9]{12}(-local)?',p.name)),reverse=True)
+ keep.update(p.name for p in dirs[:3])
+ for p in dirs[3:]:
+  if p.name not in keep:shutil.rmtree(p)
+a=b/'releases/tp-site-artifacts'
+complete=sorted((p for p in a.glob('*') if (p/'runtime.sha256').exists()),reverse=True)
+keep.update(p.name for p in complete[:3])
+for p in complete:
+ if p.name not in keep:shutil.rmtree(p)
+PY
+}
+if [[ $command == stage ]]; then
+  local_build=false
+  if [[ ${1:-} == --local ]]; then local_build=true; elif [[ $# != 0 ]]; then echo 'Usage: tp-site stage [--local]'; exit 2; fi
+  if ! $local_build; then
+    git -C "$SOURCE" fetch origin main
+    sha=$(git -C "$SOURCE" rev-parse origin/main)
+  else sha=$(git -C "$SOURCE" rev-parse HEAD); fi
+  id="$(date -u +%Y%m%d%H%M%S)-${sha:0:12}"
+  $local_build && id="$id-local"
+  artifact="$ARTIFACTS/$id"; mkdir -p "$artifact/source"
+  if $local_build; then
+    rsync -a --exclude=.git --exclude=node_modules --exclude=.next --exclude='.env*' "$SOURCE/" "$artifact/source/"
+  else git -C "$SOURCE" archive "$sha" | tar -x -C "$artifact/source"; fi
+  cp "$SHARED/tp-site/build.env" "$artifact/source/.env.production"
+  cd "$artifact/source"
+  bash deploy/prepare-dependencies
+  NODE_ENV=production node scripts/prepare-static-pages.mjs
+  TP_STATIC_PREPARED=1 NODE_ENV=production NODE_OPTIONS=--max-old-space-size=4096 npm run build
+  node scripts/verify-static-build.mjs
+  output="$artifact/source/.next/standalone"
+  test -f "$output/server.js"
+  cp -a .next/static "$output/.next/static"
+  cp -a .tp-generated "$output/.tp-generated"
+  [[ ! -d public ]] || cp -a public "$output/public"
+  find "$output" -maxdepth 1 -name '.env*' -type f -delete
+  rm -rf "$output/.next/cache"
+  tar -czf "$artifact/runtime.tar.gz" -C "$output" .
+  (cd "$artifact"; sha256sum runtime.tar.gz > runtime.sha256)
+  python3 - "$artifact" "$id" "$sha" "$local_build" <<'PY'
+import json,pathlib,sys,datetime
+p,id,sha,local=sys.argv[1:];p=pathlib.Path(p)
+(p/'release.json').write_text(json.dumps({'id':id,'sha':sha,'local':local=='true','builtAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'buildId':(p/'source/.next/BUILD_ID').read_text().strip()},indent=2)+'\n')
+PY
+  # Keep the immutable payload and manifest, not build-time secrets or duplicate dependencies.
+  cd "$ARTIFACTS"; rm -rf "$artifact/source"
+  install_runtime staging "$id"
+  touch "$artifact/staging-verified"
+  cleanup
+  echo "Review https://staging-tp.brainfitness.info ; publish with: tp-site promote $id"
+elif [[ $command == promote ]]; then
+  id=${1:-}; valid_id "$id" || { echo 'Specify the exact release ID from tp-site status'; exit 2; }
+  [[ $id != *-local && -f $ARTIFACTS/$id/staging-verified ]] || { echo 'Only a committed release successfully deployed to staging may be promoted'; exit 1; }
+  install_runtime production "$id"
+  cleanup
+elif [[ $command == rollback ]]; then
+  previous=$(cat "$RUNTIME/tp-site.previous")
+  test -f "$previous/server.js"
+  metadata=$(mktemp); trap 'rm -f "$metadata"' EXIT
+  cp "$RUNTIME/tp-site.previous.json" "$metadata"
+  activate production "$previous" "$metadata"
+fi

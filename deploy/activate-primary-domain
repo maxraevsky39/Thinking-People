@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+[[ $(id -u) == 0 ]] || { echo 'Run as root'; exit 1; }
+root=/home/bsadmin/tp_site/deploy/nginx
+for resolver in 1.1.1.1 8.8.8.8; do
+  for domain in thinking-people.eu www.thinking-people.eu; do
+    records=$(dig +time=5 +tries=1 +short A "$domain" @"$resolver" | sort -u)
+    [[ $records == 82.26.91.140 ]] || { echo "DNS not ready: $domain via $resolver"; exit 1; }
+    [[ -z $(dig +time=5 +tries=1 +short AAAA "$domain" @"$resolver") ]] || { echo "Review IPv6 DNS for $domain first"; exit 1; }
+  done
+done
+curl -fsS https://thinking-people.eu/api/runtime-config/ | python3 -c 'import json,sys; assert json.load(sys.stdin)["environment"]=="production"'
+backup=$(mktemp /etc/nginx/sites-available/event.before-cutover.XXXXXX)
+cp /etc/nginx/sites-available/event.thinking-people.eu "$backup"
+install -m 644 "$root/event-after-dns.conf" /etc/nginx/sites-available/event.thinking-people.eu
+if ! nginx -t; then cp "$backup" /etc/nginx/sites-available/event.thinking-people.eu; exit 1; fi
+systemctl reload nginx
+certbot reconfigure --cert-name thinking-people.eu --webroot -w /var/www/letsencrypt --preferred-challenges http --non-interactive
+mkdir -p /etc/letsencrypt/renewal-hooks/deploy
+printf '#!/bin/sh\nnginx -t && systemctl reload nginx\n' > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
+chmod 755 /etc/letsencrypt/renewal-hooks/deploy/reload-nginx
+printf 'Main-domain cutover and HTTP-01 renewal configured.\n'
